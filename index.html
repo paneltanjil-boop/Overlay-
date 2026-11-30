@@ -3420,7 +3420,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
 
     // ===== FORCE UPDATE =====
     // নতুন অ্যাপ রিলিজ করলে এই সংখ্যাটি বাড়িয়ে দিন (অ্যাডমিনের Required Version Code-এর সমান বা বেশি)।
-    const APP_VERSION_CODE = 3;
+    const APP_VERSION_CODE = 4;
     let forceUpdateLink = "";
     function applyForceUpdate(fu) {
         const view = document.getElementById('force-update-view');
@@ -3439,7 +3439,11 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     function openUpdateLink() {
         try {
             const p = new URL(forceUpdateLink);
-            if(!['https:', 'http:'].includes(p.protocol)) throw new Error('bad');
+            if(p.protocol !== 'https:') throw new Error('bad');
+            if (window.EtourUpdate && typeof window.EtourUpdate.downloadApk === 'function') {
+                window.EtourUpdate.downloadApk(p.href);
+                return;
+            }
             window.open(p.href, '_blank', 'noopener');
         } catch(e) {
             Swal.fire({icon:'error', title:'আপডেট লিংক পাওয়া যায়নি', text:'অ্যাডমিনের সাথে যোগাযোগ করুন।'});
