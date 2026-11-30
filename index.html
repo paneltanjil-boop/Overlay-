@@ -3420,7 +3420,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
 
     // ===== FORCE UPDATE =====
     // নতুন অ্যাপ রিলিজ করলে এই সংখ্যাটি বাড়িয়ে দিন (অ্যাডমিনের Required Version Code-এর সমান বা বেশি)।
-    const APP_VERSION_CODE = 2;
+    const APP_VERSION_CODE = 3;
     let forceUpdateLink = "";
     function applyForceUpdate(fu) {
         const view = document.getElementById('force-update-view');
@@ -3474,6 +3474,39 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         reader.readAsDataURL(file);
     };
 
+    // ===== মিশন / অর্জন তালিকা (লম্বা সময়ের মিশনসহ) =====
+    function etourMissionList(played, wins, streak) {
+        const list = [
+            {name:'First Kickoff', desc:'Complete your first tournament', icon:'fa-flag-checkered', need:1, got:played},
+            {name:'Tournament Regular', desc:'Complete 5 tournaments', icon:'fa-gamepad', need:5, got:played},
+            {name:'Veteran Player', desc:'Complete 10 tournaments', icon:'fa-shield-alt', need:10, got:played},
+            {name:'Dedicated Player', desc:'Play 20 matches', icon:'fa-fire', need:20, got:played},
+            {name:'Marathon Player', desc:'Play 30 matches', icon:'fa-running', need:30, got:played},
+            {name:'Elite Competitor', desc:'Play 50 matches', icon:'fa-medal', need:50, got:played},
+            {name:'Match Master', desc:'Play 75 matches', icon:'fa-bolt', need:75, got:played},
+            {name:'Hall of Fame', desc:'Play 100 matches', icon:'fa-landmark', need:100, got:played},
+            {name:'Champion', desc:'Win your first tournament', icon:'fa-trophy', need:1, got:wins},
+            {name:'Triple Crown', desc:'Win 3 tournaments', icon:'fa-crown', need:3, got:wins},
+            {name:'Legend', desc:'Win 5 tournaments', icon:'fa-star', need:5, got:wins},
+            {name:'Dominator', desc:'Win 10 tournaments', icon:'fa-chess-king', need:10, got:wins},
+            {name:'Unstoppable', desc:'Win 20 tournaments', icon:'fa-dragon', need:20, got:wins},
+            {name:'Immortal', desc:'Win 50 tournaments', icon:'fa-gem', need:50, got:wins}
+        ];
+        if (streak !== null && streak !== undefined) {
+            list.push({name:'Weekly Warrior', desc:'Login 7 days in a row', icon:'fa-calendar-check', need:7, got:streak});
+            list.push({name:'Monthly Devotee', desc:'Login 30 days in a row', icon:'fa-calendar-alt', need:30, got:streak});
+        }
+        return list;
+    }
+    function etourActiveStreak() {
+        try {
+            const fmt = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+            const t = new Date(), y = new Date(Date.now() - 86400000);
+            const ok = myStreak.last === fmt(t) || myStreak.last === fmt(y);
+            return ok ? (Number(myStreak.count) || 0) : 0;
+        } catch(e) { return 0; }
+    }
+
     function renderProfileAchievements() {
         if(!currentUser) return;
         const completed = allTournaments.filter(t => {
@@ -3494,17 +3527,10 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         document.getElementById('profile-level').textContent = `Level ${level} • ${level >= 10 ? 'Legend' : level >= 5 ? 'Pro' : level >= 3 ? 'Rising Star' : 'Rookie'}`;
         document.getElementById('profile-xp-progress').style.width = (levelXp / 500 * 100) + '%';
         document.getElementById('profile-xp-next').textContent = `${500 - levelXp} XP to Level ${level + 1} • Completed tournament: +100 XP, Winner: +150 bonus XP`;
-        const badges = [
-            {name:'First Kickoff',desc:'Complete your first tournament',icon:'fa-flag-checkered',need:1,got:completed.length},
-            {name:'Tournament Regular',desc:'Complete 5 tournaments',icon:'fa-gamepad',need:5,got:completed.length},
-            {name:'Veteran Player',desc:'Complete 10 tournaments',icon:'fa-shield-alt',need:10,got:completed.length},
-            {name:'Champion',desc:'Win your first tournament',icon:'fa-trophy',need:1,got:wins},
-            {name:'Triple Crown',desc:'Win 3 tournaments',icon:'fa-crown',need:3,got:wins},
-            {name:'Legend',desc:'Win 5 tournaments',icon:'fa-star',need:5,got:wins}
-        ];
+        const badges = etourMissionList(completed.length, wins, etourActiveStreak());
         document.getElementById('profile-achievements').innerHTML = badges.map(b => {
             const unlocked = b.got >= b.need;
-            return `<div class="achievement-card ${unlocked ? '' : 'locked'}"><div class="achievement-icon"><i class="fas ${b.icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;color:var(--text);">${b.name} ${unlocked ? '✓' : '🔒'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${b.desc}</div><div style="font-size:10px;color:var(--primary);font-weight:800;margin-top:5px;">${Math.min(b.got,b.need)} / ${b.need}</div></div></div>`;
+            return `<div class="achievement-card ${unlocked ? '' : 'locked'}"><div class="achievement-icon"><i class="fas ${b.icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;color:var(--text);">${b.name} ${unlocked ? '✓' : '🔒'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${b.desc}</div><div style="font-size:10px;color:var(--primary);font-weight:800;margin-top:5px;">${Math.min(b.got,b.need)} / ${b.need}</div><div class="ach-bar"><div class="ach-bar-fill" style="width:${Math.min(100,Math.round(b.got/b.need*100))}%"></div></div></div></div>`;
         }).join('');
     }
 
@@ -4629,14 +4655,7 @@ if(target) target.classList.add('active');
         set('pp-xp-next', `পরের লেভেলে ${500 - lv.into} XP বাকি`);
         const bar = document.getElementById('pp-xp-bar');
         if(bar) bar.style.width = (lv.into / 500 * 100) + '%';
-        const badges = [
-            {n:'First Kickoff', i:'fa-flag-checkered', ok: matches >= 1},
-            {n:'Tournament Regular', i:'fa-gamepad', ok: matches >= 5},
-            {n:'Veteran Player', i:'fa-shield-alt', ok: matches >= 10},
-            {n:'Champion', i:'fa-trophy', ok: wins >= 1},
-            {n:'Triple Crown', i:'fa-crown', ok: wins >= 3},
-            {n:'Legend', i:'fa-star', ok: wins >= 5}
-        ];
+        const badges = etourMissionList(matches, wins, null).map(b => ({n:b.name, i:b.icon, ok:b.got >= b.need}));
         const bEl = document.getElementById('pp-badges');
         if(bEl) bEl.innerHTML = badges.map(b =>
             `<div class="pp-badge ${b.ok ? '' : 'locked'}"><i class="fas ${b.i}"></i><span>${b.n}</span><span style="margin-left:auto;">${b.ok ? '✓' : '🔒'}</span></div>`
@@ -7168,7 +7187,19 @@ if(target) target.classList.add('active');
         const isOpen = id => { const e = document.getElementById(id); return !!(e && e.classList.contains('active')); };
         const save = () => lsSet('etour_dots_' + uidKey, JSON.stringify([...active]));
 
+        const AUTO = { market:['tab-marketplace-view'], marketsell:['tab-marketplace-view'], support:['support-view'], wallet:['wallet-view','add-money-view','withdraw-view','history-view'] };
+        function autoClear(){
+            let ch = false;
+            Object.keys(AUTO).forEach(k => {
+                if(!active.has(k)) return;
+                if(k === 'marketsell' && window.mkMode !== 'sell') return;
+                if(AUTO[k].some(isOpen)){ active.delete(k); ch = true; }
+            });
+            if(isOpen('notifications-view') && live.has('notif')){ /* পড়া হলে DB থেকে live বন্ধ হবে; এর মধ্যে ডট লুকাও */ live.delete('notif'); ch = true; }
+            if(ch) save();
+        }
         function render(){
+            autoClear();
             const want = new Set();
             Object.keys(MAP).forEach(k => {
                 if(!(active.has(k) || live.has(k))) return;
@@ -7475,13 +7506,15 @@ window.pfSwitch=function(t){
   function onSectionMutation(el){
     var k=pageKey(el);
     if(!k)return;
-    if(k!==activeSectionKey())setUnread(k,true);
+    /* v1.2: DOM বদলালেই ডট বসানো বন্ধ (টাইমার/রিফ্রেশেও ডট ফিরে আসত)। শুধু আসল আপডেটে etourDots/etourMarkUpdatePending ব্যবহার হয়। */
   }
   function attach(){
     if(!ready){
       if(!document.querySelector('.app-section'))return;
       ready=true;
-      if(window.MutationObserver){
+      try{Object.keys(localStorage).forEach(function(x){if(x.indexOf(PREFIX)===0)localStorage.removeItem(x);});}catch(e){}
+      document.querySelectorAll('.etour-update-dot').forEach(function(d){d.remove();});
+      if(false && window.MutationObserver){
         observer=new MutationObserver(function(records){
           var touched=new Set();
           records.forEach(function(r){
@@ -7563,6 +7596,130 @@ body.etour-night input,body.etour-night textarea,body.etour-night select{backgro
 body.etour-night input::placeholder,body.etour-night textarea::placeholder{color:var(--text-muted)!important}
 body.etour-night .cat-card-new{background:var(--card)!important;color:var(--text)!important;border-color:var(--border)!important}
 body.etour-night .rules-container{background:var(--card)!important;color:var(--text)!important}
+</style>
+<style id="etour-mission-css">
+.ach-bar{height:5px;border-radius:5px;background:var(--border);margin-top:6px;overflow:hidden}
+.ach-bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#6366f1,#a855f7);transition:width .4s}
+.achievement-card:not(.locked) .ach-bar-fill{background:linear-gradient(90deg,#10b981,#34d399)}
+body.etour-night .ach-bar{background:#26364d}
+</style>
+<style id="etour-night-v2">
+/* ===== ETOUR NIGHT THEME v2 — সম্পূর্ণ কভারেজ (সব পেজ, পপআপ, ফর্ম, ফলাফল, রুম পপআপ) ===== */
+body.etour-night{
+  --n-bg:#0b1220;--n-card:#111c2e;--n-field:#17243a;--n-field2:#1d2d47;--n-line:#26364d;
+  --n-text:#e5edf8;--n-mid:#b7c4d6;--n-muted:#8fa0b8;--n-accent:#a5b4fc;
+  --n-yel-bg:rgba(245,158,11,.16);--n-yel:#fcd34d;
+  --n-blu-bg:rgba(59,130,246,.18);--n-blu:#93c5fd;
+  --n-grn-bg:rgba(16,185,129,.18);--n-grn:#6ee7b7;
+  --n-red-bg:rgba(239,68,68,.18);--n-red:#fca5a5;
+  --n-pnk-bg:rgba(236,72,153,.18);--n-pnk:#f9a8d4;
+  --n-ind-bg:rgba(99,102,241,.22);--n-ind:#c7d2fe;
+  --n-ora-bg:rgba(249,115,22,.18);--n-ora:#fdba74;
+}
+/* --- ডিফল্ট টেক্সট --- */
+body.etour-night .app-section{color:var(--n-text)}
+body.etour-night h1,body.etour-night h2,body.etour-night h3,body.etour-night h4,body.etour-night h5,body.etour-night label,body.etour-night legend{color:var(--n-text)}
+body.etour-night small,body.etour-night .hint,body.etour-night .sub{color:var(--n-muted)}
+
+/* --- ইনপুট ফিল্ড (সব জায়গায়) --- */
+body.etour-night input,body.etour-night textarea,body.etour-night select,
+body.etour-night .score-input-field,body.etour-night .result-file-input,body.etour-night .result-note-input,
+body.etour-night .wd-input-group,body.etour-night .join-input,body.etour-night .mk-input,
+body.etour-night .swal2-popup .swal2-input,body.etour-night .swal2-popup .swal2-textarea,body.etour-night .swal2-popup .swal2-file,
+body.etour-night .auth-input-field{background:var(--n-field)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .score-input-field:focus,body.etour-night .result-file-input:focus,body.etour-night .result-note-input:focus,
+body.etour-night .wd-input-group:focus-within,body.etour-night .join-input:focus,body.etour-night .mk-input:focus,
+body.etour-night .swal2-popup .swal2-input:focus,body.etour-night .swal2-popup .swal2-textarea:focus{background:var(--n-field2)!important;border-color:var(--n-accent)!important;color:var(--n-text)!important}
+body.etour-night input::placeholder,body.etour-night textarea::placeholder,body.etour-night .auth-input-field::placeholder{color:var(--n-muted)!important;opacity:1}
+body.etour-night .wd-input-group input{background:transparent!important}
+body.etour-night .auth-input-icon,body.etour-night .auth-password-eye{color:var(--n-muted)!important}
+body.etour-night option{background:var(--n-card);color:var(--n-text)}
+
+/* --- লেবেল / হিন্ট --- */
+body.etour-night .mk-label,body.etour-night .join-label,body.etour-night .ep-label,body.etour-night .mk-rules li,
+body.etour-night .v4-confirm,body.etour-night .ve-confirm{color:var(--n-text)!important}
+body.etour-night .mk-label i,body.etour-night .join-label i{color:var(--n-accent)!important}
+body.etour-night .mk-hint,body.etour-night .v4-confirm span,body.etour-night .auth-divider,body.etour-night .auth-terms-note{color:var(--n-muted)!important}
+body.etour-night .mk-hint.warn,body.etour-night .ve-warn{color:var(--n-yel)!important}
+
+/* --- কার্ড / বক্স সারফেস --- */
+body.etour-night .popup-content,body.etour-night .dev-page,body.etour-night .lang-modal-card,
+body.etour-night .modal-box,body.etour-night .modal-content,body.etour-night .mk-popup,body.etour-night .swal2-popup,
+body.etour-night .market-listing,body.etour-night .auth-card,body.etour-night .dispute-card,body.etour-night .v4-box,
+body.etour-night .ve-card,body.etour-night .mmc-vs{background:var(--n-card)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .tc-stat,body.etour-night .mmc-vs-row,body.etour-night .method-card,body.etour-night .room-field,
+body.etour-night .rd-stats-row,body.etour-night .bracket-p,body.etour-night .dispute-scores div,body.etour-night .pp-stats div,
+body.etour-night .ve-chip,body.etour-night .mk-rules li,body.etour-night .lang-choice-btn,body.etour-night .dispute-msg.other,
+body.etour-night .v4-confirm,body.etour-night .ve-confirm,body.etour-night .pp-badge.locked,body.etour-night .tsp-cancelled,
+body.etour-night .tc-progress,body.etour-night .mk-pic,body.etour-night .mk-gal-main,body.etour-night .achievement-card.locked .achievement-icon{
+  background:var(--n-field)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .tc-progress{background:#22324d!important}
+body.etour-night .lang-choice-btn:hover,body.etour-night .lang-choice-btn.selected{background:var(--n-ind-bg)!important;color:var(--n-ind)!important;border-color:var(--n-accent)!important}
+body.etour-night .rd-stats-row *,body.etour-night .room-field *,body.etour-night .tc-stat *,body.etour-night .bracket-p *,body.etour-night .dispute-scores div *,body.etour-night .pp-stats div *{color:inherit}
+body.etour-night .rd-stats-row .lbl,body.etour-night .rd-stats-row small,body.etour-night .room-field label,body.etour-night .room-field small,body.etour-night .tc-stat .lbl,body.etour-night .pp-stats div small{color:var(--n-muted)!important}
+body.etour-night .achievement-card.locked .achievement-icon{color:var(--n-muted)!important}
+body.etour-night .achievement-icon{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night .popup-close-btn,body.etour-night .pp-close{background:var(--n-field)!important;color:var(--n-mid)!important;border-color:var(--n-line)!important}
+body.etour-night .pp-badge{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night .pp-badge.locked{color:var(--n-muted)!important}
+body.etour-night .join-help-video-btn .help-video-icon,body.etour-night .market-mode-btn.active,body.etour-night .mk-mode.active{background:var(--n-ind-bg)!important;color:var(--n-ind)!important}
+body.etour-night .market-mode-switch,body.etour-night .mk-btn-cancel,body.etour-night .mk-drop,body.etour-night .v6-prefill,body.etour-night .mk-own-badge,
+body.etour-night .swal2-popup:not(.swal2-toast) .swal2-cancel,body.etour-night .swal2-popup .swal2-file{background:var(--n-ind-bg)!important;color:var(--n-ind)!important;border-color:rgba(165,180,252,.35)!important}
+body.etour-night .market-mode-btn{color:var(--n-mid)!important}
+body.etour-night .mk-drop small,body.etour-night .v6-prefill small,body.etour-night .mk-multi-link{color:var(--n-accent)!important}
+body.etour-night .tc-room-btn,body.etour-night .am-card.active,body.etour-night .am-box>button[onclick*="openVideo"]{background:var(--n-ind-bg)!important;color:var(--n-ind)!important;border-color:rgba(165,180,252,.35)!important}
+body.etour-night .am-card.active span{color:var(--n-ind)!important}
+body.etour-night .tc-start-label{color:var(--n-blu)!important}
+body.etour-night .tc-start-date{color:#e5edf8!important}
+body.etour-night .fab-telegram .fab-label{background:var(--n-card)!important;color:var(--n-ind)!important;border:1px solid var(--n-line)}
+body.etour-night .swal2-popup:not(.swal2-toast) .swal2-actions{background:linear-gradient(180deg,rgba(17,28,46,0),#111c2e)!important}
+body.etour-night .swal2-popup:not(.swal2-toast) .swal2-deny{background:var(--n-red-bg)!important;color:var(--n-red)!important}
+body.etour-night .mk-popup .swal2-title,body.etour-night .swal2-title,body.etour-night .swal2-html-container,body.etour-night .swal2-content{color:var(--n-text)!important}
+body.etour-night .auth-google-btn{background:var(--n-field)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .skeleton-card .sk-img,body.etour-night .skeleton-card .sk-line{background:linear-gradient(90deg,#17243a 25%,#22324d 50%,#17243a 75%)!important;background-size:200% 100%!important}
+
+/* --- স্ট্যাটাস চিপ / ব্যাজ --- */
+body.etour-night .tsp-open,body.etour-night .rsb-approved,body.etour-night .ve-pill.approved,body.etour-night .mk-stat.sold,body.etour-night .mk-badge.sold,body.etour-night .ve-reward,body.etour-night .v4-note.ok{background:var(--n-grn-bg)!important;color:var(--n-grn)!important}
+body.etour-night .tsp-closed,body.etour-night .rsb-pending,body.etour-night .ve-pill.pending,body.etour-night .mk-stat.pend,body.etour-night .mk-badge.pend,body.etour-night .min-notice,body.etour-night .join-warning,body.etour-night .ve-warn,body.etour-night .pp-rank,body.etour-night .dispute-msg.admin{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night .tsp-live,body.etour-night .rsb-rejected,body.etour-night .ve-pill.rejected,body.etour-night .mk-badge.rej,body.etour-night .dispute-help,body.etour-night .mk-rules li.bad,body.etour-night .v4-note.warn{background:var(--n-red-bg)!important;color:var(--n-red)!important}
+body.etour-night .tsp-completed,body.etour-night .mk-stat.live,body.etour-night .mk-badge.live,body.etour-night .v4-note.info{background:var(--n-blu-bg)!important;color:var(--n-blu)!important}
+body.etour-night .rsb-disputed,body.etour-night .mk-stat.offer,body.etour-night .mk-badge.offer{background:var(--n-pnk-bg)!important;color:var(--n-pnk)!important}
+body.etour-night .v4-note.bad,body.etour-night .market-note{background:var(--n-ora-bg)!important;color:var(--n-ora)!important}
+body.etour-night .tsp-cancelled{color:var(--n-muted)!important}
+body.etour-night .join-warning b,body.etour-night .v4-note b,body.etour-night .market-note b{color:inherit!important}
+body.etour-night .v4-note.warn i,body.etour-night .v4-note.warn b,body.etour-night .dispute-card h3,body.etour-night .ve-reason{color:var(--n-red)!important}
+body.etour-night .market-price{background:var(--n-grn-bg)!important;color:var(--n-grn)!important}
+body.etour-night .mmc-player.winner,body.etour-night .bracket-p.winner{color:var(--n-grn)!important}
+body.etour-night .lb-rank.top3{color:var(--n-yel)!important}
+body.etour-night .dv-verified{color:#60a5fa!important}
+
+/* --- ইনলাইন স্টাইল ক্যাচ-অল (JS টেমপ্লেটের হার্ডকোড রঙ) --- */
+body.etour-night [style*="background:#fff"],body.etour-night [style*="background: #fff"],body.etour-night [style*="background:white"],body.etour-night [style*="background: white"],
+body.etour-night [style*="background:#ffffff"],body.etour-night [style*="background-color:#fff"],body.etour-night [style*="background-color: #fff"],body.etour-night [style*="background-color:white"]{background:var(--n-card)!important;color:var(--n-text)!important}
+body.etour-night [style*="background:#f8fafc"],body.etour-night [style*="background: #f8fafc"],body.etour-night [style*="background:#f1f5f9"],body.etour-night [style*="background: #f1f5f9"],
+body.etour-night [style*="background:#f9fafb"],body.etour-night [style*="background:#eef2ff"],body.etour-night [style*="background:#e0e7ff"],body.etour-night [style*="background:#f5f3ff"]{background:var(--n-field)!important;color:var(--n-text)!important}
+body.etour-night [style*="background:#fef3c7"],body.etour-night [style*="background: #fef3c7"],body.etour-night [style*="background:#fffbeb"]{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night [style*="background:#dcfce7"],body.etour-night [style*="background:#d1fae5"],body.etour-night [style*="background:#ecfdf5"]{background:var(--n-grn-bg)!important;color:var(--n-grn)!important}
+body.etour-night [style*="background:#fee2e2"],body.etour-night [style*="background:#fef2f2"]{background:var(--n-red-bg)!important;color:var(--n-red)!important}
+body.etour-night [style*="color:#0f172a"],body.etour-night [style*="color: #0f172a"],body.etour-night [style*="color:#1e293b"],body.etour-night [style*="color:#334155"],body.etour-night [style*="color:#111827"],body.etour-night [style*="color:#1f2937"],body.etour-night [style*="color:#1e1b4b"],body.etour-night [style*="color:#000"]{color:var(--n-text)!important}
+body.etour-night [style*="color:#475569"],body.etour-night [style*="color:#64748b"],body.etour-night [style*="color: #64748b"],body.etour-night [style*="color:#6b7280"]{color:var(--n-mid)!important}
+body.etour-night [style*="color:#4f46e5"],body.etour-night [style*="color:#4338ca"],body.etour-night [style*="color:#3730a3"],body.etour-night [style*="color:#312e81"]{color:var(--n-accent)!important}
+
+body.etour-night .tab-item.active .tab-icon-box{color:#fff!important}
+body.etour-night .tab-item.active .tab-icon-box i{color:#fff!important}
+.splash-footer{color:#9aa3c7!important}
+/* --- অন্যান্য --- */
+body.etour-night .rules-container *,body.etour-night .rules-container p,body.etour-night .rules-container li{color:var(--n-mid)}
+body.etour-night .rules-container h4{color:var(--n-accent)}
+body.etour-night .empty-msg{color:var(--n-muted)!important}
+body.etour-night hr{border-color:var(--n-line)}
+body.etour-night .rdot,body.etour-night .etour-update-dot{border-color:#111c2e!important}
+body.etour-night [style*="background:#f0f7ff"]{background:rgba(59,130,246,.16)!important;color:var(--n-text)!important}
+body.etour-night .ep-box{background:var(--n-card)!important;color:var(--n-text)!important}
+body.etour-night .ep-t{color:var(--n-mid)!important}
+body.etour-night .ep-ok{color:var(--n-muted)!important}
+body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border-color:var(--n-line)}
+
 </style>
 <script id="etour-theme-js">
 /* ===== ETOUR: Day / Night থিম টগল ===== */
