@@ -6527,6 +6527,18 @@ if(target) target.classList.add('active');
     };
 
     window.openSupport = openSupport;
+    window.etourGetUser = function(){ return currentUser; };
+    window.etourGetSupportLink = function(){ return supportLink; };
+    window.etourLastPayments = async function(){
+        if(!currentUser) return { login:false };
+        const s = await get(ref(db, 'transactions/' + currentUser.uid));
+        const rows = Object.entries(s.val() || {}).sort((a, b) => b[0].localeCompare(a[0])).map(e => e[1]);
+        return {
+            login: true,
+            deposit: rows.find(t => /Deposit/i.test(String(t.type || '')) && !/Refund/i.test(String(t.type || ''))),
+            withdraw: rows.find(t => /Withdraw/i.test(String(t.type || '')))
+        };
+    };
     window.switchPayTab = switchPayTab;
     window.submitWithdraw = submitWithdraw;
     window.saveProfile = saveProfile;
@@ -7864,6 +7876,7 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
   var TG_LINK='https://t.me/+8801304050202';
   var FAQ=[
    {t:"টাকা অ্যাড করা",ic:"fa-wallet",go:[["Add Money খুলুন","fa-wallet","sub","add-money"]],a:"Add Money পেজে bKash, Nagad বা Rocket বেছে নিন।\n১. অ্যাপে দেখানো নম্বরে শুধু Send Money করুন (Cash Out বা Payment নয়)।\n২. SMS থেকে সঠিক Transaction ID কপি করে বসান।\n৩. VERIFY চাপুন।\n\nমনে রাখবেন: একটি Transaction ID একবারই কাজ করে।"},
+   {t:"আমার শেষ পেমেন্ট কী অবস্থায়?",ic:"fa-receipt",c:"#0ea5e9,#6366f1",dyn:function(){return payStatus();}},
    {t:"টাকা অ্যাড হয়নি / ব্যালেন্স আসেনি",ic:"fa-circle-exclamation",c:"#ef4444,#f97316",go:[["Transaction History দেখুন","fa-clock-rotate-left","sub","history"],["আবার Add Money করুন","fa-wallet","sub","add-money"]],a:"১. Transaction ID ঠিক আছে কিনা মিলিয়ে দেখুন।\n২. Cash Out বা Payment করলে কাজ করবে না, শুধু Send Money কাজ করে।\n৩. একই ID দ্বিতীয়বার ব্যবহার করা যায় না।\n৪. Transaction History-তে স্ট্যাটাস দেখুন।"},
    {t:"ম্যাচে জয়েন করা",ic:"fa-gamepad",go:[["টুর্নামেন্ট দেখুন","fa-gamepad","tab","home"]],a:"১. Wallet-এ যথেষ্ট ব্যালেন্স রাখুন।\n২. টুর্নামেন্ট বেছে এন্ট্রি ফি দেখুন।\n৩. Join চাপুন, ফি আপনার ব্যালেন্স থেকে কাটা হবে।\n\nজয়েন করতে আগে লগইন থাকতে হবে।"},
    {t:"জয়েন করতে পারছি না",ic:"fa-ban",c:"#ef4444,#f97316",go:[["My Matches দেখুন","fa-list-check","tab","mymatches"],["Wallet ব্যালেন্স দেখুন","fa-wallet","sub","wallet"]],a:"এগুলো দেখুন:\n• ব্যালেন্স এন্ট্রি ফি-র সমান বা বেশি আছে কিনা\n• টুর্নামেন্টের স্লট ফুল হয়ে গেছে কিনা\n• আগেই জয়েন করা আছে কিনা\n• লগইন করা আছে কিনা"},
@@ -7919,7 +7932,7 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
   function typing(){var d=document.createElement('div');d.className='eh-b bot eh-typing';d.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(d);down();return d;}
   function followWA(){
     var d=document.createElement('div');d.className='eh-b bot';
-    var p=document.createElement('div');p.className='eh-t';p.textContent='সমাধান না হলে আমাদের জানান 👇';d.appendChild(p);
+    var p=document.createElement('div');p.className='eh-t';p.textContent='সমাধান না হলে আমাদের জানান 👇\n(আপনার নাম, ইমেইল ও সমস্যা আগে থেকেই লেখা থাকবে)';d.appendChild(p);
     var w=document.createElement('div');w.className='eh-acts';
     w.appendChild(mkBtn('WhatsApp-এ জানান','fa-brands fa-whatsapp','wa',function(){etourWhatsApp();}));
     d.appendChild(w);
@@ -7927,16 +7940,40 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
     msgs.appendChild(d);down();
   }
   function setBusy(v){busy=v;var cs=grid.querySelectorAll('.eh-chip');for(var i=0;i<cs.length;i++)cs[i].disabled=v;}
+  var lastTopic='';
+  function stBn(s){s=String(s||'');
+    if(/pending/i.test(s))return '⏳ অপেক্ষমাণ';
+    if(/success|approve|paid|complete|done/i.test(s))return '✅ সফল';
+    if(/reject|fail|cancel|declin/i.test(s))return '❌ বাতিল / ব্যর্থ';
+    return s||'—';}
+  function pline(ic,name,t){
+    if(!t)return ic+' '+name+': কোনো রেকর্ড নেই';
+    return ic+' '+name+': ৳'+(t.amount||'?')+(t.method?' ('+t.method+')':'')+'\n   অবস্থা: '+stBn(t.status)+'\n   তারিখ: '+(t.date||'—')+(t.txID?'\n   Trx ID: '+t.txID:'');}
+  function payStatus(){
+    if(typeof window.etourLastPayments!=='function')return Promise.resolve({a:'এখন দেখা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।'});
+    return window.etourLastPayments().then(function(r){
+      if(!r.login)return {a:'আগে লগইন করুন, তারপর আপনার পেমেন্টের অবস্থা দেখা যাবে।'};
+      var txt=pline('💰','শেষ Add Money',r.deposit)+'\n\n'+pline('💸','শেষ Withdraw',r.withdraw),hint='';
+      if(r.withdraw&&/pending/i.test(String(r.withdraw.status)))hint+='\n\nউইথড্র অ্যাডমিন যাচাই করে পাঠান, কিছুক্ষণ অপেক্ষা করুন।';
+      if(!r.deposit)hint+='\n\nকোনো সফল Add Money রেকর্ড নেই। Send Money ঠিকভাবে হয়েছে কিনা আর Transaction ID সঠিক ছিল কিনা দেখুন।';
+      return {a:txt+hint,go:[["পুরো Transaction History","fa-clock-rotate-left","sub","history"]]};
+    });
+  }
   function ask(f){
-    if(busy)return;setBusy(true);
+    if(busy)return;setBusy(true);lastTopic=f.t;
     bubble(f.t,'me');
     setTimeout(function(){
       var tp=typing();
-      setTimeout(function(){
-        tp.remove();bubble(f.a,'bot',f.go);
+      var done=function(r){
+        tp.remove();bubble(r.a,'bot',r.go);
         if(f.n){setBusy(false);}
         else{setTimeout(function(){followWA();setBusy(false);},500);}
-      },900);
+      };
+      if(f.dyn){
+        var t0=Date.now();
+        Promise.resolve().then(f.dyn).then(function(r){setTimeout(function(){done(r);},Math.max(0,900-(Date.now()-t0)));})
+          .catch(function(){done({a:'এখন দেখা যাচ্ছে না। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'});});
+      }else setTimeout(function(){done(f);},900);
     },350);
   }
   FAQ.forEach(function(f,i){
@@ -7958,8 +7995,27 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
   }
   window.etourChatOpen=function(){guard();chat.classList.add('active');setTimeout(function(){hint();down();},60);};
   window.etourChatClose=function(){chat.classList.remove('active');};
+  function waText(){
+    var u=null;try{u=window.etourGetUser&&window.etourGetUser();}catch(e){}
+    var L=['আসসালামু আলাইকুম, আমি ETOUR অ্যাপের ইউজার।'];
+    if(u){L.push('নাম: '+(u.displayName||'—'));L.push('ইমেইল: '+(u.email||'—'));L.push('ইউজার ID: '+u.uid);}
+    L.push('সমস্যা: '+(lastTopic||'সাধারণ সাহায্য'));
+    L.push('বিস্তারিত: ');
+    return L.join('\n');
+  }
   window.etourWhatsApp=function(){
     try{
+      var link='';try{link=window.etourGetSupportLink?window.etourGetSupportLink():'';}catch(e){}
+      if(link){
+        try{
+          var u=new URL(link);
+          if(/^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)$/i.test(u.hostname)){
+            u.searchParams.set('text',waText());
+            if(window.openSafeLink)window.openSafeLink(u.href);else window.open(u.href,'_blank');
+            return;
+          }
+        }catch(e){}
+      }
       var before=document.body.classList.contains('sub-page');
       if(typeof window.openSupport==='function')window.openSupport();
       setTimeout(function(){if(!before&&document.body.classList.contains('sub-page'))etourChatClose();},400);
