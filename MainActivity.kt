@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
 import android.webkit.*
+import org.json.JSONObject
 import android.webkit.JavascriptInterface
 import androidx.webkit.WebViewAssetLoader
 import com.google.android.gms.auth.api.signin.GoogleSignIn
@@ -89,8 +90,8 @@ class MainActivity : Activity() {
     }
 
     private fun sendToJs(tok: String?, err: String?) {
-        val a = if (tok == null) "null" else "'" + tok + "'"
-        val b = if (err == null) "null" else "'" + err + "'"
+        val a = if (tok == null) "null" else JSONObject.quote(tok)
+        val b = if (err == null) "null" else JSONObject.quote(err)
         web.evaluateJavascript("window.onNativeGoogleToken && window.onNativeGoogleToken(" + a + "," + b + ")", null)
     }
 

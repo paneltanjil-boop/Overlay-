@@ -1076,6 +1076,10 @@ img { -webkit-user-drag: none; }
 .pp-level { font-size:12px; font-weight:700; color:var(--primary); margin-top:3px; }
 .pp-rank { display:inline-block; margin-top:8px; font-size:11px; font-weight:800; color:#b45309; background:#fef3c7; padding:4px 12px; border-radius:20px; }
 .pp-rank:empty { display:none; }
+.pp-id-card { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 4px; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:linear-gradient(135deg,rgba(99,102,241,.10),rgba(139,92,246,.06)); text-align:left; }
+.pp-id-card small { display:block; color:var(--text-muted); font-size:9px; font-weight:800; letter-spacing:.7px; }
+.pp-id-card code { display:block; color:var(--text); font-size:10px; font-weight:800; overflow-wrap:anywhere; margin-top:3px; }
+.pp-id-card button { border:0; border-radius:9px; padding:8px 10px; background:var(--primary); color:#fff; font-size:10px; font-weight:800; }
 .pp-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0; }
 .pp-stats div { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:10px 2px; }
 .pp-stats b { display:block; font-size:17px; font-weight:800; color:var(--text); }
@@ -2215,6 +2219,14 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 </div>
                 <div id="streak-dots" class="streak-dots"></div>
             </div>
+            <div style="background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:15px;padding:14px;margin:14px 0;box-shadow:var(--shadow-sm);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                    <b style="font-size:14px;"><i class="fas fa-list-check" style="color:var(--primary);"></i> Daily Missions</b>
+                    <small id="daily-missions-count" style="font-weight:800;color:var(--primary);">0/3 সম্পন্ন</small>
+                </div>
+                <div id="daily-missions-list"></div>
+                <small style="display:block;margin-top:8px;color:var(--text-muted);font-size:10px;">প্রতিটি মিশন দিনে একবার সম্পন্ন করে ১০টি non-cash XP পাবেন।</small>
+            </div>
             <div style="margin:18px 0 12px;">
                 <button type="button" class="ach-open" onclick="etourOpenAch()"><span class="eh-ico"><i class="fas fa-medal"></i></span><span><b>My Achievements</b><small id="ach-count">দেখতে চাপুন</small></span><i class="fas fa-chevron-right eh-arr"></i></button>
                 <div id="profile-achievements" style="display:none;gap:10px;"><div class="empty-msg">Achievements will appear here</div></div>
@@ -2763,6 +2775,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             <div class="pp-name" id="pp-name">Player</div>
             <div class="pp-level" id="pp-level">Level 1 • Rookie</div>
             <div class="pp-rank" id="pp-rank"></div>
+            <div class="pp-id-card"><div><small>ETOUR PLAYER ID</small><code id="pp-player-id">—</code></div><button type="button" onclick="window.copyToClipboard('pp-player-id')"><i class="far fa-copy"></i> COPY</button></div>
             <div class="pp-stats">
                 <div><b id="pp-matches">0</b><span>ম্যাচ</span></div>
                 <div><b id="pp-wins">0</b><span>জয়</span></div>
@@ -3257,6 +3270,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     let videoLinks = { login:'', forgotPassword:'', joinTournament:'', bkash:'', rocket:'', nagad:'', addMoney:'', getRoom:'', howPlay:'' };
     let supportLink = "";
     let myBonusXp = 0, streakHandled = false, myStreak = { count: 0, last: '' };
+    let myDailyMissions = { date: '', progress: {} };
 
     // ===== HELPERS =====
     const BD_PHONE = /^01[3-9]\d{8}$/;
@@ -3278,6 +3292,12 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     }
     // খালি/null স্কোরকে 0 ধরা হবে না (আগে খেলা না হওয়া ম্যাচও 0-0 ধরে স্ট্যাটসে যোগ হতে পারত)
     const scoreNum = v => (v === '' || v == null) ? NaN : Number(v);
+    // শুধু Admin-confirmed completed status বা নির্দিষ্ট winner থাকলেই ম্যাচ সম্পন্ন ধরা হবে।
+    // কেবল দুই পাশে score লেখা থাকলেই pending ম্যাচকে completed বলা যাবে না।
+    const isMatchCompleted = m => !!m && (
+        String(m.matchStatus || '').toLowerCase() === 'completed' ||
+        m.winner === 'player1' || m.winner === 'player2'
+    );
     // ইন্টারনেট না থাকলে টাকা/জয়েন সংক্রান্ত কাজ শুরুই হবে না
     function needOnline() {
         if(navigator.onLine === false) {
@@ -3420,7 +3440,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
 
     // ===== FORCE UPDATE =====
     // নতুন অ্যাপ রিলিজ করলে এই সংখ্যাটি বাড়িয়ে দিন (অ্যাডমিনের Required Version Code-এর সমান বা বেশি)।
-    const APP_VERSION_CODE = 4;
+    const APP_VERSION_CODE = 6;
     let forceUpdateLink = "";
     function applyForceUpdate(fu) {
         const view = document.getElementById('force-update-view');
@@ -3479,22 +3499,22 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     };
 
     // ===== মিশন / অর্জন তালিকা (লম্বা সময়ের মিশনসহ) =====
-    function etourMissionList(played, wins, streak) {
+    function etourMissionList(completedTournaments, tournamentWins, streak, matchesPlayed = completedTournaments) {
         const list = [
-            {name:'First Kickoff', desc:'Complete your first tournament', icon:'fa-flag-checkered', need:1, got:played},
-            {name:'Tournament Regular', desc:'Complete 5 tournaments', icon:'fa-gamepad', need:5, got:played},
-            {name:'Veteran Player', desc:'Complete 10 tournaments', icon:'fa-shield-alt', need:10, got:played},
-            {name:'Dedicated Player', desc:'Play 20 matches', icon:'fa-fire', need:20, got:played},
-            {name:'Marathon Player', desc:'Play 30 matches', icon:'fa-running', need:30, got:played},
-            {name:'Elite Competitor', desc:'Play 50 matches', icon:'fa-medal', need:50, got:played},
-            {name:'Match Master', desc:'Play 75 matches', icon:'fa-bolt', need:75, got:played},
-            {name:'Hall of Fame', desc:'Play 100 matches', icon:'fa-landmark', need:100, got:played},
-            {name:'Champion', desc:'Win your first tournament', icon:'fa-trophy', need:1, got:wins},
-            {name:'Triple Crown', desc:'Win 3 tournaments', icon:'fa-crown', need:3, got:wins},
-            {name:'Legend', desc:'Win 5 tournaments', icon:'fa-star', need:5, got:wins},
-            {name:'Dominator', desc:'Win 10 tournaments', icon:'fa-chess-king', need:10, got:wins},
-            {name:'Unstoppable', desc:'Win 20 tournaments', icon:'fa-dragon', need:20, got:wins},
-            {name:'Immortal', desc:'Win 50 tournaments', icon:'fa-gem', need:50, got:wins}
+            {name:'First Kickoff', desc:'Complete your first tournament', icon:'fa-flag-checkered', need:1, got:completedTournaments},
+            {name:'Tournament Regular', desc:'Complete 5 tournaments', icon:'fa-gamepad', need:5, got:completedTournaments},
+            {name:'Veteran Player', desc:'Complete 10 tournaments', icon:'fa-shield-alt', need:10, got:completedTournaments},
+            {name:'Dedicated Player', desc:'Play 20 matches', icon:'fa-fire', need:20, got:matchesPlayed},
+            {name:'Marathon Player', desc:'Play 30 matches', icon:'fa-running', need:30, got:matchesPlayed},
+            {name:'Elite Competitor', desc:'Play 50 matches', icon:'fa-medal', need:50, got:matchesPlayed},
+            {name:'Match Master', desc:'Play 75 matches', icon:'fa-bolt', need:75, got:matchesPlayed},
+            {name:'Hall of Fame', desc:'Play 100 matches', icon:'fa-landmark', need:100, got:matchesPlayed},
+            {name:'Champion', desc:'Win your first tournament', icon:'fa-trophy', need:1, got:tournamentWins},
+            {name:'Triple Crown', desc:'Win 3 tournaments', icon:'fa-crown', need:3, got:tournamentWins},
+            {name:'Legend', desc:'Win 5 tournaments', icon:'fa-star', need:5, got:tournamentWins},
+            {name:'Dominator', desc:'Win 10 tournaments', icon:'fa-chess-king', need:10, got:tournamentWins},
+            {name:'Unstoppable', desc:'Win 20 tournaments', icon:'fa-dragon', need:20, got:tournamentWins},
+            {name:'Immortal', desc:'Win 50 tournaments', icon:'fa-gem', need:50, got:tournamentWins}
         ];
         if (streak !== null && streak !== undefined) {
             list.push({name:'Weekly Warrior', desc:'Login 7 days in a row', icon:'fa-calendar-check', need:7, got:streak});
@@ -3522,6 +3542,8 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             const p = (t.participants && (t.participants[currentUser.uid] || Object.values(t.participants).find(x => x && x.joinedBy === currentUser.uid))) || {};
             return t.winner === currentUser.uid || (t.winner && (t.winner === p.playerName || t.winner === p.ign));
         }).length;
+        const computedStats = computeUserBracketStats(currentUser.uid);
+        const matchesPlayed = Math.max(Number(cachedPlayerStatsDoc && cachedPlayerStatsDoc.matches) || 0, computedStats.matches || 0);
         const xp = completed.length * 100 + wins * 150 + myBonusXp;
         const level = Math.floor(xp / 500) + 1;
         const levelXp = xp % 500;
@@ -3531,7 +3553,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         document.getElementById('profile-level').textContent = `Level ${level} • ${level >= 10 ? 'Legend' : level >= 5 ? 'Pro' : level >= 3 ? 'Rising Star' : 'Rookie'}`;
         document.getElementById('profile-xp-progress').style.width = (levelXp / 500 * 100) + '%';
         document.getElementById('profile-xp-next').textContent = `${500 - levelXp} XP to Level ${level + 1} • Completed tournament: +100 XP, Winner: +150 bonus XP`;
-        const badges = etourMissionList(completed.length, wins, etourActiveStreak());
+        const badges = etourMissionList(completed.length, wins, etourActiveStreak(), matchesPlayed);
         document.getElementById('profile-achievements').innerHTML = badges.map(b => {
             const unlocked = b.got >= b.need;
             return `<div class="achievement-card ${unlocked ? '' : 'locked'}"><div class="achievement-icon"><i class="fas ${b.icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;color:var(--text);">${b.name} ${unlocked ? '✓' : '🔒'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${b.desc}</div><div style="font-size:10px;color:var(--primary);font-weight:800;margin-top:5px;">${Math.min(b.got,b.need)} / ${b.need}</div><div class="ach-bar"><div class="ach-bar-fill" style="width:${Math.min(100,Math.round(b.got/b.need*100))}%"></div></div></div></div>`;
@@ -4240,7 +4262,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     function resetUserUI() {
         depositBal = 0; winningBal = 0; cachedPlayerStatsDoc = null; pendingProfilePhoto = null;
         { const nm = document.getElementById('next-match-card'); if(nm) nm.innerHTML = ''; }
-        myBonusXp = 0; streakHandled = false; myStreak = { count: 0, last: '' };
+        myBonusXp = 0; streakHandled = false; myStreak = { count: 0, last: '' }; myDailyMissions = { date: '', progress: {} };
         const setT = (id, v) => { const el = document.getElementById(id); if(el) el.innerText = v; };
         const setV = (id, v) => { const el = document.getElementById(id); if(el) el.value = v; };
         ['profile-bal-dep','profile-bal-win','wallet-balance-display','withdraw-available','stat-matches','stat-wins','stat-goals'].forEach(id => setT(id, 0));
@@ -4365,7 +4387,9 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     document.getElementById('ep-avatar-preview').src = avatar;
                     myBonusXp = Number(d.bonusXp) || 0;
                     myStreak = { count: Number(d.streakCount) || 0, last: d.streakLast || '' };
+                    myDailyMissions = { date: d.dailyMissionDate || '', progress: (d.dailyMissionProgress && typeof d.dailyMissionProgress === 'object') ? d.dailyMissionProgress : {} };
                     renderStreakCard();
+                    renderDailyMissions();
                     renderProfileAchievements();
                     handleDailyStreak(u.uid, d);
                     depositBal = d.deposit || 0;
@@ -4440,7 +4464,7 @@ if(target) target.classList.add('active');
                 document.querySelector('.tab-bar').classList.remove('hidden');
             }
             if(t === 'marketplace'){ try{ window.mkForceFresh && window.mkForceFresh(); }catch(_){} window.loadMarketplaceListings(); }
-            if(t === 'mymatches') loadMyMatches();
+            if(t === 'mymatches') { loadMyMatches(); completeDailyMission('my_matches'); }
             if(t === 'result') loadResults();
             if(t === 'profile') renderRulesPage();
             try{ window.etourDotsSeen && window.etourDotsSeen(t); }catch(_){}
@@ -4481,7 +4505,7 @@ if(target) target.classList.add('active');
                 document.getElementById('withdraw-available').innerText = winningBal;
             } else if(t === 'history') loadHistory();
             else if(t === 'notifications') loadNotifs();
-            else if(t === 'leaderboard') loadLeaderboard();
+            else if(t === 'leaderboard') { loadLeaderboard(); completeDailyMission('leaderboard'); }
             else if(t === 'edit-profile' && currentUser) {
                 document.getElementById('ep-username').value = currentUser.displayName || '';
                 document.getElementById('ep-email').value = currentUser.email || '';
@@ -4530,7 +4554,7 @@ if(target) target.classList.add('active');
 
                     const s1 = scoreNum(m.score1);
                     const s2 = scoreNum(m.score2);
-                    const isDone = m.matchStatus === 'completed' || m.winner === 'player1' || m.winner === 'player2' || (!Number.isNaN(s1) && !Number.isNaN(s2));
+                    const isDone = isMatchCompleted(m);
                     if(!isDone) return;
 
                     matches += 1;
@@ -4619,20 +4643,85 @@ if(target) target.classList.add('active');
         streakHandled = true;
         try {
             const today = todayKey(), yesterday = todayKey(-1);
-            if(d.streakLast === today) return;
-            const prev = Number(d.streakCount) || 0;
-            const count = d.streakLast === yesterday ? prev + 1 : 1;
-            const reward = Math.min(count, 7) * 10;
-            await update(ref(db, 'users/' + uid), {
-                streakCount: count,
-                streakLast: today,
-                bonusXp: (Number(d.bonusXp) || 0) + reward
+            let awarded = null;
+            const tx = await runTransaction(ref(db, 'users/' + uid), current => {
+                if(!current || current.streakLast === today) return;
+                const prev = Number(current.streakCount) || 0;
+                const count = current.streakLast === yesterday ? prev + 1 : 1;
+                const reward = Math.min(count, 7) * 10;
+                awarded = { count, reward, bonusXp: (Number(current.bonusXp) || 0) + reward };
+                return { ...current, streakCount: count, streakLast: today, bonusXp: awarded.bonusXp };
             });
-            Swal.mixin({ toast:true, position:'top', showConfirmButton:false, timer:2600, timerProgressBar:true })
-                .fire({ icon:'success', title:`🔥 ${count} দিনের স্ট্রিক! +${reward} XP` });
+            const saved = tx.snapshot && tx.snapshot.val();
+            if(saved) {
+                myBonusXp = Number(saved.bonusXp) || 0;
+                myStreak = { count: Number(saved.streakCount) || 0, last: saved.streakLast || '' };
+                renderStreakCard();
+                renderProfileAchievements();
+            }
+            if(tx.committed && awarded) {
+                try { await syncBonusXpToLeaderboard(uid, awarded.bonusXp); } catch(syncError) { console.warn('Streak XP leaderboard sync failed:', syncError); }
+                Swal.mixin({ toast:true, position:'top', showConfirmButton:false, timer:2600, timerProgressBar:true })
+                    .fire({ icon:'success', title:`🔥 ${awarded.count} দিনের স্ট্রিক! +${awarded.reward} XP` });
+            }
         } catch(e) {
             console.warn('Streak update failed', e);
         }
+    }
+
+    async function syncBonusXpToLeaderboard(uid, totalBonusXp) {
+        const points = Math.max(0, Number(totalBonusXp) || 0);
+        if(!uid) return;
+        await runTransaction(ref(db, `player_stats/${uid}`), current => {
+            const stats = current || {};
+            const playerName = currentUser && currentUser.uid === uid ? (currentUser.displayName || 'Player') : 'Player';
+            return { ...stats, username: stats.username || playerName, bonusXp: Math.max(Number(stats.bonusXp) || 0, points) };
+        });
+    }
+
+    // প্রতিদিনের non-cash XP মিশন: প্রতিটি কাজ একবারই পুরস্কার দেয়।
+    const DAILY_MISSION_ITEMS = [
+        { key:'my_matches', title:'আমার ম্যাচ দেখুন', desc:'আজ My Matches পেজটি খুলুন' },
+        { key:'leaderboard', title:'লিডারবোর্ড দেখুন', desc:'আজকের খেলোয়াড় র‍্যাংকিং দেখুন' },
+        { key:'tournament', title:'একটি টুর্নামেন্ট দেখুন', desc:'যেকোনো টুর্নামেন্টের বিস্তারিত খুলুন' }
+    ];
+    function renderDailyMissions() {
+        const box = document.getElementById('daily-missions-list');
+        const countEl = document.getElementById('daily-missions-count');
+        if(!box) return;
+        const today = todayKey();
+        const progress = myDailyMissions.date === today ? (myDailyMissions.progress || {}) : {};
+        const done = DAILY_MISSION_ITEMS.filter(x => progress[x.key]).length;
+        if(countEl) countEl.textContent = `${done}/${DAILY_MISSION_ITEMS.length} সম্পন্ন`;
+        box.innerHTML = DAILY_MISSION_ITEMS.map(x => `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(148,163,184,.18);"><div style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:${progress[x.key]?'rgba(16,185,129,.16)':'rgba(99,102,241,.14)'};color:${progress[x.key]?'#059669':'#818cf8'};font-weight:900;">${progress[x.key]?'✓':'+'}</div><div style="flex:1;min-width:0;"><b style="display:block;font-size:12px;">${x.title}</b><small style="font-size:10px;opacity:.75;">${x.desc}</small></div><b style="font-size:11px;white-space:nowrap;">${progress[x.key]?'পেয়েছেন':' +১০ XP'}</b></div>`).join('');
+    }
+    async function completeDailyMission(key) {
+        if(!currentUser || !DAILY_MISSION_ITEMS.some(x => x.key === key)) return;
+        const uid = currentUser.uid, today = todayKey();
+        try {
+            let awarded = false;
+            const tx = await runTransaction(ref(db, 'users/' + uid), current => {
+                if(!current) return;
+                const progress = current.dailyMissionDate === today && current.dailyMissionProgress && typeof current.dailyMissionProgress === 'object'
+                    ? { ...current.dailyMissionProgress } : {};
+                if(progress[key]) return;
+                progress[key] = true;
+                awarded = true;
+                return { ...current, dailyMissionDate: today, dailyMissionProgress: progress, bonusXp: (Number(current.bonusXp) || 0) + 10 };
+            });
+            const saved = tx.snapshot && tx.snapshot.val();
+            if(saved) {
+                myBonusXp = Number(saved.bonusXp) || 0;
+                myDailyMissions = { date: saved.dailyMissionDate || '', progress: saved.dailyMissionProgress || {} };
+                renderDailyMissions();
+                renderProfileAchievements();
+            }
+            if(tx.committed && awarded) {
+                try { await syncBonusXpToLeaderboard(uid, Number(saved && saved.bonusXp) || myBonusXp); } catch(syncError) { console.warn('Daily mission XP leaderboard sync failed:', syncError); }
+                Swal.mixin({ toast:true, position:'top', showConfirmButton:false, timer:1800 })
+                    .fire({ icon:'success', title:'Daily Mission সম্পন্ন! +10 XP' });
+            }
+        } catch(e) { console.warn('Daily mission update failed:', e); }
     }
 
     // ===== প্লেয়ার প্রোফাইল =====
@@ -4654,12 +4743,13 @@ if(target) target.classList.add('active');
         set('pp-name', name);
         set('pp-level', `Level ${lv.level} • ${lv.title}`);
         set('pp-rank', rank ? `🏅 লিডারবোর্ডে #${rank}` : '');
+        set('pp-player-id', 'ETOUR-' + String(uid));
         set('pp-matches', matches); set('pp-wins', wins); set('pp-goals', goals);
         set('pp-rate', rate + '%'); set('pp-xp', xp);
         set('pp-xp-next', `পরের লেভেলে ${500 - lv.into} XP বাকি`);
         const bar = document.getElementById('pp-xp-bar');
         if(bar) bar.style.width = (lv.into / 500 * 100) + '%';
-        const badges = etourMissionList(matches, wins, null).map(b => ({n:b.name, i:b.icon, ok:b.got >= b.need}));
+        const badges = etourMissionList(Number(p.completedTournaments || 0), Number(p.tournamentWins || 0), null, matches).map(b => ({n:b.name, i:b.icon, ok:b.got >= b.need}));
         const bEl = document.getElementById('pp-badges');
         if(bEl) bEl.innerHTML = badges.map(b =>
             `<div class="pp-badge ${b.ok ? '' : 'locked'}"><i class="fas ${b.i}"></i><span>${b.n}</span><span style="margin-left:auto;">${b.ok ? '✓' : '🔒'}</span></div>`
@@ -4719,34 +4809,22 @@ if(target) target.classList.add('active');
         if(!list) return;
         list.innerHTML = `<div class='empty-msg'>${appLanguage === 'bn' ? 'লিডারবোর্ড লোড হচ্ছে...' : 'Loading leaderboard...'}</div>`;
         try {
-            const [statsSnap, usersSnap] = await Promise.all([
-                get(ref(db, 'player_stats')),
-                get(ref(db, 'users'))
-            ]);
+            // লিডারবোর্ডে users root পড়া হবে না: সেখানে ইমেইল, ফোন ও ওয়ালেটের মতো
+            // ব্যক্তিগত তথ্য থাকতে পারে। শুধু player_stats-এর public-যোগ্য পরিসংখ্যান পড়ি।
+            const statsSnap = await get(ref(db, 'player_stats'));
             const rawStats = statsSnap.val() || {};
-            const rawUsers = usersSnap.val() || {};
             const merged = {};
 
             const ensurePlayer = (uid, fallbackName) => {
                 if(!merged[uid]) {
                     merged[uid] = {
                         username: fallbackName || 'Player',
-                        wins: 0, matches: 0, losses: 0, goalsScored: 0, xp: 0
+                        wins: 0, matches: 0, losses: 0, goalsScored: 0, xp: 0, bonusXp: 0, completedTournaments: 0, tournamentWins: 0
                     };
                 } else if(fallbackName && (!merged[uid].username || merged[uid].username === 'Player')) {
                     merged[uid].username = fallbackName;
                 }
             };
-
-            Object.entries(rawUsers).forEach(([uid, u]) => {
-                if(!u || typeof u !== 'object') return;
-                ensurePlayer(uid, u.username || u.displayName || u.name || (u.email ? u.email.split('@')[0] : 'Player'));
-                merged[uid].wins = Math.max(merged[uid].wins, Number(u.wins || 0));
-                merged[uid].matches = Math.max(merged[uid].matches, Number(u.matches || 0));
-                merged[uid].losses = Math.max(merged[uid].losses, Number(u.losses || 0));
-                merged[uid].goalsScored = Math.max(merged[uid].goalsScored, Number(u.goalsScored ?? u.goals ?? 0));
-                merged[uid].xp = Math.max(merged[uid].xp, Number(u.xp || 0));
-            });
 
             Object.entries(rawStats).forEach(([uid, s]) => {
                 if(!s || typeof s !== 'object') return;
@@ -4756,6 +4834,7 @@ if(target) target.classList.add('active');
                 merged[uid].losses = Math.max(merged[uid].losses, Number(s.losses || 0));
                 merged[uid].goalsScored = Math.max(merged[uid].goalsScored, Number(s.goalsScored ?? s.goals ?? 0));
                 merged[uid].xp = Math.max(merged[uid].xp, Number(s.xp || 0));
+                merged[uid].bonusXp = Math.max(merged[uid].bonusXp || 0, Number(s.bonusXp || 0));
             });
 
             // Also aggregate live scores & winners from brackets and completed tournaments
@@ -4767,7 +4846,7 @@ if(target) target.classList.add('active');
                     Object.values(matchesObj).forEach(m => {
                         if(!m || typeof m !== 'object') return;
                         const s1 = scoreNum(m.score1), s2 = scoreNum(m.score2);
-                        const done = m.matchStatus === 'completed' || m.winner === 'player1' || m.winner === 'player2' || (!Number.isNaN(s1) && !Number.isNaN(s2));
+                        const done = String(m.matchStatus || '').toLowerCase() === 'completed' || m.winner === 'player1' || m.winner === 'player2';
                         if(!done) return;
                         if(m.player1Id) {
                             bracketAgg[m.player1Id] = bracketAgg[m.player1Id] || { name: m.player1, matches:0, wins:0, losses:0, goals:0 };
@@ -4802,26 +4881,21 @@ if(target) target.classList.add('active');
                     const uid = p.uid || p.joinedBy || pkey;
                     ensurePlayer(uid, p.playerName || p.ign);
                     if(t.status === 'completed') {
-                        merged[uid].xp = Math.max(merged[uid].xp, 100);
+                        merged[uid].completedTournaments += 1;
                         if(t.winner && (t.winner === uid || t.winner === p.playerName || t.winner === p.ign)) {
-                            merged[uid].wins = Math.max(merged[uid].wins, 1);
-                            merged[uid].matches = Math.max(merged[uid].matches, 1);
-                            merged[uid].xp += 150;
+                            merged[uid].tournamentWins += 1;
                         }
                     }
                 });
             });
 
             Object.values(merged).forEach(p => {
-                if(!p.xp && (p.matches > 0 || p.wins > 0)) {
-                    p.xp = (p.matches * 50) + (p.wins * 150);
-                }
+                const tournamentXp = (Number(p.completedTournaments) || 0) * 100 + (Number(p.tournamentWins) || 0) * 150;
+                p.xp = Math.max(Number(p.xp) || 0, tournamentXp + (Number(p.bonusXp) || 0));
+                if(!p.xp && (p.matches > 0 || p.wins > 0)) p.xp = (p.matches * 50) + (p.wins * 150);
             });
 
-            // ডেইলি স্ট্রিকের বোনাস XP যোগ
-            Object.entries(rawUsers).forEach(([uid, u]) => {
-                if(u && merged[uid]) merged[uid].xp += Number(u.bonusXp) || 0;
-            });
+            // ব্যক্তিগত users/{uid} রেকর্ড না পড়ে player_stats-এর XP-ই ব্যবহার করা হয়।
 
             leaderboardCache = merged;
             renderLeaderboardRows(leaderboardCache);
@@ -5021,6 +5095,7 @@ if(target) target.classList.add('active');
     function openTournamentDetail(tid, addHistory = true) {
         const t = allTournaments.find(x => x.dbKey === tid);
         if(!t) return;
+        completeDailyMission('tournament');
         if (addHistory) history.pushState({ pageType: 'custom', view: 'tournament-detail', tid }, '', '#tournament-detail');
         toggleLoader(true);
         setTimeout(() => {
@@ -5128,39 +5203,34 @@ if(target) target.classList.add('active');
             const bracket = allBrackets[t.dbKey];
             let myMatchHTML = '';
             if(bracket && currentUser) {
-                const rounds = Object.keys(bracket).sort((a,b) => parseInt(a) - parseInt(b));
-                let found = false;
+                const rounds = Object.keys(bracket).sort((a,b) => (Number(a) || 0) - (Number(b) || 0));
                 for(const rn of rounds) {
-                    if(found) break;
-                    const matches = Object.entries(bracket[rn]);
+                    const matches = Object.entries(bracket[rn] || {});
                     for(const [mid, m] of matches) {
-                        if(m.player1Id === currentUser.uid || m.player2Id === currentUser.uid) {
-                            if(m.matchStatus !== 'completed') {
-                                const opponent = m.player1Id === currentUser.uid ? m.player2 : m.player1;
-                                myMatchHTML += `
-                                <div class="my-match-card">
-                                    <div class="mmc-header">
-                                        <div class="mmc-title">${esc(t.name)}</div>
-                                        <div class="mmc-status ${m.matchStatus==='live'?'tsp-live':'tsp-open'}">${esc(m.matchStatus || 'pending')}</div>
-                                    </div>
-                                    <div class="mmc-vs-row">
-                                        <div class="mmc-player">You</div>
-                                        <div class="mmc-vs">VS</div>
-                                        <div class="mmc-player">${esc(opponent || 'TBD')}</div>
-                                    </div>
-                                    <div class="mmc-details"><span>Round:</span><span>${rn}</span></div>
-                                    ${m.startTime ? `<div class="mmc-details"><span>Time:</span><span>${esc(m.startTime)}</span></div>` : ''}
-                                    <button type="button" class="mmc-action-btn mmc-btn-view" onclick="window.openBracketMatch('${t.dbKey}','${rn}','${mid}')">
-                                        <i class="fas fa-eye"></i> VIEW MATCH
-                                    </button>
-                                    <button type="button" class="mmc-action-btn mmc-btn-view" style="background:linear-gradient(135deg,#0d9488,#0f766e);box-shadow:0 4px 14px rgba(13,148,136,.22);" onclick="window.checkRoom('${t.dbKey}')">
-                                        <i class="fas fa-key"></i> ROOM ID &amp; PASSWORD
-                                    </button>
-                                </div>`;
-                                found = true;
-                                break;
-                            }
-                        }
+                        if(!m || (m.player1Id !== currentUser.uid && m.player2Id !== currentUser.uid)) continue;
+                        if(isMatchCompleted(m)) continue;
+                        const opponent = m.player1Id === currentUser.uid ? m.player2 : m.player1;
+                        const safeTid = jsArg(t.dbKey), safeRound = jsArg(rn), safeMid = jsArg(mid);
+                        myMatchHTML += `
+                        <div class="my-match-card">
+                            <div class="mmc-header">
+                                <div class="mmc-title">${esc(t.name)}</div>
+                                <div class="mmc-status ${m.matchStatus==='live'?'tsp-live':'tsp-open'}">${esc(m.matchStatus || 'pending')}</div>
+                            </div>
+                            <div class="mmc-vs-row">
+                                <div class="mmc-player">You</div>
+                                <div class="mmc-vs">VS</div>
+                                <div class="mmc-player">${esc(opponent || 'TBD')}</div>
+                            </div>
+                            <div class="mmc-details"><span>Round:</span><span>${esc(rn)}</span></div>
+                            ${m.startTime ? `<div class="mmc-details"><span>Time:</span><span>${esc(m.startTime)}</span></div>` : ''}
+                            <button type="button" class="mmc-action-btn mmc-btn-view" onclick="window.openBracketMatch(${safeTid},${safeRound},${safeMid})">
+                                <i class="fas fa-eye"></i> VIEW MATCH
+                            </button>
+                            <button type="button" class="mmc-action-btn mmc-btn-view" style="background:linear-gradient(135deg,#0d9488,#0f766e);box-shadow:0 4px 14px rgba(13,148,136,.22);" onclick="window.checkRoom(${safeTid})">
+                                <i class="fas fa-key"></i> ROOM ID &amp; PASSWORD
+                            </button>
+                        </div>`;
                     }
                 }
             }
@@ -5450,7 +5520,7 @@ if(target) target.classList.add('active');
             if(!bm || (bm.player1Id !== uid && bm.player2Id !== uid)) {
                 return Swal.fire('Access Denied', 'You are not a participant.', 'error');
             }
-            if(bm.matchStatus === 'completed' || (existing && existing.status === 'approved')) {
+            if(isMatchCompleted(bm) || (existing && String(existing.status || '').toLowerCase() === 'approved')) {
                 return Swal.fire('Error', 'এই ম্যাচের রেজাল্ট আগেই চূড়ান্ত হয়ে গেছে।', 'error');
             }
             const alreadyBy = existing && (existing.submittedBy === uid || (existing.submittedUids && existing.submittedUids[uid]));
@@ -5802,7 +5872,7 @@ if(target) target.classList.add('active');
             const rounds = Object.keys(bracket).sort((a,b) => parseInt(a) - parseInt(b));
             for(const rn of rounds) {
                 for(const [mid, m] of Object.entries(bracket[rn] || {})) {
-                    if(m && (m.player1Id === currentUser.uid || m.player2Id === currentUser.uid) && m.matchStatus !== 'completed') {
+                    if(m && (m.player1Id === currentUser.uid || m.player2Id === currentUser.uid) && !isMatchCompleted(m)) {
                         foundMatch = {round: rn, match: m, mid};
                         break;
                     }
@@ -6387,7 +6457,7 @@ if(target) target.classList.add('active');
                     const rounds = Object.keys(br).sort((x, y) => parseInt(x) - parseInt(y));
                     outer: for(const rn of rounds) {
                         for(const [mid, m] of Object.entries(br[rn] || {})) {
-                            if(m && (m.player1Id === uid || m.player2Id === uid) && m.matchStatus !== 'completed') {
+                            if(m && (m.player1Id === uid || m.player2Id === uid) && !isMatchCompleted(m)) {
                                 pending = { rn, mid, opp: m.player1Id === uid ? m.player2 : m.player1 };
                                 break outer;
                             }
