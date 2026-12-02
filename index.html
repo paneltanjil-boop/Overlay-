@@ -7754,5 +7754,112 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
     document.addEventListener('DOMContentLoaded', function () { apply(get()); });
 })();
 </script>
+<!-- ETOUR Free Help (FAQ) widget -->
+<style>
+#ai-fab{position:fixed;right:14px;bottom:calc(170px + env(safe-area-inset-bottom));z-index:9998;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;font-size:20px;box-shadow:0 4px 12px rgba(79,70,229,.4)}
+#ai-box{display:none;position:fixed;inset:auto 0 0 0;height:75dvh;z-index:9999;background:#fff;color:#111;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);flex-direction:column}
+#ai-head{padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;border-bottom:1px solid #eee}
+#ai-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ai-m{max-width:88%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.ai-u{align-self:flex-end;background:#4f46e5;color:#fff}
+.ai-b{align-self:flex-start;background:#f1f5f9}
+.ai-act{align-self:flex-start;border:0;border-radius:10px;color:#fff;padding:9px 14px;font-size:13px;font-weight:600}
+#ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid #eee;max-height:110px;overflow-y:auto}
+#ai-chips button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:14px;padding:5px 10px;font-size:12px}
+#ai-in{display:flex;gap:8px;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee}
+#ai-in input{flex:1;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:14px}
+#ai-in button{padding:0 16px;border:0;border-radius:10px;background:#4f46e5;color:#fff}
+</style>
+<button id="ai-fab" onclick="aiToggle()">🤖</button>
+<div id="ai-box">
+  <div id="ai-head"><span>ETOUR Help</span><span onclick="aiToggle()">✕</span></div>
+  <div id="ai-msgs"><div class="ai-m ai-b">আসসালামু আলাইকুম! নিচের প্রশ্ন চাপুন, অথবা নিজে লিখুন।</div></div>
+  <div id="ai-chips"></div>
+  <div id="ai-in"><input id="ai-q" placeholder="প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter')aiSend()"><button onclick="aiSend()">পাঠান</button></div>
+</div>
+<script>
+(function(){
+  // v = অ্যাপের ভিডিও গাইড (অ্যাডমিন যে লিংক দিয়েছে), s = true হলে Support (WhatsApp) বাটন আসবে
+  var FAQ=[
+   {q:"টাকা অ্যাড করব কীভাবে?",v:["addMoney","ভিডিও দেখুন"],
+    k:["add","অ্যাড","এড","জমা","deposit","ডিপোজিট","টাকা দিব","বিকাশ","নগদ","রকেট","bkash","nagad","rocket"],
+    a:"Wallet > Add Money খুলুন। bKash, Nagad বা Rocket বেছে নিন।\n১. অ্যাপে দেখানো নম্বরে শুধু Send Money করুন (Cash Out বা Payment নয়)।\n২. SMS থেকে সঠিক Transaction ID কপি করে বসান।\n৩. VERIFY চাপুন।\nমনে রাখবেন: একটি Transaction ID একবারই কাজ করে।"},
+   {q:"টাকা অ্যাড হয়নি / ব্যালেন্স আসেনি",s:true,v:["addMoney","অ্যাড মানি ভিডিও"],
+    k:["আসেনি","আসে নাই","আসছে না","হয়নি","হয় নাই","হচ্ছে না","balance","ব্যালেন্স","পাইনি","পাই নাই","কাটছে","কেটে"],
+    a:"১. Transaction ID ঠিক আছে কিনা মিলিয়ে দেখুন।\n২. Cash Out বা Payment করলে কাজ করবে না, শুধু Send Money কাজ করে।\n৩. একই ID দ্বিতীয়বার ব্যবহার করা যায় না।\n৪. Wallet > Transaction History দেখুন।\n\nতবুও না এলে নিচের বাটনে চেপে Support-এ জানান। সাথে Transaction ID, কত টাকা পাঠিয়েছেন আর স্ক্রিনশট দিন।"},
+   {q:"ম্যাচে জয়েন করব কীভাবে?",v:["joinTournament","জয়েনের ভিডিও"],
+    k:["join","জয়েন","জয়","ম্যাচ","এন্ট্রি","entry","ফি","fee","খেলব","খেলতে"],
+    a:"১. Wallet-এ যথেষ্ট ব্যালেন্স রাখুন।\n২. Home থেকে টুর্নামেন্ট বেছে এন্ট্রি ফি দেখুন।\n৩. Join চাপুন, ফি আপনার ব্যালেন্স থেকে কাটা হবে।\nজয়েন করতে আগে লগইন থাকতে হবে।"},
+   {q:"জয়েন করতে পারছি না",s:true,
+    k:["পারছি না","পারি না","হচ্ছে না জয়েন","জয়েন হচ্ছে না","ফুল","full","স্লট","slot","বন্ধ"],
+    a:"এগুলো দেখুন:\n• ব্যালেন্স এন্ট্রি ফি-র সমান বা বেশি আছে কিনা\n• টুর্নামেন্টের স্লট ফুল হয়ে গেছে কিনা\n• আগেই জয়েন করা আছে কিনা (My Matches দেখুন)\n• লগইন করা আছে কিনা\nসব ঠিক থাকলেও না হলে Support-এ জানান।"},
+   {q:"Room ID আর Password কোথায়?",v:["getRoom","রুম আইডির ভিডিও"],
+    k:["room","রুম","id","আইডি","password","পাসওয়ার্ড","পাস","overlay","ওভারলে","ভাসমান"],
+    a:"জয়েন করা ম্যাচের Room ID আর Password My Matches-এ পাবেন।\nগেমের ওপরেও দেখতে চাইলে 🔑 ভাসমান বাটন চালু করুন। এর জন্য ফোনের \"অন্য অ্যাপের ওপর দেখানো\" (Display over other apps) পারমিশন দিতে হবে। Copy বাটন চাপলে কপি হয়ে যাবে।"},
+   {q:"টাকা তুলব (Withdraw) কীভাবে?",
+    k:["withdraw","উইথড্র","তুলব","তুলা","তোলা","ক্যাশ","cash","টাকা পাব","মিনিমাম","minimum","সর্বনিম্ন","নিব"],
+    a:"Wallet > Withdraw খুলুন। bKash, Nagad বা Rocket বেছে নিন।\n• সর্বনিম্ন উইথড্র ১০০ টাকা\n• শুধু Winning ব্যালেন্স থেকে তোলা যায়\n• যে নম্বর দেবেন সেখানেই টাকা যাবে, ভুল নম্বরে গেলে ফেরত পাওয়া যায় না। তাই ভালো করে মিলিয়ে নিন।"},
+   {q:"উইথড্র করেছি, টাকা আসেনি",s:true,
+    k:["উইথড্র আসেনি","টাকা আসেনি","টাকা আসে নাই","পেন্ডিং","pending","দেরি","এখনো","এখনও"],
+    a:"উইথড্র রিকোয়েস্ট অ্যাডমিন যাচাই করে পাঠান, তাই কিছুটা সময় লাগতে পারে। Wallet > Transaction History-তে স্ট্যাটাস দেখুন।\nবেশি দেরি হলে নিচের বাটনে চেপে Support-এ জানান, সাথে আপনার নম্বর ও পরিমাণ দিন।"},
+   {q:"Deposited আর Winning ব্যালেন্স কী?",
+    k:["deposited","winning","উইনিং","ডিপোজিটেড","পার্থক্য"],
+    a:"Deposited হলো আপনি যে টাকা অ্যাড করেছেন। Winning হলো টুর্নামেন্টে জেতা টাকা। Withdraw করতে Winning ব্যালেন্স লাগে।"},
+   {q:"রেজাল্ট / প্রাইজ কোথায়?",s:true,
+    k:["result","রেজাল্ট","ফলাফল","প্রাইজ","prize","পুরস্কার","জিতলাম","জিতেছি","leaderboard","লিডারবোর্ড"],
+    a:"ম্যাচ শেষ হলে Result ট্যাবে ফলাফল দেখা যায়। জেতা টাকা অ্যাডমিন যাচাই করে আপনার Winning ব্যালেন্সে দেন। লিডারবোর্ডও অ্যাপে আছে।\nরেজাল্ট বা প্রাইজ নিয়ে সমস্যা থাকলে Support-এ জানান।"},
+   {q:"রুলস কোথায় দেখব?",
+    k:["rule","রুল","নিয়ম","নিয়মকানুন","রুলস"],
+    a:"Profile পেজে Tournament Rules খুলুন, সব ক্যাটেগরির নিয়ম সেখানে আছে।"},
+   {q:"কীভাবে খেলব?",v:["howPlay","কীভাবে খেলবেন ভিডিও"],
+    k:["how to play","কিভাবে খেলব","কীভাবে খেলব","শুরু","নতুন","গাইড","guide","কি করব","কী করব"],
+    a:"নতুন হলে এই ধাপে এগোন:\n১. রেজিস্টার/লগইন করুন\n২. Wallet-এ টাকা অ্যাড করুন\n৩. টুর্নামেন্টে Join করুন\n৪. My Matches থেকে Room ID নিয়ে খেলুন\n৫. জিতলে Winning ব্যালেন্স থেকে Withdraw করুন"},
+   {q:"ভিডিও সাবমিট কীভাবে?",
+    k:["video","ভিডিও","সাবমিট","submit","বাতিল","২৪"],
+    a:"ভিডিও সাবমিটের সময় ক্যাপশনে আইডি মেনশন করতে হবে। অপ্রাসঙ্গিক ভিডিও দিলে বাতিল হবে। পরপর ৩টি ভিডিও বাতিল হলে ২৪ ঘণ্টা সাবমিট বন্ধ থাকে। অ্যাডমিন যাচাই করে টাকা Winning ব্যালেন্সে দেন।"},
+   {q:"eFootball ID কেনা-বেচা",s:true,
+    k:["market","মার্কেট","ক্রয়","বিক্রয়","কেনা","বেচা","বিক্রি","আইডি কিনব","আইডি বেচব","interested"],
+    a:"Marketplace-এ eFootball ID কেনা-বেচার পোস্ট থাকে।\n• \"Interested\" চাপলে আইডি কেনা হয় না, শুধু অ্যাডমিনকে জানানো হয়\n• অ্যাডমিন নিশ্চিত না করা পর্যন্ত কাউকে টাকা পাঠাবেন না\n• Password, OTP বা recovery code কাউকে দেবেন না\n• আপনার WhatsApp নম্বর পাবলিকে দেখা যায় না, শুধু অ্যাডমিন দেখেন"},
+   {q:"লগইনে সমস্যা হচ্ছে",v:["login","লগইনের ভিডিও"],
+    k:["login","লগইন","লগিন","সাইন","google","গুগল","ঢুকতে","ঢুকা","ঢুকতে পারছি"],
+    a:"ইন্টারনেট ঠিক আছে কিনা দেখুন। সঠিক ইমেইল ও পাসওয়ার্ড দিন, অথবা Google দিয়ে সাইন ইন করুন। অ্যাপ আপডেট করা থাকলে ভালো।"},
+   {q:"পাসওয়ার্ড ভুলে গেছি",v:["forgotPassword","ভিডিও দেখুন"],s:true,
+    k:["ভুলে","forgot","পাসওয়ার্ড ভুল","রিসেট","reset"],
+    a:"লগইন পেজে \"পাসওয়ার্ড ভুলে গেলে\" চাপুন, ইমেইলে রিসেট লিংক যাবে। ইনবক্স না পেলে Spam ফোল্ডার দেখুন।"},
+   {q:"অ্যাপ আপডেট করব কীভাবে?",
+    k:["update","আপডেট","নতুন ভার্সন","ভার্সন","version","apk","এপিকে"],
+    a:"নতুন ভার্সন এলে অ্যাপে \"এখনই আপডেট করুন\" বাটন আসবে। সেটা চাপলে APK ডাউনলোড হয়ে ইনস্টল শুরু হবে। ইনস্টলের সময় \"অজানা উৎস থেকে ইনস্টল\" অনুমতি চাইলে দিন।"},
+   {q:"প্রোফাইল / ভাষা বদলাব",
+    k:["profile","প্রোফাইল","নাম বদল","ভাষা","language","bangla","english","সাউন্ড","sound","ভাইব্রেশন"],
+    a:"Profile > Edit Profile থেকে নাম ইত্যাদি বদলানো যায়। একই জায়গায় ভাষা (বাংলা/English), সাউন্ড আর ভাইব্রেশন সেটিংও আছে।"},
+   {q:"নোটিফিকেশন আসছে না",
+    k:["notification","নোটিফিকেশন","নোটিফ","বিজ্ঞপ্তি"],
+    a:"ফোনের Settings > Apps > ETOUR > Notifications চালু আছে কিনা দেখুন। অ্যাপে লগইন করা থাকলে নোটিফিকেশন আসবে।"},
+   {q:"হ্যাক বা টাকা হারিয়েছে",s:true,
+    k:["hack","হ্যাক","হারিয়ে","প্রতারণা","ঠকিয়ে","চুরি","ঠকা","scam","ভুল নম্বরে"],
+    a:"এটা গুরুতর বিষয়। এখনই নিচের বাটনে চেপে Support-এ জানান। ইউজারনেম, Transaction ID আর স্ক্রিনশট সাথে দিন। অন্য কাউকে পাসওয়ার্ড বা OTP দেবেন না।"},
+   {q:"অ্যাডমিনের সাথে কথা বলব",s:true,
+    k:["admin","অ্যাডমিন","এডমিন","support","সাপোর্ট","যোগাযোগ","whatsapp","হোয়াটসঅ্যাপ","হোয়াটস","নম্বর","কথা"],
+    a:"নিচের বাটন চাপলেই সরাসরি Support-এ (WhatsApp) চলে যাবেন।"}
+  ];
+  var SUP="এই বিষয়ে আমি নিশ্চিত নই। নিচের বাটনে চেপে সরাসরি Support-এ জানান।";
+  var box=document.getElementById('ai-msgs'),chips=document.getElementById('ai-chips');
+  function scroll(){box.scrollTop=box.scrollHeight;}
+  function add(t,c){var d=document.createElement('div');d.className='ai-m '+c;d.textContent=t;box.appendChild(d);scroll();}
+  function btn(label,color,fn){var b=document.createElement('button');b.className='ai-act';b.textContent=label;b.style.background=color;b.onclick=fn;box.appendChild(b);scroll();}
+  function openSup(){try{if(typeof window.openSupport==='function')window.openSupport();}catch(e){}}
+  function norm(s){return s.toLowerCase().replace(/[?।.,!]/g,' ');}
+  function find(q){q=norm(q);var best=null,bs=0;FAQ.forEach(function(f){var s=0;f.k.forEach(function(w){if(q.indexOf(w.toLowerCase())>-1)s+=w.length>2?2:1;});if(s>bs){bs=s;best=f;}});return bs>=2?best:null;}
+  function answer(f){
+    if(!f){add(SUP,'ai-b');btn('🎧 Support-এ জানান (WhatsApp)','#0284c7',openSup);return;}
+    add(f.a,'ai-b');
+    if(f.v)btn('▶ '+f.v[1],'#4f46e5',function(){try{window.openVideo(f.v[0]);}catch(e){}});
+    if(f.s)btn('🎧 Support-এ জানান (WhatsApp)','#0284c7',openSup);
+  }
+  window.aiToggle=function(){var b=document.getElementById('ai-box');b.style.display=b.style.display==='flex'?'none':'flex';};
+  window.aiSend=function(){var i=document.getElementById('ai-q'),q=i.value.trim();if(!q)return;i.value='';add(q,'ai-u');answer(find(q));};
+  FAQ.forEach(function(f){var b=document.createElement('button');b.textContent=f.q;b.onclick=function(){add(f.q,'ai-u');answer(f);};chips.appendChild(b);});
+})();
+</script>
 </body>
 </html>
