@@ -1980,7 +1980,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     <button type="button" class="fu-btn" id="fu-btn" onclick="openUpdateLink()"><i class="fas fa-download"></i> এখনই আপডেট করুন</button>
 </div>
 
-<div class="fab-telegram" onclick="window.etourSupportMenu()">
+<div class="fab-telegram" onclick="window.etourChatOpen()">
     <img src="https://img.icons8.com/?size=100&id=yjJvTQzQoKEy&format=png&color=000000" alt="Support">
     <span class="fab-label">সাপোর্ট</span>
 </div>
@@ -6599,7 +6599,7 @@ if(target) target.classList.add('active');
     window.addEventListener('popstate', function(event) {
         // ১) খোলা popup / modal থাকলে Back চাপলে আগে সেটি বন্ধ হবে, পেজ বদলাবে না
         const swalOpen = !!(window.Swal && Swal.isVisible());
-        const openModal = document.querySelector('.modal.active, .lang-modal-overlay.active, #rf-overlay.active');
+        const openModal = document.querySelector('.modal.active, .lang-modal-overlay.active, #rf-overlay.active, .eh-modal.active');
         if(swalOpen || openModal) {
             if(openModal) openModal.classList.remove('active');
             history.pushState(lastHistState, '', lastHistHash);   // যে পেজে ছিলাম সেখানেই থাকি
@@ -7754,154 +7754,235 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
     document.addEventListener('DOMContentLoaded', function () { apply(get()); });
 })();
 </script>
-<!-- ETOUR Support Menu + Help blocks + Achievements page -->
+<!-- ETOUR Support Chat + Achievements page -->
 <style>
-.eh-ov{position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
-.eh-ov.on{opacity:1;pointer-events:auto}
-.eh-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--card,#fff);color:var(--text,#0f172a);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.28);transform:translateY(105%);transition:transform .38s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);font-family:inherit}
-.eh-sheet.on{transform:translateY(0)}
-.eh-grab{width:42px;height:4px;border-radius:9px;background:var(--border,#e2e8f0);margin:10px auto 2px;flex-shrink:0}
-.eh-head{display:flex;align-items:center;gap:10px;padding:10px 18px 12px;flex-shrink:0}
-.eh-head h3{flex:1;margin:0;font-size:18px;font-weight:900}
-.eh-x{width:34px;height:34px;border:0;border-radius:50%;background:var(--border,#e2e8f0);color:var(--text,#0f172a);font-size:15px;flex-shrink:0}
-.eh-x:active,.eh-opt:active,.eh-blk:active,.eh-back:active,.ach-open:active{transform:scale(.95)}
-/* Support menu */
-#eh-menu{padding:0 16px 18px}
-.eh-opt{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;padding:15px 16px;margin-top:10px;color:#fff;text-align:left;font-family:inherit;flex-shrink:0;transition:transform .15s;animation:ehPop .5s cubic-bezier(.16,1,.3,1) both;position:relative;overflow:hidden}
-.eh-opt::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:ehShine 3s infinite}
-.eh-opt.wa{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 8px 20px rgba(34,197,94,.35)}
-.eh-opt.bot{background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 8px 20px rgba(99,102,241,.38);animation-delay:.08s}
-.eh-ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.eh-opt b{display:block;font-size:15.5px;font-weight:900}
-.eh-opt small{display:block;font-size:11.5px;opacity:.85;margin-top:2px}
-.eh-opt .eh-arr{margin-left:auto;opacity:.8}
-/* Help blocks */
-#eh-help{height:80dvh}
-.eh-wrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
-.eh-scroll{flex:1;overflow-y:auto;padding:2px 16px 70px;-webkit-overflow-scrolling:touch}
-.eh-note{font-size:12.5px;color:var(--text-muted,#8293aa);margin:0 2px 10px}
-.eh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.eh-blk{border:1px solid var(--border,#e2e8f0);background:var(--card,#fff);color:var(--text,#0f172a);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;text-align:left;font-family:inherit;font-weight:800;font-size:13.5px;line-height:1.35;box-shadow:0 3px 10px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s;animation:ehPop .5s cubic-bezier(.16,1,.3,1) both;flex-shrink:0}
-.eh-blk i{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;background:linear-gradient(135deg,#6366f1,#a855f7)}
-.eh-fade{position:absolute;left:0;right:0;bottom:0;height:86px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:linear-gradient(to top,var(--card,#fff) 30%,transparent);pointer-events:none;opacity:0;transition:opacity .25s}
+.eh-modal{display:none}
+.eh-modal.active{display:flex}
+#eh-chat{position:fixed;inset:0;z-index:3200;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);align-items:flex-end;justify-content:center;font-family:inherit}
+#eh-chat.active{animation:ehFade .25s ease-out}
+.eh-sheet{width:100%;max-width:560px;height:92dvh;background:var(--bg,#f1f5f9);color:var(--text,#0f172a);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
+#eh-chat.active .eh-sheet{animation:ehUp .4s cubic-bezier(.16,1,.3,1) both}
+.eh-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;flex-shrink:0}
+.eh-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.eh-top h3{margin:0;font-size:16.5px;font-weight:900}
+.eh-top small{display:flex;align-items:center;gap:6px;font-size:11.5px;opacity:.95;margin-top:2px}
+.eh-top small::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:ehPulse 1.8s infinite}
+.eh-top .eh-sp{flex:1}
+.eh-x{width:36px;height:36px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-size:15px;flex-shrink:0}
+.eh-x:active,.eh-chip:active,.eh-cbtn:active,.ach-open:active{transform:scale(.95)}
+#eh-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.eh-b{max-width:84%;padding:9px 12px 6px;font-size:14px;line-height:1.6;flex-shrink:0;animation:ehPop .35s cubic-bezier(.16,1,.3,1) both}
+.eh-b .eh-t{white-space:pre-line;word-break:break-word}
+.eh-time{font-size:10px;opacity:.65;text-align:right;margin-top:3px}
+.eh-time i{color:#7dd3fc;margin-left:2px}
+.eh-b.bot{align-self:flex-start;background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:4px 16px 16px 16px;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+.eh-b.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:16px 16px 4px 16px;box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.eh-b.me .eh-time{opacity:.85}
+.eh-typing{display:flex;gap:5px;padding:12px 14px}
+.eh-typing span{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:ehDot 1s infinite}
+.eh-typing span:nth-child(2){animation-delay:.15s}.eh-typing span:nth-child(3){animation-delay:.3s}
+.eh-panel{flex-shrink:0;background:var(--card,#fff);border-top:1px solid var(--border,#e2e8f0);position:relative}
+.eh-plabel{font-size:12px;font-weight:800;color:var(--text-muted,#8293aa);padding:9px 14px 4px}
+#eh-scroll{max-height:196px;overflow-y:auto;padding:4px 12px 44px;-webkit-overflow-scrolling:touch}
+#eh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eh-chip{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--border,#e2e8f0);background:var(--bg,#f8fafc);color:var(--text,#0f172a);border-radius:14px;padding:7px 9px;text-align:left;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.3;transition:transform .15s;animation:ehPop .45s cubic-bezier(.16,1,.3,1) both;flex-shrink:0}
+.eh-chip i{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0;background:linear-gradient(135deg,#6366f1,#a855f7)}
+.eh-chip[disabled]{opacity:.55}
+.eh-fade{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;background:linear-gradient(to top,var(--card,#fff) 35%,transparent);pointer-events:none;opacity:0;transition:opacity .25s}
 .eh-fade.on{opacity:1}
-.eh-fade span{pointer-events:auto;border-radius:99px;padding:7px 16px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 6px 16px rgba(99,102,241,.45);animation:ehBounce 1.3s ease-in-out infinite}
-.eh-ans{padding:0 16px 20px;overflow-y:auto;flex:1;min-height:0;animation:ehPop .4s cubic-bezier(.16,1,.3,1) both}
-.eh-back{border:0;border-radius:12px;padding:9px 14px;background:var(--border,#e2e8f0);color:var(--text,#0f172a);font-weight:800;font-size:13px;margin:0 0 12px;font-family:inherit}
-.eh-card{border:1px solid var(--border,#e2e8f0);border-radius:18px;padding:16px;background:var(--card,#fff);box-shadow:0 3px 10px rgba(15,23,42,.06)}
-.eh-card h4{margin:0 0 10px;font-size:16px;font-weight:900}
-.eh-card p{margin:0;font-size:14px;line-height:1.75;white-space:pre-line}
+.eh-fade span{pointer-events:auto;border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 5px 14px rgba(99,102,241,.45);animation:ehBounce 1.3s ease-in-out infinite}
+.eh-contact{flex-shrink:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--card,#fff);border-top:1px solid var(--border,#e2e8f0)}
+.eh-contact p{margin:0 0 8px;text-align:center;font-size:12px;font-weight:800;color:var(--text-muted,#8293aa)}
+.eh-crow{display:flex;gap:10px}
+.eh-cbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 8px;color:#fff;font-family:inherit;font-weight:900;font-size:13.5px;position:relative;overflow:hidden;transition:transform .15s}
+.eh-cbtn.wa{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 6px 16px rgba(34,197,94,.35)}
+.eh-cbtn.tg{background:linear-gradient(135deg,#38bdf8,#229ED9);box-shadow:0 6px 16px rgba(34,158,217,.38)}
+.eh-cbtn i{font-size:18px}
+.eh-cbtn::after,.ach-open::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);animation:ehShine 3.2s infinite}
 /* Achievements */
 .ach-open{display:flex;align-items:center;gap:13px;width:100%;border:0;border-radius:18px;padding:15px 16px;color:#fff;text-align:left;font-family:inherit;background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 8px 20px rgba(245,158,11,.35);transition:transform .15s;position:relative;overflow:hidden}
-.ach-open::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);animation:ehShine 3.2s infinite}
-.ach-open .eh-ico{font-size:21px}
+.ach-open .eh-ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
 .ach-open b{display:block;font-size:16px;font-weight:900}
-.ach-open small{display:block;font-size:12px;opacity:.9;margin-top:2px}
+.ach-open small{display:block;font-size:12px;opacity:.92;margin-top:2px}
 .ach-open .eh-arr{margin-left:auto}
-#ach-overlay{position:fixed;inset:0;z-index:9000;background:var(--bg,#f1f5f9);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);padding-top:env(safe-area-inset-top);font-family:inherit}
-#ach-overlay.on{transform:translateX(0)}
+#ach-overlay{position:fixed;inset:0;z-index:3200;background:var(--bg,#f1f5f9);flex-direction:column;padding-top:env(safe-area-inset-top);font-family:inherit}
+#ach-overlay.active{animation:ehSlide .35s cubic-bezier(.16,1,.3,1) both}
 .ach-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;flex-shrink:0}
 .ach-top button{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-size:16px}
 .ach-top h3{margin:0;font-size:18px;font-weight:900;flex:1}
 .ach-top small{font-weight:800;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:99px;font-size:12px}
 #ach-body{flex:1;overflow-y:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-@keyframes ehPop{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+.eh-acts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.eh-act{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:12px;padding:11px 12px;color:#fff;font-family:inherit;font-weight:800;font-size:13px;text-align:left;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 5px 14px rgba(99,102,241,.32);transition:transform .15s;flex-shrink:0;position:relative;overflow:hidden}
+.eh-act span{flex:1}
+.eh-act:active{transform:scale(.96)}
+.eh-act .eh-go{font-size:11px;opacity:.8}
+.eh-act.wa{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 5px 14px rgba(34,197,94,.35)}
+.eh-act::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:ehShine 3.4s infinite}
+@keyframes ehFade{from{opacity:0}to{opacity:1}}
+@keyframes ehUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes ehSlide{from{transform:translateX(100%)}to{transform:none}}
+@keyframes ehPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes ehShine{0%{left:-60%}55%,100%{left:130%}}
-@keyframes ehBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.eh-opt,.eh-blk,.eh-fade span,.eh-opt::after,.ach-open::after{animation:none!important}}
+@keyframes ehBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ehDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+@keyframes ehPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%,100%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+@media (prefers-reduced-motion:reduce){.eh-chip,.eh-b,.eh-fade span,.eh-cbtn::after,.ach-open::after,.eh-act::after,.eh-typing span{animation:none!important}}
 </style>
 
-<div class="eh-ov" id="eh-ov" onclick="etourCloseAll()"></div>
-
-<div class="eh-sheet" id="eh-menu-sheet">
-  <div class="eh-grab"></div>
-  <div class="eh-head"><h3>সাপোর্ট</h3><button class="eh-x" onclick="etourCloseAll()"><i class="fas fa-xmark"></i></button></div>
-  <div id="eh-menu">
-    <button class="eh-opt wa" onclick="etourWhatsApp()"><span class="eh-ico"><i class="fa-brands fa-whatsapp"></i></span><span><b>হোয়াটসঅ্যাপে যোগাযোগ করুন</b><small>সরাসরি অ্যাডমিনকে মেসেজ পাঠান</small></span><i class="fas fa-chevron-right eh-arr"></i></button>
-    <button class="eh-opt bot" onclick="etourHelpOpen()"><span class="eh-ico"><i class="fas fa-robot"></i></span><span><b>বটের মাধ্যমে সমাধান করুন</b><small>সাধারণ সমস্যার দ্রুত উত্তর পান</small></span><i class="fas fa-chevron-right eh-arr"></i></button>
-  </div>
-</div>
-
-<div class="eh-sheet" id="eh-help">
-  <div class="eh-grab"></div>
-  <div class="eh-head"><h3 id="eh-title">কী সমস্যা হচ্ছে?</h3><button class="eh-x" onclick="etourCloseAll()"><i class="fas fa-xmark"></i></button></div>
-  <div class="eh-wrap" id="eh-listview">
-    <div class="eh-scroll" id="eh-scroll">
-      <p class="eh-note">নিচের যেকোনো একটি বক্স চাপুন 👇</p>
-      <div class="eh-grid" id="eh-grid"></div>
+<div id="eh-chat" class="eh-modal" onclick="if(event.target===this)etourChatClose()">
+  <div class="eh-sheet">
+    <div class="eh-top">
+      <div class="eh-av"><i class="fas fa-headset"></i></div>
+      <div><h3>ETOUR সাপোর্ট</h3><small>অনলাইন</small></div>
+      <div class="eh-sp"></div>
+      <button class="eh-x" onclick="etourChatClose()"><i class="fas fa-xmark"></i></button>
     </div>
-    <div class="eh-fade" id="eh-fade"><span onclick="document.getElementById('eh-scroll').scrollBy({top:260,behavior:'smooth'})">আরও নিচে আছে <i class="fas fa-chevron-down"></i></span></div>
+    <div id="eh-msgs"></div>
+    <div class="eh-panel">
+      <div class="eh-plabel">নিচের অপশন থেকে বেছে নিন 👇</div>
+      <div id="eh-scroll"><div id="eh-grid"></div></div>
+      <div class="eh-fade" id="eh-fade"><span onclick="document.getElementById('eh-scroll').scrollBy({top:150,behavior:'smooth'})">আরও আছে <i class="fas fa-chevron-down"></i></span></div>
+    </div>
+    <div class="eh-contact">
+      <p>সমাধান না হলে সরাসরি যোগাযোগ করুন</p>
+      <div class="eh-crow">
+        <button class="eh-cbtn wa" onclick="etourWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+        <button class="eh-cbtn tg" onclick="etourTelegram()"><i class="fa-brands fa-telegram"></i> Telegram</button>
+      </div>
+    </div>
   </div>
-  <div class="eh-ans" id="eh-ansview" style="display:none"></div>
 </div>
 
-<div id="ach-overlay">
+<div id="ach-overlay" class="eh-modal">
   <div class="ach-top"><button onclick="etourCloseAch()"><i class="fas fa-arrow-left"></i></button><h3>আমার অর্জন</h3><small id="ach-pill"></small></div>
   <div id="ach-body"></div>
 </div>
 
 <script>
 (function(){
+  var TG_LINK='https://t.me/+8801304050202';
   var FAQ=[
-   {t:"টাকা অ্যাড করা",ic:"fa-wallet",a:"Wallet > Add Money খুলুন। bKash, Nagad বা Rocket বেছে নিন।\n১. অ্যাপে দেখানো নম্বরে শুধু Send Money করুন (Cash Out বা Payment নয়)।\n২. SMS থেকে সঠিক Transaction ID কপি করে বসান।\n৩. VERIFY চাপুন।\n\nমনে রাখবেন: একটি Transaction ID একবারই কাজ করে।"},
-   {t:"টাকা অ্যাড হয়নি / ব্যালেন্স আসেনি",ic:"fa-circle-exclamation",c:"#ef4444,#f97316",a:"১. Transaction ID ঠিক আছে কিনা মিলিয়ে দেখুন।\n২. Cash Out বা Payment করলে কাজ করবে না, শুধু Send Money কাজ করে।\n৩. একই ID দ্বিতীয়বার ব্যবহার করা যায় না।\n৪. Wallet > Transaction History দেখুন।\n\nতবুও না এলে হোম স্ক্রিনের সাপোর্ট বাটন চেপে হোয়াটসঅ্যাপে জানান। সাথে Transaction ID, কত টাকা পাঠিয়েছেন আর স্ক্রিনশট দিন।"},
-   {t:"ম্যাচে জয়েন করা",ic:"fa-gamepad",a:"১. Wallet-এ যথেষ্ট ব্যালেন্স রাখুন।\n২. Home থেকে টুর্নামেন্ট বেছে এন্ট্রি ফি দেখুন।\n৩. Join চাপুন, ফি আপনার ব্যালেন্স থেকে কাটা হবে।\n\nজয়েন করতে আগে লগইন থাকতে হবে।"},
-   {t:"জয়েন করতে পারছি না",ic:"fa-ban",c:"#ef4444,#f97316",a:"এগুলো দেখুন:\n• ব্যালেন্স এন্ট্রি ফি-র সমান বা বেশি আছে কিনা\n• টুর্নামেন্টের স্লট ফুল হয়ে গেছে কিনা\n• আগেই জয়েন করা আছে কিনা (My Matches দেখুন)\n• লগইন করা আছে কিনা\n\nসব ঠিক থাকলেও না হলে সাপোর্ট বাটন চেপে হোয়াটসঅ্যাপে জানান।"},
-   {t:"Room ID আর Password",ic:"fa-key",c:"#0ea5e9,#6366f1",a:"জয়েন করা ম্যাচের Room ID আর Password My Matches-এ পাবেন।\n\nগেমের ওপরেও দেখতে চাইলে 🔑 ভাসমান বাটন চালু করুন। এর জন্য ফোনের \"অন্য অ্যাপের ওপর দেখানো\" (Display over other apps) পারমিশন দিতে হবে। Copy বাটন চাপলে কপি হয়ে যাবে।"},
-   {t:"টাকা তোলা (Withdraw)",ic:"fa-money-bill-transfer",c:"#22c55e,#15803d",a:"Wallet > Withdraw খুলুন। bKash, Nagad বা Rocket বেছে নিন।\n• সর্বনিম্ন উইথড্র ১০০ টাকা\n• শুধু Winning ব্যালেন্স থেকে তোলা যায়\n• যে নম্বর দেবেন সেখানেই টাকা যাবে, ভুল নম্বরে গেলে ফেরত পাওয়া যায় না। তাই ভালো করে মিলিয়ে নিন।"},
-   {t:"উইথড্র করেছি, টাকা আসেনি",ic:"fa-hourglass-half",c:"#f59e0b,#ea580c",a:"উইথড্র রিকোয়েস্ট অ্যাডমিন যাচাই করে পাঠান, তাই কিছুটা সময় লাগতে পারে। Wallet > Transaction History-তে স্ট্যাটাস দেখুন।\n\nবেশি দেরি হলে সাপোর্ট বাটন চেপে হোয়াটসঅ্যাপে জানান, সাথে আপনার নম্বর ও পরিমাণ দিন।"},
-   {t:"Deposited ও Winning ব্যালেন্স",ic:"fa-scale-balanced",a:"Deposited হলো আপনি যে টাকা অ্যাড করেছেন।\nWinning হলো টুর্নামেন্টে জেতা টাকা।\n\nWithdraw করতে Winning ব্যালেন্স লাগে।"},
-   {t:"রেজাল্ট ও প্রাইজ",ic:"fa-trophy",c:"#f59e0b,#ea580c",a:"ম্যাচ শেষ হলে Result ট্যাবে ফলাফল দেখা যায়। জেতা টাকা অ্যাডমিন যাচাই করে আপনার Winning ব্যালেন্সে দেন। লিডারবোর্ডও অ্যাপে আছে।\n\nরেজাল্ট বা প্রাইজ নিয়ে সমস্যা থাকলে সাপোর্ট বাটন চেপে হোয়াটসঅ্যাপে জানান।"},
-   {t:"রুলস কোথায়?",ic:"fa-book",a:"Profile পেজে Tournament Rules খুলুন, সব ক্যাটেগরির নিয়ম সেখানে আছে।"},
-   {t:"নতুন হলে কীভাবে খেলব?",ic:"fa-play",c:"#22c55e,#15803d",a:"১. রেজিস্টার/লগইন করুন\n২. Wallet-এ টাকা অ্যাড করুন\n৩. টুর্নামেন্টে Join করুন\n৪. My Matches থেকে Room ID নিয়ে খেলুন\n৫. জিতলে Winning ব্যালেন্স থেকে Withdraw করুন"},
-   {t:"ভিডিও সাবমিট",ic:"fa-video",a:"ভিডিও সাবমিটের সময় ক্যাপশনে আইডি মেনশন করতে হবে। অপ্রাসঙ্গিক ভিডিও দিলে বাতিল হবে। পরপর ৩টি ভিডিও বাতিল হলে ২৪ ঘণ্টা সাবমিট বন্ধ থাকে।\n\nঅ্যাডমিন যাচাই করে টাকা Winning ব্যালেন্সে দেন।"},
-   {t:"eFootball ID কেনা-বেচা",ic:"fa-store",c:"#0ea5e9,#6366f1",a:"Marketplace-এ eFootball ID কেনা-বেচার পোস্ট থাকে।\n• \"Interested\" চাপলে আইডি কেনা হয় না, শুধু অ্যাডমিনকে জানানো হয়\n• অ্যাডমিন নিশ্চিত না করা পর্যন্ত কাউকে টাকা পাঠাবেন না\n• Password, OTP বা recovery code কাউকে দেবেন না\n• আপনার WhatsApp নম্বর পাবলিকে দেখা যায় না, শুধু অ্যাডমিন দেখেন"},
+   {t:"টাকা অ্যাড করা",ic:"fa-wallet",go:[["Add Money খুলুন","fa-wallet","sub","add-money"]],a:"Add Money পেজে bKash, Nagad বা Rocket বেছে নিন।\n১. অ্যাপে দেখানো নম্বরে শুধু Send Money করুন (Cash Out বা Payment নয়)।\n২. SMS থেকে সঠিক Transaction ID কপি করে বসান।\n৩. VERIFY চাপুন।\n\nমনে রাখবেন: একটি Transaction ID একবারই কাজ করে।"},
+   {t:"টাকা অ্যাড হয়নি / ব্যালেন্স আসেনি",ic:"fa-circle-exclamation",c:"#ef4444,#f97316",go:[["Transaction History দেখুন","fa-clock-rotate-left","sub","history"],["আবার Add Money করুন","fa-wallet","sub","add-money"]],a:"১. Transaction ID ঠিক আছে কিনা মিলিয়ে দেখুন।\n২. Cash Out বা Payment করলে কাজ করবে না, শুধু Send Money কাজ করে।\n৩. একই ID দ্বিতীয়বার ব্যবহার করা যায় না।\n৪. Transaction History-তে স্ট্যাটাস দেখুন।"},
+   {t:"ম্যাচে জয়েন করা",ic:"fa-gamepad",go:[["টুর্নামেন্ট দেখুন","fa-gamepad","tab","home"]],a:"১. Wallet-এ যথেষ্ট ব্যালেন্স রাখুন।\n২. টুর্নামেন্ট বেছে এন্ট্রি ফি দেখুন।\n৩. Join চাপুন, ফি আপনার ব্যালেন্স থেকে কাটা হবে।\n\nজয়েন করতে আগে লগইন থাকতে হবে।"},
+   {t:"জয়েন করতে পারছি না",ic:"fa-ban",c:"#ef4444,#f97316",go:[["My Matches দেখুন","fa-list-check","tab","mymatches"],["Wallet ব্যালেন্স দেখুন","fa-wallet","sub","wallet"]],a:"এগুলো দেখুন:\n• ব্যালেন্স এন্ট্রি ফি-র সমান বা বেশি আছে কিনা\n• টুর্নামেন্টের স্লট ফুল হয়ে গেছে কিনা\n• আগেই জয়েন করা আছে কিনা\n• লগইন করা আছে কিনা"},
+   {t:"Room ID আর Password",ic:"fa-key",c:"#0ea5e9,#6366f1",go:[["My Matches খুলুন","fa-list-check","tab","mymatches"]],a:"জয়েন করা ম্যাচের Room ID আর Password My Matches-এ পাবেন।\n\nগেমের ওপরেও দেখতে চাইলে 🔑 ভাসমান বাটন চালু করুন। এর জন্য ফোনের \"অন্য অ্যাপের ওপর দেখানো\" (Display over other apps) পারমিশন দিতে হবে। Copy বাটন চাপলে কপি হয়ে যাবে।"},
+   {t:"টাকা তোলা (Withdraw)",ic:"fa-money-bill-transfer",c:"#22c55e,#15803d",go:[["Withdraw খুলুন","fa-money-bill-transfer","sub","withdraw"]],a:"Withdraw পেজে bKash, Nagad বা Rocket বেছে নিন।\n• সর্বনিম্ন উইথড্র ১০০ টাকা\n• শুধু Winning ব্যালেন্স থেকে তোলা যায়\n• যে নম্বর দেবেন সেখানেই টাকা যাবে, ভুল নম্বরে গেলে ফেরত পাওয়া যায় না। তাই ভালো করে মিলিয়ে নিন।"},
+   {t:"উইথড্র করেছি, টাকা আসেনি",ic:"fa-hourglass-half",c:"#f59e0b,#ea580c",go:[["Transaction History দেখুন","fa-clock-rotate-left","sub","history"]],a:"উইথড্র রিকোয়েস্ট অ্যাডমিন যাচাই করে পাঠান, তাই কিছুটা সময় লাগতে পারে। Transaction History-তে স্ট্যাটাস দেখুন।\n\nবেশি দেরি হলে আপনার নম্বর ও পরিমাণ সহ আমাদের জানান।"},
+   {t:"Deposited ও Winning ব্যালেন্স",ic:"fa-scale-balanced",n:1,go:[["Wallet দেখুন","fa-wallet","sub","wallet"]],a:"Deposited হলো আপনি যে টাকা অ্যাড করেছেন।\nWinning হলো টুর্নামেন্টে জেতা টাকা।\n\nWithdraw করতে Winning ব্যালেন্স লাগে।"},
+   {t:"রেজাল্ট ও প্রাইজ",ic:"fa-trophy",c:"#f59e0b,#ea580c",go:[["Result দেখুন","fa-trophy","tab","result"],["Leaderboard দেখুন","fa-ranking-star","sub","leaderboard"]],a:"ম্যাচ শেষ হলে Result ট্যাবে ফলাফল দেখা যায়। জেতা টাকা অ্যাডমিন যাচাই করে আপনার Winning ব্যালেন্সে দেন।"},
+   {t:"রুলস কোথায়?",ic:"fa-book",n:1,go:[["Tournament Rules খুলুন","fa-book","sub","rules"]],a:"সব ক্যাটেগরির নিয়ম Tournament Rules পেজে আছে। ম্যাচে জয়েন করার আগে অবশ্যই পড়ে নিন।"},
+   {t:"নতুন হলে কীভাবে খেলব?",ic:"fa-play",c:"#22c55e,#15803d",go:[["টুর্নামেন্ট দেখুন","fa-gamepad","tab","home"]],a:"১. রেজিস্টার/লগইন করুন\n২. Wallet-এ টাকা অ্যাড করুন\n৩. টুর্নামেন্টে Join করুন\n৪. My Matches থেকে Room ID নিয়ে খেলুন\n৫. জিতলে Winning ব্যালেন্স থেকে Withdraw করুন"},
+   {t:"ভিডিও সাবমিট",ic:"fa-video",go:[["Video Earn খুলুন","fa-video","sub","video-earn"]],a:"ভিডিও সাবমিটের সময় ক্যাপশনে আইডি মেনশন করতে হবে। অপ্রাসঙ্গিক ভিডিও দিলে বাতিল হবে। পরপর ৩টি ভিডিও বাতিল হলে ২৪ ঘণ্টা সাবমিট বন্ধ থাকে।\n\nঅ্যাডমিন যাচাই করে টাকা Winning ব্যালেন্সে দেন।"},
+   {t:"eFootball ID কেনা-বেচা",ic:"fa-store",c:"#0ea5e9,#6366f1",go:[["Marketplace খুলুন","fa-store","tab","marketplace"]],a:"Marketplace-এ eFootball ID কেনা-বেচার পোস্ট থাকে।\n• \"Interested\" চাপলে আইডি কেনা হয় না, শুধু অ্যাডমিনকে জানানো হয়\n• অ্যাডমিন নিশ্চিত না করা পর্যন্ত কাউকে টাকা পাঠাবেন না\n• Password, OTP বা recovery code কাউকে দেবেন না\n• আপনার WhatsApp নম্বর পাবলিকে দেখা যায় না, শুধু অ্যাডমিন দেখেন"},
    {t:"লগইনে সমস্যা",ic:"fa-right-to-bracket",a:"ইন্টারনেট ঠিক আছে কিনা দেখুন। সঠিক ইমেইল ও পাসওয়ার্ড দিন, অথবা Google দিয়ে সাইন ইন করুন। অ্যাপ আপডেট করা থাকলে ভালো।"},
-   {t:"পাসওয়ার্ড ভুলে গেছি",ic:"fa-lock",a:"লগইন পেজে \"পাসওয়ার্ড ভুলে গেলে\" চাপুন, ইমেইলে রিসেট লিংক যাবে। ইনবক্সে না পেলে Spam ফোল্ডার দেখুন।"},
-   {t:"অ্যাপ আপডেট",ic:"fa-download",a:"নতুন ভার্সন এলে অ্যাপে \"এখনই আপডেট করুন\" বাটন আসবে। সেটা চাপলে APK ডাউনলোড হয়ে ইনস্টল শুরু হবে। ইনস্টলের সময় \"অজানা উৎস থেকে ইনস্টল\" অনুমতি চাইলে দিন।"},
-   {t:"প্রোফাইল / ভাষা",ic:"fa-user-gear",a:"Profile > Edit Profile থেকে নাম ইত্যাদি বদলানো যায়। হোম স্ক্রিনের ওপরের বাটন থেকে থিম, ভাষা (বাংলা/English) আর সাউন্ড বদলাতে পারবেন।"},
-   {t:"নোটিফিকেশন আসছে না",ic:"fa-bell",a:"ফোনের Settings > Apps > ETOUR > Notifications চালু আছে কিনা দেখুন। অ্যাপে লগইন করা থাকলে নোটিফিকেশন আসবে।"},
-   {t:"হ্যাক / টাকা হারিয়েছে",ic:"fa-shield-halved",c:"#ef4444,#be123c",a:"এটা গুরুতর বিষয়। এখনই সাপোর্ট বাটন চেপে হোয়াটসঅ্যাপে জানান। ইউজারনেম, Transaction ID আর স্ক্রিনশট সাথে দিন।\n\nঅন্য কাউকে পাসওয়ার্ড বা OTP দেবেন না।"}
+   {t:"পাসওয়ার্ড ভুলে গেছি",ic:"fa-lock",go:[["পাসওয়ার্ড রিসেট করুন","fa-lock","fn","forgotPassword"]],a:"নিচের বাটন চাপলে ইমেইলে রিসেট লিংক যাবে। ইনবক্সে না পেলে Spam ফোল্ডার দেখুন।"},
+   {t:"ভাষা পরিবর্তন",ic:"fa-language",c:"#6366f1,#0ea5e9",n:1,go:[["ভাষা বদলান (বাংলা / English)","fa-language","fn","openLanguageModal"]],a:"নিচের বাটন চাপলেই ভাষা বেছে নেওয়ার অপশন খুলবে।"},
+   {t:"থিম ও সাউন্ড",ic:"fa-circle-half-stroke",c:"#334155,#6366f1",n:1,go:[["থিম বদলান (Day / Night)","fa-moon","fn","etourToggleTheme"],["সাউন্ড চালু / বন্ধ","fa-volume-high","fn","etourToggleSound"]],a:"নিচের বাটন চাপলেই সাথে সাথে বদলে যাবে। আবার চাপলে আগের অবস্থায় ফিরবে।"},
+   {t:"প্রোফাইল এডিট",ic:"fa-user-pen",n:1,go:[["Edit Profile খুলুন","fa-user-pen","sub","edit-profile"]],a:"নাম, ছবি ইত্যাদি Edit Profile পেজ থেকে বদলাতে পারবেন।"},
+   {t:"নোটিফিকেশন আসছে না",ic:"fa-bell",go:[["Notifications দেখুন","fa-bell","sub","notifications"]],a:"ফোনের Settings > Apps > ETOUR > Notifications চালু আছে কিনা দেখুন। অ্যাপে লগইন করা থাকলে নোটিফিকেশন আসবে।"},
+   {t:"হ্যাক / টাকা হারিয়েছে",ic:"fa-shield-halved",c:"#ef4444,#be123c",a:"এটা গুরুতর বিষয়। এখনই আমাদের জানান। ইউজারনেম, Transaction ID আর স্ক্রিনশট সাথে দিন।\n\nঅন্য কাউকে পাসওয়ার্ড বা OTP দেবেন না।"}
   ];
   var $=function(i){return document.getElementById(i);};
-  var ov=$('eh-ov'),menu=$('eh-menu-sheet'),help=$('eh-help'),scr=$('eh-scroll'),fade=$('eh-fade');
-  var grid=$('eh-grid');
+  var chat=$('eh-chat'),msgs=$('eh-msgs'),grid=$('eh-grid'),scr=$('eh-scroll'),fade=$('eh-fade'),busy=false;
+
+  function now(){try{return new Date().toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'});}catch(e){var d=new Date();return d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}}
+  function down(){msgs.scrollTop=msgs.scrollHeight;}
+  function run(x){
+    etourChatClose();
+    setTimeout(function(){
+      try{var k=x[2],v=x[3];
+        if(k==='sub')window.navigateSub(v);
+        else if(k==='tab')window.showTab(v);
+        else if(typeof window[v]==='function')window[v]();
+      }catch(e){}
+    },180);
+  }
+  function mkBtn(label,icon,cls,fn){
+    var b=document.createElement('button');b.className='eh-act '+(cls||'');
+    b.innerHTML='<i class="'+(icon.indexOf('fa-brands')===0?icon:'fas '+icon)+'"></i><span></span><i class="fas fa-chevron-right eh-go"></i>';
+    b.querySelector('span').textContent=label;b.onclick=fn;return b;
+  }
+  function bubble(txt,who,acts){
+    var d=document.createElement('div');d.className='eh-b '+who;
+    var p=document.createElement('div');p.className='eh-t';p.textContent=txt;d.appendChild(p);
+    if(acts&&acts.length){
+      var w=document.createElement('div');w.className='eh-acts';
+      acts.forEach(function(x){w.appendChild(mkBtn(x[0],x[1],'',function(){run(x);}));});
+      d.appendChild(w);
+    }
+    var m=document.createElement('div');m.className='eh-time';m.textContent=now()+(who==='me'?' ':'');
+    if(who==='me'){var c=document.createElement('i');c.className='fas fa-check-double';m.appendChild(c);}
+    d.appendChild(m);msgs.appendChild(d);down();return d;
+  }
+  function typing(){var d=document.createElement('div');d.className='eh-b bot eh-typing';d.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(d);down();return d;}
+  function followWA(){
+    var d=document.createElement('div');d.className='eh-b bot';
+    var p=document.createElement('div');p.className='eh-t';p.textContent='সমাধান না হলে আমাদের জানান 👇';d.appendChild(p);
+    var w=document.createElement('div');w.className='eh-acts';
+    w.appendChild(mkBtn('WhatsApp-এ জানান','fa-brands fa-whatsapp','wa',function(){etourWhatsApp();}));
+    d.appendChild(w);
+    var m=document.createElement('div');m.className='eh-time';m.textContent=now();d.appendChild(m);
+    msgs.appendChild(d);down();
+  }
+  function setBusy(v){busy=v;var cs=grid.querySelectorAll('.eh-chip');for(var i=0;i<cs.length;i++)cs[i].disabled=v;}
+  function ask(f){
+    if(busy)return;setBusy(true);
+    bubble(f.t,'me');
+    setTimeout(function(){
+      var tp=typing();
+      setTimeout(function(){
+        tp.remove();bubble(f.a,'bot',f.go);
+        if(f.n){setBusy(false);}
+        else{setTimeout(function(){followWA();setBusy(false);},500);}
+      },900);
+    },350);
+  }
   FAQ.forEach(function(f,i){
-    var b=document.createElement('button');b.className='eh-blk';b.style.animationDelay=(i*35)+'ms';
+    var b=document.createElement('button');b.className='eh-chip';b.style.animationDelay=(i*30)+'ms';
     b.innerHTML='<i class="fas '+f.ic+'"'+(f.c?' style="background:linear-gradient(135deg,'+f.c+')"':'')+'></i><span>'+f.t+'</span>';
-    b.onclick=function(){showAns(f);};grid.appendChild(b);
+    b.onclick=function(){ask(f);};grid.appendChild(b);
   });
+  bubble('আসসালামু আলাইকুম 👋\nআমি ETOUR সাপোর্ট। আপনার কী সমস্যা হচ্ছে? নিচের অপশন থেকে একটি বেছে নিন।','bot');
+
   function hint(){fade.classList.toggle('on',scr.scrollTop+scr.clientHeight<scr.scrollHeight-12);}
   scr.addEventListener('scroll',hint);
-  function showAns(f){
-    $('eh-listview').style.display='none';
-    var v=$('eh-ansview');v.style.display='block';
-    $('eh-title').textContent=f.t;
-    v.innerHTML='<button class="eh-back" id="eh-back"><i class="fas fa-arrow-left"></i> সব প্রশ্ন</button><div class="eh-card"><h4>'+f.t+'</h4><p></p></div>';
-    v.querySelector('p').textContent=f.a;
-    $('eh-back').onclick=showList;
+
+  // ব্যাক বাটন: অ্যাপের নিজের popstate হ্যান্ডলার ".eh-modal.active" খুঁজে বন্ধ করে।
+  // হোম-এ (নিচে কোনো history না থাকলে) অ্যাপ যেন বন্ধ না হয়, তাই একটা entry জমাই।
+  function guard(){
+    try{var s=history.state;
+      if(!(s&&typeof s.__i==='number'&&s.__i>0)) history.pushState(s?Object.assign({},s):{pageType:'tab',tab:'home'},'',location.hash);
+    }catch(e){}
   }
-  function showList(){
-    $('eh-ansview').style.display='none';$('eh-listview').style.display='flex';
-    $('eh-title').textContent='কী সমস্যা হচ্ছে?';setTimeout(hint,50);
-  }
-  function hide(){menu.classList.remove('on');help.classList.remove('on');ov.classList.remove('on');}
-  window.etourCloseAll=hide;
-  window.etourSupportMenu=function(){ov.classList.add('on');help.classList.remove('on');menu.classList.add('on');};
-  window.etourWhatsApp=function(){hide();try{if(typeof window.openSupport==='function')window.openSupport();}catch(e){}};
-  window.etourHelpOpen=function(){menu.classList.remove('on');showList();scr.scrollTop=0;ov.classList.add('on');help.classList.add('on');setTimeout(hint,350);};
+  window.etourChatOpen=function(){guard();chat.classList.add('active');setTimeout(function(){hint();down();},60);};
+  window.etourChatClose=function(){chat.classList.remove('active');};
+  window.etourWhatsApp=function(){
+    try{
+      var before=document.body.classList.contains('sub-page');
+      if(typeof window.openSupport==='function')window.openSupport();
+      setTimeout(function(){if(!before&&document.body.classList.contains('sub-page'))etourChatClose();},400);
+    }catch(e){}
+  };
+  window.etourTelegram=function(){try{window.openSafeLink?window.openSafeLink(TG_LINK):window.open(TG_LINK,'_blank');}catch(e){}};
 
   // ===== অর্জন পেজ =====
   var holder=$('profile-achievements'),home=holder&&holder.parentNode,body=$('ach-body'),ach=$('ach-overlay');
   function count(){
-    if(!holder)return;var all=holder.querySelectorAll('.achievement-card'),un=holder.querySelectorAll('.achievement-card:not(.locked)');
+    if(!holder)return;
+    var all=holder.querySelectorAll('.achievement-card'),un=holder.querySelectorAll('.achievement-card:not(.locked)');
     var a=$('ach-count'),p=$('ach-pill');
     if(a)a.textContent=all.length?(un.length+' / '+all.length+' আনলকড'):'দেখতে চাপুন';
     if(p)p.textContent=all.length?(un.length+'/'+all.length):'';
   }
-  if(holder){new MutationObserver(count).observe(holder,{childList:true,subtree:true});count();}
-  window.etourOpenAch=function(){if(!holder)return;body.appendChild(holder);holder.style.display='grid';holder.style.gap='10px';count();ach.classList.add('on');body.scrollTop=0;};
-  window.etourCloseAch=function(){ach.classList.remove('on');setTimeout(function(){if(home){home.appendChild(holder);holder.style.display='none';}},350);};
+  function giveBack(){if(home&&holder&&holder.parentNode!==home){home.appendChild(holder);holder.style.display='none';}}
+  if(holder){
+    new MutationObserver(count).observe(holder,{childList:true,subtree:true});count();
+    new MutationObserver(function(){if(!ach.classList.contains('active'))giveBack();}).observe(ach,{attributes:true,attributeFilter:['class']});
+  }
+  window.etourOpenAch=function(){if(!holder)return;guard();body.appendChild(holder);holder.style.display='grid';holder.style.gap='10px';count();ach.classList.add('active');body.scrollTop=0;};
+  window.etourCloseAch=function(){ach.classList.remove('active');};
 })();
 </script>
 </body>
