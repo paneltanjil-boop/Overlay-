@@ -6005,6 +6005,25 @@ if(target) target.classList.add('active');
             .then(() => { input.value = ""; returnToWallet(); });
     }
 
+    // লেনদেন/নোটিফিকেশন সাজানোর জন্য আসল সময় বের করে (নতুনটা সবসময় ওপরে)
+    function etourTime(k, t) {
+        t = t || {};
+        for (const f of ['timestamp', 'createdAt', 'requestedAt', 'ts', 'updatedAt']) {
+            const v = t[f];
+            if (typeof v === 'number' && v > 1e11) return v;
+        }
+        if (typeof k === 'string' && k.length === 20) {
+            const A = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+            let ms = 0, ok = true;
+            for (let i = 0; i < 8; i++) { const c = A.indexOf(k[i]); if (c < 0) { ok = false; break; } ms = ms * 64 + c; }
+            if (ok && ms > 1.5e12 && ms < 4.1e12) return ms;
+        }
+        if (/^\d{12,13}$/.test(String(k))) return Number(k);
+        const raw = (t.date != null ? t.date : (t.time != null ? t.time : ''));
+        const s = String(raw).replace(/[\u09E6-\u09EF]/g, d => String(d.charCodeAt(0) - 0x09E6));
+        const p = Date.parse(s);
+        return isNaN(p) ? 0 : p;
+    }
     function loadHistory() {
         const l = document.getElementById('history-list');
         if(!l || !currentUser) return;
@@ -6012,7 +6031,7 @@ if(target) target.classList.add('active');
         watchKey('history', ref(db, 'transactions/'+currentUser.uid), s => {
             const d = s.val();
             if(!d) { l.innerHTML = "<div class='empty-msg'>এখনো কোনো লেনদেন নেই</div>"; return; }
-            l.innerHTML = Object.entries(d).sort((a, b) => b[0].localeCompare(a[0])).map(([k, t]) => {
+            l.innerHTML = Object.entries(d).sort((a, b) => (etourTime(b[0], b[1]) - etourTime(a[0], a[1])) || (b[0] < a[0] ? -1 : b[0] > a[0] ? 1 : 0)).map(([k, t]) => {
                 const type = String(t.type || 'Transaction');
                 const isDeposit = /Deposit|Refund|Bonus|Reward/i.test(type);
                 const isWin = type.includes('Win') || type.includes('Prize');
@@ -6039,7 +6058,7 @@ if(target) target.classList.add('active');
         watchKey('notifs', ref(db, 'notifications/'+uid), s => {
             const d = s.val();
             if(!d) { l.innerHTML = "<div class='empty-msg'>কোনো নোটিফিকেশন নেই</div>"; return; }
-            l.innerHTML = Object.entries(d).sort((a, b) => b[0].localeCompare(a[0])).map(([k, n]) => `
+            l.innerHTML = Object.entries(d).sort((a, b) => (etourTime(b[0], b[1]) - etourTime(a[0], a[1])) || (b[0] < a[0] ? -1 : b[0] > a[0] ? 1 : 0)).map(([k, n]) => `
                 <div style="padding:16px; background:${n.read ? 'white' : '#f0f7ff'}; margin:8px 16px; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow-sm);">
                     <div style="font-weight:800; color:var(--text); font-size:14px;">${esc(n.title)}</div>
                     <div style="font-size:13px; color:var(--text-mid); margin-top:6px; line-height:1.5;">${esc(n.body)}</div>
@@ -6532,7 +6551,7 @@ if(target) target.classList.add('active');
     window.etourLastPayments = async function(){
         if(!currentUser) return { login:false };
         const s = await get(ref(db, 'transactions/' + currentUser.uid));
-        const rows = Object.entries(s.val() || {}).sort((a, b) => b[0].localeCompare(a[0])).map(e => e[1]);
+        const rows = Object.entries(s.val() || {}).sort((a, b) => (etourTime(b[0], b[1]) - etourTime(a[0], a[1])) || (b[0] < a[0] ? -1 : b[0] > a[0] ? 1 : 0)).map(e => e[1]);
         return {
             login: true,
             deposit: rows.find(t => /Deposit/i.test(String(t.type || '')) && !/Refund/i.test(String(t.type || ''))),
