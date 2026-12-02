@@ -1,0 +1,23 @@
+ETOUR User App — Update Notes 1.2.3
+
+Included changes (built on the earlier 1.2.2 fixes):
+1. My Matches lists every active bracket match for a joined tournament.
+2. My Matches action arguments use safe JavaScript quoting.
+3. Leaderboard counts only explicitly completed matches or matches with an explicit winner; score fields alone do not complete a match.
+4. Leaderboard XP now accumulates completed-tournament XP across all completed tournaments instead of stopping at one base award.
+5. Daily login streak rewards use an atomic Realtime Database transaction to prevent two devices from awarding the same day's streak bonus twice.
+6. Added three daily non-cash XP missions: open My Matches, view the leaderboard, and open a tournament detail page. Each mission awards once per local day. Daily streak and mission XP are also synced to the public player_stats bonusXp field for the XP leaderboard.
+7. Added a Player ID card to public player profiles, with a copy action and badge showcase.
+8. Native Google sign-in callback values are JSON-quoted before being passed into WebView JavaScript.
+9. User App version incremented to versionCode 6 / versionName 1.2.3.
+
+Preserved:
+- Existing app design, Firebase project configuration, and existing database paths.
+- Existing profile photo upload, Buy & Sell UI, topbar quick settings, theme/language/sound controls, and update indicators.
+
+Verification limits:
+- JavaScript inline script syntax checked successfully (14 non-empty script blocks).
+- Android manifest XML parsed successfully.
+- No local Gradle executable/wrapper is available here, so a full Android APK build/install test was not run. GitHub Actions workflow is configured to build with Gradle 8.7.
+- Firebase Database Security Rules are not included in either ZIP. The security of wallet data and private_match_access cannot be verified or made fully secure from these client files alone.
+- Real-money wallet, entry-fee, prize, deposit, or withdrawal flows have not been changed or validated.
