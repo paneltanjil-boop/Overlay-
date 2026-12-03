@@ -336,6 +336,9 @@
         font-size: 10px; padding: 5px 12px; border-radius: 20px;
         font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
     }
+    .mk-new-pill { display:inline-block; background:linear-gradient(90deg,#f59e0b,#f97316); color:#fff; font-size:9px; font-weight:800; padding:2px 7px; border-radius:99px; vertical-align:middle; margin-left:4px; animation:popIn .4s both; }
+    #mk-pane-buy, #mk-pane-sell { animation: mkPaneIn .25s ease both; }
+    @keyframes mkPaneIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
     .tsp-open { background: var(--success-light); color: #047857; }
     .tsp-closed { background: #fef3c7; color: #b45309; }
     .tsp-live { background: var(--danger-light); color: #b91c1c; }
@@ -2273,8 +2276,6 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="ach-open" onclick="etourOpenAch()"><span class="eh-ico"><i class="fas fa-medal"></i></span><span><b>My Achievements</b><small id="ach-count">দেখতে চাপুন</small></span><i class="fas fa-chevron-right eh-arr"></i></button>
                 <div id="profile-achievements" style="display:none;gap:10px;"><div class="empty-msg">Achievements will appear here</div></div>
             </div>
-            <div class="featured-badge-box"><div class="fb-head"><i class="fas fa-star" style="color:#d97706"></i> Featured Badge</div><div id="featured-badge-current" class="fb-current">আপনার প্রোফাইলে দেখানোর জন্য একটি আনলকড ব্যাজ বেছে নিন।</div><select id="featured-badge-select" aria-label="Choose featured badge"><option value="">ব্যাজ নির্বাচন করুন</option></select><button type="button" onclick="window.saveFeaturedBadge()"><i class="fas fa-check"></i> Save Featured Badge</button></div>
-            <button type="button" class="profile-share-btn" onclick="window.shareEtourPlayerCard(true)"><i class="fas fa-share-alt"></i> Share My Player Card</button>
             <div class="profile-match-history"><div class="pmh-head"><b><i class="fas fa-history" style="color:var(--primary)"></i> Completed Match History</b><span id="profile-match-history-count" class="pmh-count">0 matches</span></div><div id="profile-match-history-list"><div class="empty-msg">Completed matches will appear here</div></div></div>
 
             <div style="background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 14px; padding: 18px 20px; margin: 16px 0 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: var(--shadow);" onclick="window.navigateSub('rules')">
@@ -7223,8 +7224,9 @@ if(target) target.classList.add('active');
             if(!rows.length){box.innerHTML=`<div style="text-align:center;padding:25px;color:var(--text-muted);background:var(--card);border-radius:14px;">${marketText('এখনও কোনো অনুমোদিত ID পোস্ট নেই।','No approved ID listings yet.')}</div>`;return;}
             box.innerHTML=rows.map(([id,x])=>{
                 const isMine=!!mkOwn[id];
+                const isNewPost=(Date.now()-(Number(x.createdAt)||0))<86400000;
                 return `<article class="market-listing">${mkGallery('pub_'+id,mkPicsOf(x))}
-                <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>${esc(x.level||'eFootball ID')}</b><span class="market-price">৳${Number(x.askingPrice||0).toLocaleString('en-BD')}</span></div>
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>${esc(x.level||'eFootball ID')}${isNewPost?` <span class="mk-new-pill">${marketText('নতুন','NEW')}</span>`:''}</b><span class="market-price">৳${Number(x.askingPrice||0).toLocaleString('en-BD')}</span></div>
                 ${Number(x.sellerPayout||0)>0?`<div class="market-note" style="margin:8px 0">${marketText('বিক্রেতার মূল্য','Seller price')}: ৳${Number(x.sellerPayout).toLocaleString('en-BD')} + ${marketText('Admin ফি','Admin fee')}: ৳${Number(x.adminCommission||0).toLocaleString('en-BD')} = <b>${marketText('মোট','Total')}: ৳${Number(x.askingPrice||0).toLocaleString('en-BD')}</b></div>`:''}
                 <div class="market-meta"><span>${marketText('Game ID','Game ID')}: <b>${esc(x.gameId||'—')}</b></span><span>${marketText('Strength','Strength')}: <b>${esc(x.strength||'—')}</b></span></div>
                 <p style="font-size:12px;line-height:1.6;color:var(--text-mid);white-space:pre-wrap">${esc(x.description||marketText('বিস্তারিত দেওয়া হয়নি','No details provided'))}</p>
