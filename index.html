@@ -1939,6 +1939,47 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
  .etour-global-topbar .tb-quick-label{font-size:7px!important}
 }
 </style>
+
+<style id="etour-profile-upgrade-css">
+/* ETOUR profile and player-card polish */
+.profile-header-bg{padding-top:42px!important;background:radial-gradient(circle at 15% 10%,rgba(129,140,248,.35),transparent 34%),linear-gradient(145deg,#11113b 0%,#312e81 58%,#6d28d9 100%)!important}
+.profile-avatar-box img{border:4px solid rgba(255,255,255,.88)!important;box-shadow:0 0 0 6px rgba(255,255,255,.10),0 14px 35px rgba(0,0,0,.32)!important}
+.player-stats-card{border:1px solid rgba(196,181,253,.22);}
+.profile-stat-chart{position:relative;z-index:1;margin-top:16px;padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.055)}
+.profile-stat-chart h4{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#c7d2fe;margin:0 0 11px;font-weight:900}
+.psc-row{display:grid;grid-template-columns:54px 1fr 34px;align-items:center;gap:8px;margin:8px 0;font-size:11px;color:#e0e7ff;font-weight:800}
+.psc-track{height:8px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden}.psc-fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.featured-badge-box{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(99,102,241,.10));border:1px solid rgba(245,158,11,.28);border-radius:15px;padding:14px;margin:12px 0;color:var(--text)}
+.featured-badge-box .fb-head{display:flex;align-items:center;gap:9px;font-weight:900;font-size:13px;margin-bottom:9px}.featured-badge-box .fb-current{font-size:12px;color:var(--text-muted);margin:6px 0 10px}
+.featured-badge-box select{width:100%;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-weight:700;margin:4px 0 9px}
+.featured-badge-box button,.profile-share-btn,.pp-share-btn{border:0;border-radius:11px;padding:11px 14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#7c3aed,#4f46e5);box-shadow:0 7px 18px rgba(79,70,229,.22)}
+.profile-share-btn{width:100%;margin:2px 0 12px;background:linear-gradient(135deg,#0f766e,#0891b2)}
+.profile-match-history{margin:16px 0;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+.pmh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.pmh-head b{font-size:14px;color:var(--text)}.pmh-count{font-size:10px;color:var(--text-muted);font-weight:800}
+.pmh-item{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
+.pmh-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--primary-light);color:var(--primary)}
+.pmh-name{font-size:12px;font-weight:900;color:var(--text)}.pmh-sub{font-size:10px;color:var(--text-muted);margin-top:3px}.pmh-score{font-size:12px;font-weight:900;white-space:nowrap;color:var(--text)}.pmh-win{color:#059669}.pmh-loss{color:#dc2626}
+.achievement-card{transition:transform .2s,border-color .2s,box-shadow .2s}.achievement-card:not(.locked){border-color:rgba(16,185,129,.35);background:linear-gradient(110deg,var(--card),rgba(16,185,129,.055));box-shadow:0 5px 16px rgba(16,185,129,.07)}
+.achievement-card:not(.locked) .achievement-icon{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;box-shadow:inset 0 0 0 1px rgba(245,158,11,.2)}
+.achievement-card.locked{opacity:.82;border-style:dashed}.achievement-card.locked .achievement-icon{background:var(--bg);color:var(--text-muted);filter:grayscale(1)}
+.achievement-card .ach-bar{height:6px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:7px}.achievement-card .ach-bar-fill{height:100%;border-radius:99px;transition:width .7s ease}
+.daily-mission-progress{height:7px;background:var(--border);border-radius:99px;overflow:hidden;margin:10px 0 4px}.daily-mission-progress>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#22c55e);transition:width .65s ease}
+.daily-mission-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--border);animation:missionIn .35s ease both}.daily-mission-row.done{background:linear-gradient(90deg,rgba(16,185,129,.07),transparent);border-radius:10px;padding-left:7px}
+@keyframes missionIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.lb-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;margin:14px 0 16px;padding:12px 8px 0;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(250,204,21,.16),transparent 70%)}
+.lb-podium-card{min-width:0;text-align:center;padding:13px 6px 12px;border:1px solid var(--border);border-radius:15px 15px 12px 12px;background:var(--card);box-shadow:var(--shadow-sm);cursor:pointer;color:var(--text)}
+.lb-podium-card.first{padding-top:20px;border-color:#fbbf24;background:linear-gradient(160deg,#fffbeb,var(--card));transform:translateY(-8px);box-shadow:0 10px 24px rgba(245,158,11,.16)}
+.lb-podium-medal{font-size:25px;line-height:1.1}.lb-podium-name{font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:7px}.lb-podium-score{font-size:10px;font-weight:900;color:var(--primary);margin-top:4px}.lb-podium-rank{font-size:9px;color:var(--text-muted);font-weight:900;margin-top:4px}
+.pp-share-btn{width:100%;margin-top:14px;background:linear-gradient(135deg,#0f766e,#0891b2)}
+@media(prefers-reduced-motion:reduce){.daily-mission-row,.psc-fill,.achievement-card{animation:none!important;transition:none!important}}
+.player-profile-box{border:1px solid rgba(129,140,248,.22);background:radial-gradient(circle at 50% 0%,rgba(99,102,241,.12),transparent 42%),var(--card)!important}
+.pp-avatar{box-shadow:0 0 0 6px rgba(99,102,241,.10),0 12px 25px rgba(79,70,229,.16)}
+.pp-id-card{border-color:rgba(99,102,241,.28)!important;background:linear-gradient(110deg,rgba(99,102,241,.13),rgba(139,92,246,.08))!important}
+.pp-stats div{background:var(--bg)!important;border-radius:13px!important;padding:12px 3px!important}
+.pp-badge:not(.locked){border-color:rgba(16,185,129,.28)!important;background:linear-gradient(110deg,rgba(16,185,129,.10),rgba(245,158,11,.07))!important}
+@media(max-width:360px){.lb-podium{gap:5px;padding-left:3px;padding-right:3px}.lb-podium-card{padding-left:3px;padding-right:3px}.lb-podium-name{font-size:10px}}
+</style>
+
 </head>
 <body>
 
@@ -2198,6 +2239,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     <div class="stat-box-mini"><div class="val" id="stat-losses">0</div><div class="lbl" id="stat-losses-label">Losses</div></div>
                     <div class="stat-box-mini"><div class="val" id="stat-trophies">0</div><div class="lbl" id="stat-trophies-label">Tournaments Won</div></div>
                 </div>
+                <div id="profile-stat-chart" class="profile-stat-chart"><h4>Match performance</h4><div class="psc-row"><span>Wins</span><div class="psc-track"><div id="psc-wins" class="psc-fill" style="width:0%;background:linear-gradient(90deg,#10b981,#6ee7b7)"></div></div><span id="psc-wins-val">0</span></div><div class="psc-row"><span>Losses</span><div class="psc-track"><div id="psc-losses" class="psc-fill" style="width:0%;background:linear-gradient(90deg,#f97316,#fca5a5)"></div></div><span id="psc-losses-val">0</span></div><div style="font-size:10px;color:#c7d2fe;margin-top:8px;">Goals scored: <b id="psc-goals-val">0</b></div></div>
             </div>
 
             <div style="background:linear-gradient(135deg,#17133d,#312e81);color:#fff;border-radius:16px;padding:18px;margin:16px 0;box-shadow:var(--shadow);">
@@ -2231,6 +2273,9 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="ach-open" onclick="etourOpenAch()"><span class="eh-ico"><i class="fas fa-medal"></i></span><span><b>My Achievements</b><small id="ach-count">দেখতে চাপুন</small></span><i class="fas fa-chevron-right eh-arr"></i></button>
                 <div id="profile-achievements" style="display:none;gap:10px;"><div class="empty-msg">Achievements will appear here</div></div>
             </div>
+            <div class="featured-badge-box"><div class="fb-head"><i class="fas fa-star" style="color:#d97706"></i> Featured Badge</div><div id="featured-badge-current" class="fb-current">আপনার প্রোফাইলে দেখানোর জন্য একটি আনলকড ব্যাজ বেছে নিন।</div><select id="featured-badge-select" aria-label="Choose featured badge"><option value="">ব্যাজ নির্বাচন করুন</option></select><button type="button" onclick="window.saveFeaturedBadge()"><i class="fas fa-check"></i> Save Featured Badge</button></div>
+            <button type="button" class="profile-share-btn" onclick="window.shareEtourPlayerCard(true)"><i class="fas fa-share-alt"></i> Share My Player Card</button>
+            <div class="profile-match-history"><div class="pmh-head"><b><i class="fas fa-history" style="color:var(--primary)"></i> Completed Match History</b><span id="profile-match-history-count" class="pmh-count">0 matches</span></div><div id="profile-match-history-list"><div class="empty-msg">Completed matches will appear here</div></div></div>
 
             <div style="background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 14px; padding: 18px 20px; margin: 16px 0 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: var(--shadow);" onclick="window.navigateSub('rules')">
                 <div style="display: flex; align-items: center; gap: 14px; color: white;">
@@ -2786,6 +2831,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             <div class="xp-track"><span id="pp-xp-bar" style="width:0%"></span></div>
             <div class="pp-badges-title">ব্যাজসমূহ</div>
             <div class="pp-badges" id="pp-badges"></div>
+            <button type="button" class="pp-share-btn" onclick="window.shareEtourPlayerCard()"><i class="fas fa-share-alt"></i> Share Player Card</button>
         </div>
     </div>
 
@@ -3271,6 +3317,9 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     let supportLink = "";
     let myBonusXp = 0, streakHandled = false, myStreak = { count: 0, last: '' };
     let myDailyMissions = { date: '', progress: {} };
+    let myFeaturedBadge = null;
+    let currentAchievementBadges = [];
+    let activeSharePlayer = null;
 
     // ===== HELPERS =====
     const BD_PHONE = /^01[3-9]\d{8}$/;
@@ -3531,6 +3580,129 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         } catch(e) { return 0; }
     }
 
+    function renderFeaturedBadgePicker(badges) {
+        const select = document.getElementById('featured-badge-select');
+        const current = document.getElementById('featured-badge-current');
+        if(!select || !current) return;
+        const unlocked = (badges || []).filter(b => b && b.got >= b.need);
+        currentAchievementBadges = unlocked;
+        select.innerHTML = '<option value="">ব্যাজ নির্বাচন করুন</option>' + unlocked.map((b,i) => `<option value="${i}">${esc(b.name)}</option>`).join('');
+        const saved = myFeaturedBadge && myFeaturedBadge.name ? myFeaturedBadge : null;
+        if(saved) {
+            const idx = unlocked.findIndex(b => b.name === saved.name);
+            if(idx >= 0) select.value = String(idx);
+            current.innerHTML = `বর্তমান ব্যাজ: <b>${esc(saved.name)}</b> ${saved.icon ? `<i class="fas ${esc(saved.icon)}"></i>` : '🏅'}`;
+        } else current.textContent = 'এখনো কোনো Featured Badge সেট করা হয়নি।';
+        select.disabled = !unlocked.length;
+    }
+
+    window.saveFeaturedBadge = async function() {
+        if(!currentUser) return Swal.fire('Login required','প্রথমে লগইন করুন।','warning');
+        const select = document.getElementById('featured-badge-select');
+        const idx = select ? Number(select.value) : -1;
+        const badge = Number.isInteger(idx) && idx >= 0 ? currentAchievementBadges[idx] : null;
+        if(!badge) return Swal.fire('ব্যাজ নির্বাচন করুন','একটি আনলকড ব্যাজ নির্বাচন করুন।','info');
+        try {
+            const value = { name: badge.name, icon: badge.icon || 'fa-medal', updatedAt: Date.now() };
+            await update(ref(db, 'users/' + currentUser.uid), { featuredBadge: value });
+            myFeaturedBadge = value;
+            renderFeaturedBadgePicker(currentAchievementBadges);
+            Swal.fire({toast:true,position:'top',showConfirmButton:false,timer:1700,icon:'success',title:'Featured Badge সংরক্ষণ হয়েছে'});
+        } catch(e) { console.warn('Featured badge save failed',e); Swal.fire('সংরক্ষণ হয়নি','আবার চেষ্টা করুন।','error'); }
+    };
+
+    function renderProfileMatchHistory() {
+        const list = document.getElementById('profile-match-history-list');
+        const countEl = document.getElementById('profile-match-history-count');
+        if(!list || !currentUser) return;
+        const tournamentNames = {};
+        (allTournaments || []).forEach(t => { tournamentNames[t.dbKey] = t.name || 'Tournament'; });
+        const records = [];
+        Object.entries(allBrackets || {}).forEach(([tid, roundsObj]) => {
+            if(!roundsObj || typeof roundsObj !== 'object') return;
+            Object.entries(roundsObj).forEach(([round, matchesObj]) => {
+                if(!matchesObj || typeof matchesObj !== 'object') return;
+                Object.entries(matchesObj).forEach(([mid, m]) => {
+                    if(!m || !isMatchCompleted(m)) return;
+                    const p1 = m.player1Id === currentUser.uid;
+                    const p2 = m.player2Id === currentUser.uid;
+                    if(!p1 && !p2) return;
+                    const opponent = p1 ? (m.player2 || 'Opponent') : (m.player1 || 'Opponent');
+                    const mine = scoreNum(p1 ? m.score1 : m.score2);
+                    const theirs = scoreNum(p1 ? m.score2 : m.score1);
+                    let result = 'Completed', resultClass = '';
+                    if(m.winner === (p1 ? 'player1' : 'player2') || (!m.winner && !Number.isNaN(mine) && !Number.isNaN(theirs) && mine > theirs)) { result = 'WIN'; resultClass = 'pmh-win'; }
+                    else if(m.winner === (p1 ? 'player2' : 'player1') || (!m.winner && !Number.isNaN(mine) && !Number.isNaN(theirs) && mine < theirs)) { result = 'LOSS'; resultClass = 'pmh-loss'; }
+                    else if(!Number.isNaN(mine) && !Number.isNaN(theirs) && mine === theirs) result = 'DRAW';
+                    const rawDate = m.completedAt || m.updatedAt || m.timestamp || m.startTime || '';
+                    let dateText = '';
+                    if(rawDate) {
+                        const numericDate = typeof rawDate === 'number' ? rawDate : Number(rawDate);
+                        const dateValue = Number.isFinite(numericDate) && numericDate > 0 ? (numericDate < 1000000000000 ? numericDate * 1000 : numericDate) : rawDate;
+                        const dt = new Date(dateValue);
+                        dateText = !Number.isNaN(dt.getTime()) ? dt.toLocaleDateString() : String(rawDate);
+                    }
+                    const numericSortDate = typeof rawDate === 'number' ? rawDate : Number(rawDate);
+                    const sortTime = Number.isFinite(numericSortDate) && numericSortDate > 0 ? (numericSortDate < 1000000000000 ? numericSortDate * 1000 : numericSortDate) : (Date.parse(rawDate) || 0);
+                    records.push({tid,round,mid,opponent,result,resultClass,score:!Number.isNaN(mine)&&!Number.isNaN(theirs)?`${mine} - ${theirs}`:result,dateText,tournament:tournamentNames[tid] || 'Tournament',sortTime});
+                });
+            });
+        });
+        records.sort((a,b) => b.sortTime - a.sortTime);
+        if(countEl) countEl.textContent = `${records.length} matches`;
+        if(!records.length) { list.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:10px 2px;">এখনো কোনো completed bracket match নেই। ম্যাচ শেষ হলে এখানে দেখা যাবে।</div>'; return; }
+        list.innerHTML = records.slice(0,10).map(r => `<div class="pmh-item"><div class="pmh-icon"><i class="fas fa-futbol"></i></div><div><div class="pmh-name">${esc(r.tournament)} · ${esc(r.round)}</div><div class="pmh-sub">VS ${esc(r.opponent)}${r.dateText ? ' · '+esc(r.dateText) : ''}</div></div><div class="pmh-score ${r.resultClass}">${esc(r.score)}<div style="font-size:9px;text-align:right;">${esc(r.result)}</div></div></div>`).join('');
+    }
+
+    function renderProfileStatGraph(matches, wins, losses, goals) {
+        const total = Math.max(1, Number(matches) || 0);
+        const w = Math.max(0, Number(wins) || 0), l = Math.max(0, Number(losses) || 0);
+        const setWidth = (id, value) => { const el = document.getElementById(id); if(el) el.style.width = Math.min(100, Math.max(0, value / total * 100)) + '%'; };
+        setWidth('psc-wins', w); setWidth('psc-losses', l);
+        const wv = document.getElementById('psc-wins-val'), lv = document.getElementById('psc-losses-val'), gv = document.getElementById('psc-goals-val');
+        if(wv) wv.textContent = w; if(lv) lv.textContent = l; if(gv) gv.textContent = Number(goals) || 0;
+    }
+
+    window.shareEtourPlayerCard = async function(forceOwn) {
+        const profile = (!forceOwn && activeSharePlayer) || {
+            name: (document.getElementById('profile-name')?.textContent || 'ETOUR Player'),
+            uid: currentUser ? currentUser.uid : '—',
+            matches: Number(document.getElementById('stat-matches')?.textContent || 0),
+            wins: Number(document.getElementById('stat-wins')?.textContent || 0),
+            goals: Number(document.getElementById('stat-goals')?.textContent || 0),
+            xp: Number(document.getElementById('profile-xp')?.textContent || 0),
+            level: document.getElementById('profile-level')?.textContent || 'Level 1',
+            featured: myFeaturedBadge && myFeaturedBadge.name ? myFeaturedBadge.name : 'ETOUR Player'
+        };
+        try {
+            const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1350;
+            const ctx = canvas.getContext('2d');
+            const bg = ctx.createLinearGradient(0,0,1080,1350); bg.addColorStop(0,'#11113b'); bg.addColorStop(.55,'#312e81'); bg.addColorStop(1,'#6d28d9');
+            ctx.fillStyle = bg; ctx.fillRect(0,0,1080,1350);
+            ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.arc(930,120,330,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(80,1250,300,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#fbbf24'; ctx.font = '900 42px Arial'; ctx.fillText('ETOUR PLAYER CARD',78,110);
+            ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.beginPath(); ctx.arc(540,330,130,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#c4b5fd'; ctx.lineWidth = 10; ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.font = '900 112px Arial'; ctx.textAlign='center'; ctx.fillText(String(profile.name || 'Player').trim().charAt(0).toUpperCase(),540,370);
+            ctx.font = '900 58px Arial'; ctx.fillText(String(profile.name || 'Player').slice(0,24),540,545);
+            ctx.fillStyle = '#c7d2fe'; ctx.font = '700 30px Arial'; ctx.fillText(String(profile.level || 'Level 1'),540,600);
+            ctx.fillStyle = '#fff'; ctx.textAlign='left'; ctx.font='700 27px Arial'; ctx.fillText('PLAYER ID',100,710);
+            ctx.font='900 34px Arial'; ctx.fillText(('ETOUR-'+String(profile.uid || '—')).slice(0,35),100,760);
+            const cards=[['MATCHES',profile.matches],['WINS',profile.wins],['GOALS',profile.goals],['XP',profile.xp]];
+            cards.forEach((c,i)=>{const x=78+(i%2)*480,y=850+Math.floor(i/2)*170;ctx.fillStyle='rgba(255,255,255,.10)';ctx.fillRect(x,y,430,125);ctx.fillStyle='#c7d2fe';ctx.font='700 24px Arial';ctx.fillText(c[0],x+28,y+42);ctx.fillStyle='#fff';ctx.font='900 48px Arial';ctx.fillText(String(c[1] ?? 0),x+28,y+96);});
+            ctx.fillStyle='#fde68a';ctx.font='800 28px Arial';ctx.fillText('★  '+String(profile.featured || 'ETOUR Player').slice(0,32),100,1230);
+            ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='600 22px Arial';ctx.fillText('PLAY WELL • EARN XP • ETOUR',540,1300);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+            if(!blob) throw new Error('Canvas export unavailable');
+            let shared = false;
+            if(typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+                const file = new File([blob],'etour-player-card.png',{type:'image/png'});
+                if(navigator.canShare({files:[file]})) { await navigator.share({files:[file],title:'ETOUR Player Card',text:'My ETOUR player card'}); shared = true; }
+            }
+            if(!shared) { const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download='etour-player-card.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); Swal.fire({toast:true,position:'top',showConfirmButton:false,timer:2200,icon:'success',title:'Player Card তৈরি হয়েছে'}); }
+        } catch(e) { console.warn('Player card share failed',e); Swal.fire('Share করা যায়নি','আপনার ডিভাইসে ছবি সংরক্ষণের সুবিধা চালু আছে কি না দেখুন।','warning'); }
+    };
+
     function renderProfileAchievements() {
         if(!currentUser) return;
         const completed = allTournaments.filter(t => {
@@ -3554,9 +3726,10 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         document.getElementById('profile-xp-progress').style.width = (levelXp / 500 * 100) + '%';
         document.getElementById('profile-xp-next').textContent = `${500 - levelXp} XP to Level ${level + 1} • Completed tournament: +100 XP, Winner: +150 bonus XP`;
         const badges = etourMissionList(completed.length, wins, etourActiveStreak(), matchesPlayed);
+        renderFeaturedBadgePicker(badges);
         document.getElementById('profile-achievements').innerHTML = badges.map(b => {
             const unlocked = b.got >= b.need;
-            return `<div class="achievement-card ${unlocked ? '' : 'locked'}"><div class="achievement-icon"><i class="fas ${b.icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;color:var(--text);">${b.name} ${unlocked ? '✓' : '🔒'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${b.desc}</div><div style="font-size:10px;color:var(--primary);font-weight:800;margin-top:5px;">${Math.min(b.got,b.need)} / ${b.need}</div><div class="ach-bar"><div class="ach-bar-fill" style="width:${Math.min(100,Math.round(b.got/b.need*100))}%"></div></div></div></div>`;
+            return `<div class="achievement-card ${unlocked ? '' : 'locked'}"><div class="achievement-icon"><i class="fas ${b.icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;color:var(--text);">${b.name} ${unlocked ? '<span style="color:#059669;font-size:10px;">UNLOCKED ✓</span>' : '<span style="color:var(--text-muted);font-size:10px;">LOCKED 🔒</span>'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${b.desc}</div><div style="font-size:10px;color:var(--primary);font-weight:800;margin-top:5px;">${Math.min(b.got,b.need)} / ${b.need}</div><div class="ach-bar"><div class="ach-bar-fill" style="width:${Math.min(100,Math.round(b.got/b.need*100))}%"></div></div></div></div>`;
         }).join('');
     }
 
@@ -3865,7 +4038,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         onValue(ref(db, 'brackets'), s => {
             allBrackets = s.val() || {};
             renderNextMatchCard();
-            if(currentUser) updateMyProfileStatistics(currentUser.uid);
+            if(currentUser) { updateMyProfileStatistics(currentUser.uid); renderProfileMatchHistory(); }
             // Admin bracket/match বদলালে "আমার ম্যাচ" নিজে থেকেই আপডেট হবে
             const mmv = document.getElementById('tab-mymatches-view');
             if(mmv && mmv.classList.contains('active')) loadMyMatches();
@@ -4388,6 +4561,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     myBonusXp = Number(d.bonusXp) || 0;
                     myStreak = { count: Number(d.streakCount) || 0, last: d.streakLast || '' };
                     myDailyMissions = { date: d.dailyMissionDate || '', progress: (d.dailyMissionProgress && typeof d.dailyMissionProgress === 'object') ? d.dailyMissionProgress : {} };
+                    myFeaturedBadge = d.featuredBadge && typeof d.featuredBadge === 'object' ? d.featuredBadge : null;
                     renderStreakCard();
                     renderDailyMissions();
                     renderProfileAchievements();
@@ -4606,6 +4780,8 @@ if(target) target.classList.add('active');
         const trophyLabel = document.getElementById('stat-trophies-label');
         if(lossLabel) lossLabel.innerText = appLanguage === 'bn' ? 'হার' : 'Losses';
         if(trophyLabel) trophyLabel.innerText = appLanguage === 'bn' ? 'টুর্নামেন্ট জয়' : 'Tournaments Won';
+        renderProfileStatGraph(matches, wins, losses, goals);
+        renderProfileMatchHistory();
     }
 
     // ===== ডেইলি লগইন স্ট্রিক =====
@@ -4693,7 +4869,8 @@ if(target) target.classList.add('active');
         const progress = myDailyMissions.date === today ? (myDailyMissions.progress || {}) : {};
         const done = DAILY_MISSION_ITEMS.filter(x => progress[x.key]).length;
         if(countEl) countEl.textContent = `${done}/${DAILY_MISSION_ITEMS.length} সম্পন্ন`;
-        box.innerHTML = DAILY_MISSION_ITEMS.map(x => `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(148,163,184,.18);"><div style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:${progress[x.key]?'rgba(16,185,129,.16)':'rgba(99,102,241,.14)'};color:${progress[x.key]?'#059669':'#818cf8'};font-weight:900;">${progress[x.key]?'✓':'+'}</div><div style="flex:1;min-width:0;"><b style="display:block;font-size:12px;">${x.title}</b><small style="font-size:10px;opacity:.75;">${x.desc}</small></div><b style="font-size:11px;white-space:nowrap;">${progress[x.key]?'পেয়েছেন':' +১০ XP'}</b></div>`).join('');
+        const percent = Math.round(done / DAILY_MISSION_ITEMS.length * 100);
+        box.innerHTML = `<div class="daily-mission-progress"><span style="width:${percent}%"></span></div><div style="font-size:10px;color:var(--text-muted);font-weight:800;text-align:right;margin-bottom:4px;">${percent}% সম্পন্ন</div>` + DAILY_MISSION_ITEMS.map((x,i) => `<div class="daily-mission-row ${progress[x.key]?'done':''}" style="animation-delay:${i*55}ms"><div style="width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;background:${progress[x.key]?'rgba(16,185,129,.16)':'var(--primary-light)'};color:${progress[x.key]?'#059669':'var(--primary)'};font-weight:900;">${progress[x.key]?'✓':'+'}</div><div style="flex:1;min-width:0;"><b style="display:block;font-size:12px;color:var(--text);">${x.title}</b><small style="font-size:10px;color:var(--text-muted);">${x.desc}</small></div><b style="font-size:11px;white-space:nowrap;color:${progress[x.key]?'#059669':'var(--primary)'};">${progress[x.key]?'✓ পেয়েছেন':'১০ XP'}</b></div>`).join('');
     }
     async function completeDailyMission(key) {
         if(!currentUser || !DAILY_MISSION_ITEMS.some(x => x.key === key)) return;
@@ -4754,6 +4931,7 @@ if(target) target.classList.add('active');
         if(bEl) bEl.innerHTML = badges.map(b =>
             `<div class="pp-badge ${b.ok ? '' : 'locked'}"><i class="fas ${b.i}"></i><span>${b.n}</span><span style="margin-left:auto;">${b.ok ? '✓' : '🔒'}</span></div>`
         ).join('');
+        activeSharePlayer = { name, uid, matches, wins, goals, xp, level:`Level ${lv.level} • ${lv.title}`, featured:(p.featuredBadge && p.featuredBadge.name) || 'ETOUR Player' };
         const m = document.getElementById('player-modal');
         if(m) m.classList.add('active');
     };
@@ -4765,43 +4943,21 @@ if(target) target.classList.add('active');
         const list = document.getElementById('leaderboard-list');
         if(!list) return;
         const entries = Object.entries(data || {}).map(([uid, raw]) => ({uid, ...(raw || {})}));
-        const metric = p => {
-            if(leaderboardMode === 'xp') return Number(p.xp || p.totalXp || p.totalXP || 0);
-            if(leaderboardMode === 'goals') return Number(p.goalsScored ?? p.goals ?? p.totalGoals ?? p.goal ?? 0);
-            return Number(p.wins || 0);
-        };
-        entries.sort((a,b) =>
-            metric(b) - metric(a) ||
-            Number(b.wins || 0) - Number(a.wins || 0) ||
-            Number((b.goalsScored ?? b.goals) || 0) - Number((a.goalsScored ?? a.goals) || 0) ||
-            Number(b.matches || 0) - Number(a.matches || 0)
-        );
-        if(!entries.length) {
-            list.innerHTML = `<div class='empty-msg'>${appLanguage === 'bn' ? 'এখনো কোনো খেলোয়াড়ের ডেটা নেই' : 'No players yet'}</div>`;
-            return;
-        }
-        list.innerHTML = entries.slice(0,50).map((p,idx) => {
-            const rank = idx + 1;
-            const rankClass = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
-            const medal = rank === 1 ? '🥇 #1' : rank === 2 ? '🥈 #2' : rank === 3 ? '🥉 #3' : `#${rank}`;
-            const name = String(p.username || p.displayName || p.name || 'Player');
-            const initial = name.charAt(0).toUpperCase();
-            const wins = Number(p.wins || 0);
-            const matches = Number(p.matches || 0);
-            const losses = Number(p.losses || Math.max(0, matches - wins));
-            const winRate = matches > 0 ? Math.min(100, Math.round((wins / matches) * 100)) : 0;
-            const value = metric(p);
-            const suffix = leaderboardMode === 'xp' ? ' XP' : leaderboardMode === 'goals' ? (appLanguage === 'bn' ? ' গোল' : ' Goals') : (appLanguage === 'bn' ? ' জয়' : ' Wins');
-            return `<div class="lb-item" onclick="window.openPlayerProfile(${jsArg(p.uid)}, ${rank})" style="${rank<=3 ? 'border-color:#fde68a;background:linear-gradient(135deg,#fffbeb,#ffffff);' : ''}">
-                <div class="lb-rank ${rankClass}" style="min-width:48px;">${medal}</div>
-                <div class="lb-avatar">${esc(initial)}</div>
-                <div class="lb-info">
-                    <div class="lb-name">${esc(name)}</div>
-                    <div class="lb-sub">${matches} ${appLanguage === 'bn' ? 'ম্যাচ' : 'matches'} · ${wins}W · ${losses}L · ${winRate}% Win</div>
-                </div>
-                <div class="lb-amount">${value}${suffix}</div>
-            </div>`;
+        const metric = p => leaderboardMode === 'xp' ? Number(p.xp || p.totalXp || p.totalXP || 0) : leaderboardMode === 'goals' ? Number(p.goalsScored ?? p.goals ?? p.totalGoals ?? p.goal ?? 0) : Number(p.wins || 0);
+        entries.sort((a,b) => metric(b)-metric(a) || Number(b.wins||0)-Number(a.wins||0) || Number((b.goalsScored??b.goals)||0)-Number((a.goalsScored??a.goals)||0) || Number(b.matches||0)-Number(a.matches||0));
+        if(!entries.length) { list.innerHTML = `<div class='empty-msg'>${appLanguage === 'bn' ? 'এখনো কোনো খেলোয়াড়ের ডেটা নেই' : 'No players yet'}</div>`; return; }
+        const medal = ['🥇','🥈','🥉'];
+        const suffix = leaderboardMode === 'xp' ? ' XP' : leaderboardMode === 'goals' ? (appLanguage === 'bn' ? ' গোল' : ' Goals') : (appLanguage === 'bn' ? ' জয়' : ' Wins');
+        const podium = entries.slice(0,3).map((p,idx) => {
+            const rank=idx+1, name=String(p.username||p.displayName||p.name||'Player'), value=metric(p);
+            return `<div class="lb-podium-card ${rank===1?'first':''}" role="button" tabindex="0" onclick="window.openPlayerProfile(${jsArg(p.uid)},${rank})"><div class="lb-podium-medal">${medal[idx]}</div><div class="lb-podium-name">${esc(name)}</div><div class="lb-podium-score">${value}${suffix}</div><div class="lb-podium-rank">RANK #${rank}</div></div>`;
+        });
+        const rest = entries.slice(3,50).map((p,idx) => {
+            const rank=idx+4, name=String(p.username||p.displayName||p.name||'Player'), initial=name.charAt(0).toUpperCase();
+            const wins=Number(p.wins||0), matches=Number(p.matches||0), losses=Number(p.losses||Math.max(0,matches-wins)), winRate=matches>0?Math.min(100,Math.round(wins/matches*100)):0, value=metric(p);
+            return `<div class="lb-item" onclick="window.openPlayerProfile(${jsArg(p.uid)},${rank})"><div class="lb-rank" style="min-width:48px;">#${rank}</div><div class="lb-avatar">${esc(initial)}</div><div class="lb-info"><div class="lb-name">${esc(name)}</div><div class="lb-sub">${matches} ${appLanguage==='bn'?'ম্যাচ':'matches'} · ${wins}W · ${losses}L · ${winRate}% Win</div></div><div class="lb-amount">${value}${suffix}</div></div>`;
         }).join('');
+        list.innerHTML = `<div class="lb-podium">${podium.join('')}</div>${rest}`;
     }
 
     async function loadLeaderboard() {
