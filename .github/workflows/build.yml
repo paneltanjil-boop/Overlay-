@@ -19,8 +19,11 @@ jobs:
           mv AndroidManifest.xml app/src/main/
           mv app-build.gradle app/build.gradle
           mv debug.keystore app/
-          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/drawable app/src/main/res/values app/src/main/res/values-v31
           mv icon.png app/src/main/res/drawable/ic_launcher.png
+          cp colors.xml app/src/main/res/values/colors.xml
+          cp themes.xml app/src/main/res/values/themes.xml
+          cp themes-v31.xml app/src/main/res/values-v31/themes.xml
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
@@ -36,3 +39,4 @@ jobs:
         with:
           name: ETOUR-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
