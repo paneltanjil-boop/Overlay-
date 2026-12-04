@@ -1,0 +1,7 @@
+ETOUR Theme.Etour Build Error Fix
+
+এই ZIP-এ আগের প্রজেক্টের ফাইলগুলো রাখা হয়েছে। AndroidManifest.xml এখন @style/Theme.ETOUR ব্যবহার করে। GitHub Actions workflow সরাসরি app/src/main/res/values/styles.xml তৈরি করে এবং Build-এর আগে Theme resource যাচাই করে।
+
+GitHub repository root-এ ZIP-এর Overlay--main ফোল্ডারের ভেতরের সব ফাইল আপলোড/Replace করুন। বিশেষ করে .github/workflows/build.yml, AndroidManifest.xml, colors.xml এবং themes.xml/styles.xml। এরপর Actions থেকে Build APK workflow চালান।
+
+এখানে APK build চালিয়ে পরীক্ষা করা হয়নি; GitHub Actions-এর ফলাফল দিয়ে চূড়ান্ত Build নিশ্চিত করুন।
