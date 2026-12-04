@@ -1,17 +1,15 @@
-ETOUR — Splash, Animation ও Visual Update
+ETOUR UI + SPLASH UPDATE
 
-যা আপডেট হয়েছে:
-1. Splash Screen-এ আপনার আগের Shield + Trophy + Football ETOUR logo ব্যবহার করা হয়েছে; ছবিটি HTML-এর ভেতরে embedded, তাই splash logo দেখাতে ইন্টারনেট লাগে না।
-2. Splash animation-এ logo pop/bounce, float, shine sweep, দুইটি rotating ring, moving grid/glow, letter-by-letter ETOUR reveal এবং একটি মাত্র gradient progress bar রাখা হয়েছে।
-3. Splash hide হওয়ার সময় fade + zoom transition রাখা হয়েছে।
-4. Android WebView background, status/navigation bar এবং Android 12+ system splash একই navy (#060D1C) করা হয়েছে।
-5. Professional palette: Navy #060D1C, Electric Blue #2F7BFF, Cyan #22B8F0, Gold #FFC21A, Light #F3F6FC। Purple/indigo primary remnants সরানো হয়েছে।
-6. LIVE match badge pulse, leaderboard top-3 gold/silver/bronze styling, tab bounce, shimmer loading, wallet count-up এবং optional short haptic tap যোগ/উন্নত করা হয়েছে।
-7. Daily streak, tournament player progress, confetti এবং dark mode-এর আগের logic/UI রাখা হয়েছে; streak-এর visual accent palette-এর সঙ্গে মিলানো হয়েছে।
-8. GitHub Actions workflow ঠিক করা হয়েছে: আগের launcher shield (ic_launcher.png) ব্যবহার করে এবং themes.xml, colors.xml ও Android 12+ values-v31 theme সঠিক Android resource folder-এ copy করে।
+এই ZIP-এ:
+- Offline-safe built-in SVG splash logo, single progress bar, smooth hide animation এবং navy system splash theme রাখা হয়েছে।
+- Navy / electric blue / cyan / gold palette রাখা হয়েছে।
+- Tournament card-এ player participation অনুযায়ী Prize Pool Progress bar যোগ করা হয়েছে।
+- LIVE badge pulse, bottom tab press bounce এবং leaderboard podium color polish যোগ করা হয়েছে।
+- আগের কোডে আগে থেকেই থাকা feature-গুলো অক্ষত রাখা হয়েছে: top-3 medal labels, success popup confetti, shimmer skeleton loader, day/night toggle, wallet count-up, daily login streak/reward toast এবং haptic helper।
+- GitHub Actions workflow এখন Android resource folder-এ colors.xml, themes.xml, Android 12+ themes এবং launcher icon কপি করে।
+- Firebase login, wallet, tournament join, leaderboard data source, room access ও database paths ইচ্ছাকৃতভাবে পরিবর্তন করা হয়নি।
 
 গুরুত্বপূর্ণ:
-- Firebase config, database paths, login, wallet transaction logic, tournament join logic পরিবর্তন করা হয়নি।
-- ZIP-এর root layout আগের মতোই রাখা হয়েছে; GitHub Actions নিজে Android app/src/main structure তৈরি করবে।
-- এই environment-এ Gradle build/install চালিয়ে APK পরীক্ষা করা হয়নি। GitHub-এ push করার পর Actions tab থেকে build result যাচাই করুন।
-- Firebase security rules এই ZIP-এর মধ্যে নেই; সেগুলো আলাদাভাবে যাচাই করতে হবে।
+- GitHub repository root-এ এই ZIP-এর Overlay--main ফোল্ডারের ভেতরের সব ফাইল replace/upload করুন।
+- GitHub Actions > Build APK চালিয়ে build result দেখুন।
+- এই পরিবেশে Gradle/Android SDK build চালানো সম্ভব হয়নি; তাই APK compile/install হয়েছে বলে দাবি করা হচ্ছে না।

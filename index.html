@@ -4968,6 +4968,10 @@ if(target) target.classList.add('active');
                     <div class="tc-stat"><div class="lbl">Entry Fee</div><div class="val">৳${t.entryFee || 0}</div></div>
                     <div class="tc-stat"><div class="lbl">Max Players</div><div class="val">${t.maxPlayers || 8}</div></div>
                 </div>
+                <div class="et-prize-progress" aria-label="Tournament player progress">
+                    <div class="et-prize-head"><span>🏆 Prize pool progress</span><b>${Math.min(100, Math.max(0, Math.round((Number(t.currentPlayers || 0) / Math.max(1, Number(t.maxPlayers || 8))) * 100)))}%</b></div>
+                    <div class="et-prize-track"><i style="width:${Math.min(100, Math.max(0, (Number(t.currentPlayers || 0) / Math.max(1, Number(t.maxPlayers || 8))) * 100))}%"></i></div>
+                </div>
                 ${t.status !== 'completed' ? `
                 <div class="tc-progress"><div class="tc-progress-fill" style="width:${perc}%"></div></div>
                 <div class="tc-spots">
@@ -7635,6 +7639,40 @@ body.etour-night .rules-container{background:var(--card)!important;color:var(--t
    if(!target) return;
    try{if(navigator.vibrate) navigator.vibrate(12);}catch(_e){}
  },{passive:true});
+})();
+</script>
+
+
+<style id="etour-feature-polish">
+/* ETOUR tournament polish: live pulse, podium, nav motion and prize progress */
+.tsp-live{display:inline-flex!important;align-items:center;gap:6px}
+.tsp-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.65);animation:etLivePulse 1.25s infinite}
+@keyframes etLivePulse{70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.tab-item:active .tab-icon-box{animation:etTabBounce .42s ease}
+@keyframes etTabBounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.12)}65%{transform:translateY(1px) scale(.96)}}
+.lb-item.top1,.lb-item.top2,.lb-item.top3{position:relative;overflow:hidden}
+.lb-item.top1 .lb-rank{color:#b77905!important;text-shadow:0 1px 0 #fff}
+.lb-item.top2 .lb-rank{color:#64748b!important}
+.lb-item.top3 .lb-rank{color:#a45a22!important}
+.et-prize-progress{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(110deg,rgba(47,123,255,.07),rgba(255,194,26,.10));border:1px solid rgba(47,123,255,.12)}
+.et-prize-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--text-mid);margin-bottom:7px}
+.et-prize-head b{color:#d69b00;font-variant-numeric:tabular-nums}
+.et-prize-track{height:7px;border-radius:99px;background:rgba(148,163,184,.22);overflow:hidden}
+.et-prize-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f7bff,#22b8f0,#ffc21a);transition:width .8s cubic-bezier(.16,1,.3,1)}
+body.etour-night .et-prize-progress{background:linear-gradient(110deg,rgba(47,123,255,.13),rgba(255,194,26,.08));border-color:rgba(148,163,184,.16)}
+@media(prefers-reduced-motion:reduce){.tsp-live::before,.tab-item:active .tab-icon-box{animation:none!important}.et-prize-track i{transition:none}}
+</style>
+<script id="etour-feature-polish-js">
+(function(){
+  // Native haptic helper already respects the user's sound/haptic preference;
+  // add a small, safe fallback for buttons that are not covered by existing handlers.
+  document.addEventListener('click',function(e){
+    var target=e.target&&e.target.closest?e.target.closest('button,.tab-item,.quick-action-card,.menu-item'):null;
+    if(!target)return;
+    if(typeof window.etourBuzz==='function')window.etourBuzz(10);
+  },{passive:true});
+  // Refresh prize progress whenever tournament cards are re-rendered by Firebase.
+  // The card markup computes its own percentage from currentPlayers/maxPlayers.
 })();
 </script>
 
