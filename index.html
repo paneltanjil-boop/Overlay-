@@ -25,7 +25,7 @@
         --primary: #2f7bff;
         --primary-dark: #1d5fe0;
         --primary-light: #eaf2ff;
-        --primary-glow: rgba(47, 123, 255, 0.25);
+        --primary-glow: rgba(99, 102, 241, 0.25);
         --accent: #ffc21a;
         --success: #10b981;
         --success-light: #d1fae5;
@@ -91,6 +91,7 @@
     @keyframes spBar{0%{width:0}60%{width:78%}100%{width:94%}}
     .splash-footer{position:absolute;bottom:26px;width:100%;text-align:center;font-size:10px;color:#4b6390;letter-spacing:2px;text-transform:uppercase;font-weight:700;animation:spFade .8s 1.3s both;}
     @media (prefers-reduced-motion:reduce){#app-splash *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
 
     /* FORCE UPDATE */
     #force-update-view { position: fixed; inset: 0; z-index: 20000; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30px 24px; color: #fff; background: radial-gradient(ellipse at top, #0b1b3d 0%, #060d1c 60%, #000 100%); }
@@ -348,8 +349,8 @@
     }
     .tc-countdown small { display:block; font-size:10px; opacity:.82; letter-spacing:.4px; }
     .tc-room-btn {
-        width:100%; border:1px solid #bcd6ff; color:#3730a3;
-        background:linear-gradient(135deg,#eaf2ff,#d6e6ff);
+        width:100%; border:1px solid #c7d2fe; color:#3730a3;
+        background:linear-gradient(135deg,#eaf2ff,#e0e7ff);
         padding:11px 14px; border-radius:12px; font-size:12px;
         font-weight:900; cursor:pointer; margin-bottom:9px;
     }
@@ -457,7 +458,7 @@
         box-shadow: var(--shadow-sm); border: 1px solid var(--border);
     }
     .lb-rank { font-size: 15px; font-weight: 800; min-width: 32px; text-align: center; color: var(--text-muted); }
-    .lb-rank.top1 { color: #f59e0b; font-size: 20px; }
+    .lb-rank.top1 { color: #ffc21a; font-size: 20px; }
     .lb-rank.top2 { color: #94a3b8; font-size: 18px; }
     .lb-rank.top3 { color: #b45309; font-size: 18px; }
     .lb-avatar {
@@ -676,13 +677,13 @@
     .join-info-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--text-mid); }
     .join-info-row span span { color: var(--success); }
     .join-warning {
-        border: 1px dashed #f59e0b; background: #fef3c7;
+        border: 1px dashed #ffc21a; background: #fef3c7;
         color: #92400e; font-size: 12px; font-weight: 600;
         text-align: center; padding: 12px; border-radius: 10px; margin: 16px 0;
     }
     .join-badge-container { text-align: center; margin-bottom: 22px; }
     .join-badge {
-        background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white;
+        background: linear-gradient(135deg, #fbbf24, #ffc21a); color: white;
         padding: 8px 24px; border-radius: 20px;
         font-weight: 800; font-size: 13px; display: inline-block;
         text-transform: uppercase; letter-spacing: 1px;
@@ -706,7 +707,7 @@
     .join-btn-full:active { transform: scale(0.97); }
 
     /* Rules */
-    .rules-container { background: var(--primary-light); margin: 12px 0 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #bcd6ff; }
+    .rules-container { background: var(--primary-light); margin: 12px 0 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #c7d2fe; }
     .rules-container h4 { color: var(--primary-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
     .rules-container ul { list-style: none; padding: 0; }
     .rules-container ul li { padding: 4px 0 4px 18px; position: relative; color: var(--text-mid); font-size: 13px; line-height: 1.6; }
@@ -743,7 +744,7 @@
     .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 3000; display: none; align-items: center; justify-content: center; }
     .modal.active { display: flex; animation: fadeUp 0.25s ease-out; }
     .modal-box { background: var(--card); width: 90%; max-width: 360px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
-    .popup-header-yellow { background: linear-gradient(135deg, #fbbf24, #f59e0b); padding: 18px; text-align: center; position: relative; }
+    .popup-header-yellow { background: linear-gradient(135deg, #fbbf24, #ffc21a); padding: 18px; text-align: center; position: relative; }
     .popup-title { font-weight: 800; font-size: 16px; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
     .popup-subtitle { font-size: 11px; color: rgba(255,255,255,0.9); margin-top: 3px; }
     .popup-close-btn { position: absolute; top: -15px; left: 50%; transform: translateX(-50%) translateY(-50%); background: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--text-mid); box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer; z-index: 5; font-size: 14px; }
@@ -759,8 +760,8 @@
     .room-field .value { font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: 2px; margin-bottom: 10px; font-family: monospace; }
     .room-copy-btn { background: linear-gradient(135deg, #2f7bff, #1d5fe0); color: white; border: none; padding: 10px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; letter-spacing: 0.5px; }
 
-    .warning-popup-icon { font-size: 48px; color: #f59e0b; margin-bottom: 15px; }
-    .warning-popup-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-weight: 800; margin-top: 15px; cursor: pointer; font-size: 13px; letter-spacing: 0.5px; }
+    .warning-popup-icon { font-size: 48px; color: #ffc21a; margin-bottom: 15px; }
+    .warning-popup-btn { background: linear-gradient(135deg, #ffc21a, #d97706); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-weight: 800; margin-top: 15px; cursor: pointer; font-size: 13px; letter-spacing: 0.5px; }
 
     /* Rules page */
     #rules-view { background: var(--bg); min-height: 100vh; }
@@ -797,7 +798,7 @@
     .rd-stats-row { display: flex; justify-content: space-around; padding: 16px 0; text-align: center; background: #f8fafc; }
     .rd-stat-item div:first-child { font-size: 10px; color: var(--text-muted); font-weight: 800; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
     .rd-stat-item div:last-child { font-size: 14px; font-weight: 800; color: var(--text); }
-    .rd-header-blue { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; text-align: center; font-weight: 800; font-size: 12px; padding: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .rd-header-blue { background: linear-gradient(135deg, #ffc21a, #d97706); color: white; text-align: center; font-weight: 800; font-size: 12px; padding: 12px; text-transform: uppercase; letter-spacing: 1px; }
 
     .bracket-round-item { margin-bottom: 16px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-sm); }
     .bracket-round-item .brh { padding: 12px 16px; background: var(--primary-light); font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-dark); }
@@ -831,10 +832,10 @@
    Firebase logic, wallet flows and navigation remain unchanged.
 =========================================================== */
 :root {
-    --primary: #2f7bff;
-    --primary-dark: #1d5fe0;
-    --primary-light: #eaf2ff;
-    --primary-glow: rgba(47, 123, 255, 0.25);
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --primary-glow: rgba(37, 99, 235, 0.24);
     --accent: #ffc21a;
     --radius: 18px;
     --radius-sm: 14px;
@@ -1013,7 +1014,7 @@ img { -webkit-user-drag: none; }
 .swal2-toast { border-radius: 14px !important; box-shadow: 0 8px 24px rgba(15,23,42,.18) !important; }
 
 /* ===== ডেইলি স্ট্রিক ===== */
-.streak-card { background: linear-gradient(135deg,#7c2d12,#ea580c 60%,#f59e0b); color:#fff; border-radius:16px; padding:18px; margin:16px 0; box-shadow:0 10px 26px rgba(234,88,12,.28); }
+.streak-card { background: linear-gradient(135deg,#7c2d12,#ea580c 60%,#ffc21a); color:#fff; border-radius:16px; padding:18px; margin:16px 0; box-shadow:0 10px 26px rgba(234,88,12,.28); }
 .streak-label { font-size:12px; font-weight:800; letter-spacing:.5px; opacity:.95; }
 .streak-count { font-size:28px; font-weight:900; margin-top:2px; }
 .streak-note { font-size:11.5px; opacity:.92; margin-top:2px; font-weight:600; }
@@ -1054,6 +1055,10 @@ img { -webkit-user-drag: none; }
 .pp-level { font-size:12px; font-weight:700; color:var(--primary); margin-top:3px; }
 .pp-rank { display:inline-block; margin-top:8px; font-size:11px; font-weight:800; color:#b45309; background:#fef3c7; padding:4px 12px; border-radius:20px; }
 .pp-rank:empty { display:none; }
+.pp-id-card { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 4px; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:linear-gradient(135deg,rgba(47,123,255,.10),rgba(34,184,240,.06)); text-align:left; }
+.pp-id-card small { display:block; color:var(--text-muted); font-size:9px; font-weight:800; letter-spacing:.7px; }
+.pp-id-card code { display:block; color:var(--text); font-size:10px; font-weight:800; overflow-wrap:anywhere; margin-top:3px; }
+.pp-id-card button { border:0; border-radius:9px; padding:8px 10px; background:var(--primary); color:#fff; font-size:10px; font-weight:800; }
 .pp-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0; }
 .pp-stats div { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:10px 2px; }
 .pp-stats b { display:block; font-size:17px; font-weight:800; color:var(--text); }
@@ -1106,7 +1111,7 @@ img { -webkit-user-drag: none; }
 .join-help-video-btn {
   width: 100%; min-height: 88px; display: flex; align-items: center; gap: 14px;
   padding: 17px 19px; text-align: left; color: #fff; border: 2px solid rgba(255,255,255,.9);
-  border-radius: 18px; cursor: pointer; background: linear-gradient(120deg,#1d4ed8 0%,#1d5fe0 55%,#2563eb 100%);
+  border-radius: 18px; cursor: pointer; background: linear-gradient(120deg,#7c3aed 0%,#1d5fe0 55%,#2563eb 100%);
   box-shadow: 0 0 0 4px rgba(47,123,255,.13), 0 12px 28px rgba(79,70,229,.35), 0 0 24px rgba(124,58,237,.32);
   animation: joinHelpPulse 2.4s ease-in-out infinite;
 }
@@ -1197,6 +1202,7 @@ img { -webkit-user-drag: none; }
 .profile-header-bg { background-size: 200% 200%; animation: gradShift 16s ease infinite; }
 .profile-avatar-box img { animation: floaty 4s ease-in-out infinite; }
 
+/* Splash v4 owns its own animation sequence. */
 
 /* লগইন পেজ */
 .auth-logo-circle { animation: floaty 3.5s ease-in-out infinite; }
@@ -1283,7 +1289,7 @@ img { -webkit-user-drag: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .cat-card-new, .tournament-card, .my-match-card, .lb-item, .history-card, .menu-item,
-    .fab-telegram, .streak-flame, .join-btn-full, .profile-avatar-box img { animation: none !important; }
+    .splash-logo-box, .fab-telegram, .streak-flame, .join-btn-full, .profile-avatar-box img { animation: none !important; }
     .btn-tc-join::after, .auth-black-btn::after, .wd-submit-btn::after, .am-verify-btn::after,
     .startup-btn::after, .join-btn-full::after { display: none; }
     #confetti-canvas { display: none; }
@@ -1292,11 +1298,11 @@ img { -webkit-user-drag: none; }
 
 /* ================= ETOUR V3 — MAJOR UI LAYER ================= */
 :root {
-    --primary: #2f7bff; --primary-dark: #1d5fe0; --primary-light: #eaf2ff; --primary-glow: rgba(47,123,255,.25);
-    --grad-main: linear-gradient(135deg,#2f7bff 0%,#22b8f0 55%,#22d3ee 100%);
-    --grad-hot: linear-gradient(135deg,#f59e0b,#ef4444);
+    --primary: #6d5efc; --primary-dark: #5a45f0; --primary-light: #eeeaff; --primary-glow: rgba(109,94,252,.28);
+    --grad-main: linear-gradient(135deg,#6d5efc 0%,#22b8f0 55%,#c026d3 100%);
+    --grad-hot: linear-gradient(135deg,#ffc21a,#ef4444);
     --grad-green: linear-gradient(135deg,#10b981,#059669);
-    --card-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 28px rgba(47,123,255,.09);
+    --card-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 28px rgba(79,70,229,.09);
 }
 html { scroll-behavior: smooth; }
 body {
@@ -1411,13 +1417,15 @@ input, textarea, select { transition: box-shadow .2s, border-color .2s, transfor
 .tb-icon.muted { opacity: .55; }
 .tb-icon.muted::before { content:''; position:absolute; width:22px; height:2px; background:#fff; transform: rotate(-45deg); border-radius:2px; }
 
+/* ---------- Splash progress ---------- */
+.splash-tagline::after { content:''; display:block; width:120px; height:4px; margin:16px auto 0; border-radius:4px; background: linear-gradient(90deg, transparent, #7cc4ff, #f0abfc, transparent); background-size: 200% 100%; animation: gradShift 1.4s linear infinite; }
 
-@media (prefers-reduced-motion: reduce) { .qchip, .qchip .qi::after, .profile-header-bg::after { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .qchip, .qchip .qi::after, .profile-header-bg::after, .splash-tagline::after { animation: none !important; } }
 /* ================= END V3 LAYER ================= */
 
 /* ================= V4 UI REFRESH ================= */
-:root{--spring:cubic-bezier(.34,1.56,.64,1);--grad-main:linear-gradient(135deg,#2f7bff 0%,#22b8f0 55%,#22d3ee 100%);--ring:0 0 0 3px rgba(47,123,255,.28)}
-body{background:radial-gradient(1200px 500px at 50% -10%,#e9e7ff 0%,transparent 60%),#f4f6fb}
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--grad-main:linear-gradient(135deg,#2f7bff 0%,#22b8f0 55%,#d946ef 100%);--ring:0 0 0 3px rgba(47,123,255,.28)}
+body{background:radial-gradient(1200px 500px at 50% -10%,#e9e7ff 0%,transparent 60%),#f3f6fc}
 /* সব বাটনে প্রেস অ্যানিমেশন */
 button,.btn-tc-join,.wa-btn,.menu-item,.cat-card-new,.tournament-card,.my-match-card,.quick-action-card,.qchip,.tb-wallet,.tb-icon,.history-card,.lb-item,.lang-opt{
   transition:transform .28s var(--spring),box-shadow .25s ease,background-color .2s ease,filter .2s ease;will-change:transform;position:relative;overflow:hidden}
@@ -1466,7 +1474,7 @@ input,textarea,select{transition:box-shadow .2s ease,border-color .2s ease}input
 .tournament-card:active,.my-match-card:active{box-shadow:0 2px 8px rgba(79,70,229,.15)!important}
 h1,h2,h3,.section-title{letter-spacing:-.2px}
 .quick-action-card{background:linear-gradient(135deg,#eaf2ff,#fdf4ff)!important}
-.profile-header-bg{background:linear-gradient(135deg,#1d5fe0,#1d4ed8 55%,#22d3ee)!important}
+.profile-header-bg{background:linear-gradient(135deg,#1d5fe0,#7c3aed 55%,#c026d3)!important}
 
 /* V4.2: হেডার ও প্লেসহোল্ডার ফিক্স */
 .back-nav.dark-mode{background:linear-gradient(135deg,#12306b,#6d28d9)!important;color:#fff!important;border-bottom:0!important}
@@ -1490,16 +1498,16 @@ input::placeholder,textarea::placeholder{font-size:12.5px;color:#94a3b8;text-ove
 
 
 /* ===== V5: আরও চোখে পড়ার মতো ওয়ার্নিং ও ছোট UX উন্নতি ===== */
-.join-warning{display:flex!important;align-items:flex-start;gap:12px;text-align:left!important;border:2px solid #f59e0b!important;border-left:7px solid #d97706!important;background:#fffbeb!important;color:#78350f!important;font-size:14px!important;font-weight:700!important;line-height:1.65;padding:14px 14px!important;border-radius:14px!important;margin:16px 0!important;box-shadow:0 8px 22px rgba(245,158,11,.28);animation:v5warn 1.6s ease-in-out 2}
+.join-warning{display:flex!important;align-items:flex-start;gap:12px;text-align:left!important;border:2px solid #ffc21a!important;border-left:7px solid #d97706!important;background:#fffbeb!important;color:#78350f!important;font-size:14px!important;font-weight:700!important;line-height:1.65;padding:14px 14px!important;border-radius:14px!important;margin:16px 0!important;box-shadow:0 8px 22px rgba(245,158,11,.28);animation:v5warn 1.6s ease-in-out 2}
 .join-warning i{font-size:24px;color:#d97706;margin-top:2px;flex:0 0 auto}
 .join-warning b{color:#b45309;font-weight:900}
 .v4-note.warn{background:#fee2e2!important;border:2px solid #ef4444!important;border-left:7px solid #dc2626!important;color:#7f1d1d!important;font-size:13.5px!important;font-weight:700!important;line-height:1.65!important;padding:13px 14px!important;box-shadow:0 6px 18px rgba(239,68,68,.22)}
 .v4-note.warn i{font-size:22px!important;color:#dc2626;margin-top:2px!important}
 .v4-note.warn b{color:#991b1b;font-weight:900;background:rgba(239,68,68,.12);padding:0 4px;border-radius:4px}
 .v4-note.info{border-width:1.5px!important;font-size:13px!important}
-.min-notice{font-size:13.5px!important;font-weight:800!important;border:2px solid #f59e0b!important;border-left:7px solid #d97706!important;padding:13px 14px!important;box-shadow:0 4px 14px rgba(245,158,11,.2)}
+.min-notice{font-size:13.5px!important;font-weight:800!important;border:2px solid #ffc21a!important;border-left:7px solid #d97706!important;padding:13px 14px!important;box-shadow:0 4px 14px rgba(245,158,11,.2)}
 .min-notice i{font-size:18px;color:#d97706}
-.join-help{font-size:13.5px!important;font-weight:700!important;border:1.5px solid #8fb4ee!important;border-left:6px solid #2f7bff!important;padding:12px 14px!important}
+.join-help{font-size:13.5px!important;font-weight:700!important;border:1.5px solid #a5b4fc!important;border-left:6px solid #2f7bff!important;padding:12px 14px!important}
 .am-box input:focus,.am-input:focus{outline:3px solid #fde047;outline-offset:2px}
 .join-btn-full.disabled,.btn-tc-join.disabled{opacity:.55;pointer-events:none}
 #global-loader.active{animation:v5ldIn .15s ease .35s both}
@@ -1508,7 +1516,7 @@ input::placeholder,textarea::placeholder{font-size:12.5px;color:#94a3b8;text-ove
 @media (prefers-reduced-motion: reduce){.join-warning{animation:none}}
 
 /* ===== V6 ===== */
-.v6-prefill{width:100%;display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:13px 12px;border:2px dashed #2f7bff;border-radius:14px;background:#eaf2ff;color:#1a4fc4;font-weight:800;font-size:14px;cursor:pointer}
+.v6-prefill{width:100%;display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:13px 12px;border:2px dashed #2f7bff;border-radius:14px;background:#eaf2ff;color:#4338ca;font-weight:800;font-size:14px;cursor:pointer}
 .v6-prefill small{flex-basis:100%;text-align:center;font-size:11.5px;font-weight:700;color:#2f7bff;opacity:.9}
 .v6-paste{width:100%;margin-top:8px;padding:11px;border-radius:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:800;font-size:13px;cursor:pointer}
 .nm-card{margin:0 0 18px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#12306b,#6d28d9 70%,#22b8f0);box-shadow:0 12px 30px rgba(79,70,229,.35)}
@@ -1549,12 +1557,12 @@ input::placeholder,textarea::placeholder{font-size:12.5px;color:#94a3b8;text-ove
 .ve-steps{list-style:none;padding:0;counter-reset:ve}
 .ve-steps li{counter-increment:ve;position:relative;padding:8px 0 8px 40px;font-size:13px;line-height:1.65;color:var(--text-mid)}
 .ve-steps li::before{content:counter(ve);position:absolute;left:0;top:7px;width:27px;height:27px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
-.ve-copy{display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:7px 12px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);font-weight:900;font-size:13px;cursor:pointer;border:1px dashed #8fb4ee}
+.ve-copy{display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:7px 12px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);font-weight:900;font-size:13px;cursor:pointer;border:1px dashed #a5b4fc}
 .ve-warn{margin-top:8px;font-size:12px;font-weight:800;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:9px 11px}
 .ve-reward{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;margin-bottom:12px;font-weight:800;color:#065f46;font-size:14px}
 .ve-reward b{font-size:20px}
 .ve-confirm{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--border);font-size:12.5px;line-height:1.65;color:var(--text-mid);margin-bottom:12px}
-.ve-confirm input{width:19px;height:19px;flex:0 0 19px;margin-top:3px;accent-color:#2f7bff}
+.ve-confirm input{width:19px;height:19px;flex:0 0 19px;margin-top:3px;accent-color:#6d5efc}
 .ve-lock{display:none;margin-bottom:12px}
 .ve-item{padding:13px 0;border-bottom:1px solid var(--border)}
 .ve-item:last-child{border-bottom:none}
@@ -1567,25 +1575,25 @@ input::placeholder,textarea::placeholder{font-size:12.5px;color:#94a3b8;text-ove
 
 /* ===== ETOUR ID MARKETPLACE ===== */
 /* Stronger, clearer marketplace controls and form fields */
-.market-primary{min-height:50px;padding:15px 18px;border-radius:14px;font-size:15px;font-weight:900;letter-spacing:.1px;background:linear-gradient(135deg,#1a4fc4 0%,#1d4ed8 55%,#9333ea 100%);box-shadow:0 8px 20px rgba(79,70,229,.28);border:1px solid rgba(255,255,255,.18)}
+.market-primary{min-height:50px;padding:15px 18px;border-radius:14px;font-size:15px;font-weight:900;letter-spacing:.1px;background:linear-gradient(135deg,#4338ca 0%,#7c3aed 55%,#9333ea 100%);box-shadow:0 8px 20px rgba(79,70,229,.28);border:1px solid rgba(255,255,255,.18)}
 .market-primary:hover{filter:brightness(1.06);box-shadow:0 10px 24px rgba(79,70,229,.34)}
-.market-primary:focus-visible,.market-mode-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.market-primary:focus-visible,.market-mode-btn:focus-visible{outline:3px solid #ffc21a;outline-offset:3px}
 .market-listing{border:1px solid rgba(47,123,255,.22);box-shadow:0 8px 22px rgba(15,23,42,.08);padding:17px}
 .market-price{display:inline-flex;align-items:center;justify-content:center;padding:5px 11px;border-radius:12px;background:#dcfce7;color:#047857;font-size:20px;white-space:nowrap}
-.market-note{font-size:12px;padding:13px;border-left:4px solid #f59e0b}
+.market-note{font-size:12px;padding:13px;border-left:4px solid #ffc21a}
 .swal2-popup .swal2-input,.swal2-popup .swal2-textarea,.swal2-popup .swal2-file{width:calc(100% - 12px)!important;max-width:none!important;margin:7px 6px 12px!important;min-height:46px!important;padding:11px 13px!important;border:1.5px solid #64748b!important;border-radius:12px!important;background:#fff!important;color:#111827!important;font-size:16px!important;box-shadow:0 2px 7px rgba(15,23,42,.07)!important}
 .swal2-popup .swal2-textarea{min-height:88px!important}
 .swal2-popup .swal2-input:focus,.swal2-popup .swal2-textarea:focus{border-color:#1d5fe0!important;box-shadow:0 0 0 3px rgba(79,70,229,.16)!important}
 .swal2-popup .swal2-file{padding:10px!important}
 
-.market-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 20px;padding:5px;background:#eaf2ff;border:1px solid #d6e6ff;border-radius:15px}
+.market-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 20px;padding:5px;background:#eaf2ff;border:1px solid #e0e7ff;border-radius:15px}
 .market-mode-btn{border:0;border-radius:12px;padding:12px 8px;font-weight:800;font-size:13px;background:transparent;color:#64748b;cursor:pointer}
 .market-mode-btn.active{background:#fff;color:#1d5fe0;box-shadow:0 3px 12px rgba(79,70,229,.13)}
-.market-head{padding:20px 16px;background:linear-gradient(135deg,#0b1b3d,#1a4fc4);color:#fff}
+.market-head{padding:20px 16px;background:linear-gradient(135deg,#0b1b3d,#4338ca);color:#fff}
 .market-head h2{font-size:20px;font-weight:900;margin-bottom:5px}
 .market-head p{font-size:12px;opacity:.85;line-height:1.6}
 .market-wrap{padding:16px}
-.market-primary{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(135deg,#1d5fe0,#1d4ed8);color:#fff;font-weight:800;font-size:14px;cursor:pointer;transition:transform .16s ease,filter .16s ease;box-shadow:0 5px 14px rgba(79,70,229,.18)}
+.market-primary{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(135deg,#1d5fe0,#7c3aed);color:#fff;font-weight:800;font-size:14px;cursor:pointer;transition:transform .16s ease,filter .16s ease;box-shadow:0 5px 14px rgba(79,70,229,.18)}
 .market-primary:active,.market-mode-btn:active{transform:scale(.97);filter:brightness(.96)}
 .market-mode-btn{transition:transform .16s ease,background .16s ease,color .16s ease}
 .market-mode-btn.active{background:#fff;color:#1d5fe0;box-shadow:0 3px 12px rgba(79,70,229,.13)}
@@ -1630,7 +1638,7 @@ img{max-width:100%}
 /* ---------- Developer page ---------- */
 .dv-wrap{padding:22px 16px 40px}
 .dv-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px 20px 24px;text-align:center;box-shadow:var(--shadow)}
-.dv-logo{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;background:linear-gradient(135deg,#1d5fe0,#1d4ed8 55%,#22d3ee);box-shadow:0 10px 24px var(--primary-glow)}
+.dv-logo{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;background:linear-gradient(135deg,#1d5fe0,#7c3aed 55%,#c026d3);box-shadow:0 10px 24px var(--primary-glow)}
 .dv-name{font-size:22px;font-weight:900;color:var(--text);display:flex;align-items:center;justify-content:center;gap:8px}
 .dv-verified{color:#3b82f6;font-size:18px}
 .dv-role{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:20px;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:800}
@@ -1655,40 +1663,6 @@ img{max-width:100%}
 .auth-black-btn{white-space:normal;line-height:1.35}
 
 .auth-password-eye{padding:12px;margin:-12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-
-/* ETOUR PREMIUM FINISH — navy / electric blue / cyan / trophy gold */
-:root{
- --primary:#2f7bff;--primary-dark:#1d5fe0;--primary-light:#eaf2ff;
- --primary-glow:rgba(47,123,255,.25);--accent:#ffc21a;
- --grad-main:linear-gradient(135deg,#2f7bff 0%,#22b8f0 58%,#22d3ee 100%);
- --card-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(47,123,255,.09);
-}
-body.etour-night{--primary:#55a2ff;--primary-dark:#2f7bff;--accent:#ffc21a;--primary-light:#172b4a;--primary-glow:rgba(47,123,255,.28)}
-/* LIVE match indicator */
-.tc-status-pill.tsp-live{display:inline-flex;align-items:center;gap:7px;background:#fff1f2!important;color:#be123c!important;border:1px solid #fecdd3}
-.tc-status-pill.tsp-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.55);animation:etourLivePulse 1.45s infinite}
-@keyframes etourLivePulse{70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
-/* Clear gold / silver / bronze podium treatment */
-.lb-rank.top1{color:#8a5a00!important;background:linear-gradient(135deg,#fff2b8,#ffc21a)!important;border:1px solid #e9ad13;border-radius:11px;padding:7px 8px;box-shadow:0 5px 14px rgba(255,194,26,.22)}
-.lb-rank.top2{color:#475569!important;background:linear-gradient(135deg,#f8fafc,#cbd5e1)!important;border:1px solid #cbd5e1;border-radius:11px;padding:7px 8px}
-.lb-rank.top3{color:#8b4a20!important;background:linear-gradient(135deg,#ffedd5,#d69a6b)!important;border:1px solid #d69a6b;border-radius:11px;padding:7px 8px}
-/* Premium tab bounce */
-.tab-item:active .tab-icon-box{animation:etourTabBounce .42s cubic-bezier(.34,1.56,.64,1)}
-@keyframes etourTabBounce{0%{transform:translateY(-8px) scale(1.12)}45%{transform:translateY(-13px) scale(1.2)}100%{transform:translateY(-8px) scale(1.12)}}
-/* Shimmer loading panel */
-#global-loader{background:rgba(4,10,22,.42)!important;backdrop-filter:blur(7px)}
-.etour-loading-card{width:210px;padding:20px;border-radius:20px;background:rgba(9,22,46,.96);border:1px solid rgba(92,161,255,.25);box-shadow:0 18px 50px rgba(0,0,0,.28);display:grid;grid-template-columns:42px 1fr;align-items:center;gap:14px}
-.etour-skel-logo,.etour-skel-lines i,.etour-skel-track{background:linear-gradient(100deg,rgba(47,123,255,.14) 20%,rgba(34,184,240,.38) 42%,rgba(255,194,26,.18) 58%,rgba(47,123,255,.14) 78%);background-size:220% 100%;animation:etourShimmer 1.35s linear infinite}
-.etour-skel-logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px}
-.etour-skel-lines{flex:1;display:grid;gap:7px}.etour-skel-lines i{height:7px;border-radius:8px}.etour-skel-lines i:nth-child(2){width:78%}.etour-skel-lines i:nth-child(3){width:54%}
-.etour-skel-track{position:relative;grid-column:1/-1;width:100%;height:3px;margin:0;border-radius:9px}
-@keyframes etourShimmer{to{background-position:-220% 0}}
-.lb-skeleton-list{display:grid;gap:10px}.lb-skeleton-row{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--card)}.lb-skeleton-row i,.lb-skeleton-row b,.lb-skeleton-row em{display:block;border-radius:8px;background:linear-gradient(100deg,rgba(47,123,255,.08) 20%,rgba(34,184,240,.22) 45%,rgba(47,123,255,.08) 70%);background-size:220% 100%;animation:etourShimmer 1.35s linear infinite}.lb-skeleton-row i{width:34px;height:34px;flex:0 0 34px}.lb-skeleton-row span{flex:1;display:grid;gap:7px}.lb-skeleton-row b{height:8px;width:72%}.lb-skeleton-row b+ b{width:48%}.lb-skeleton-row em{width:42px;height:12px}
-/* Trophy-gold daily streak accents */
-.streak-card{background:linear-gradient(135deg,#0b1b3d 0%,#12306b 58%,#1d5fe0 100%)!important;border:1px solid rgba(255,194,26,.35);box-shadow:0 12px 28px rgba(6,13,28,.2)!important}
-.streak-flame{filter:drop-shadow(0 0 9px rgba(255,194,26,.48))}
-@media(prefers-reduced-motion:reduce){.tc-status-pill.tsp-live::before,.tab-item:active .tab-icon-box,.etour-skel-logo,.etour-skel-lines i,.etour-skel-track{animation:none!important}}
-
 </style>
 <!-- OneSignal Web SDK -->
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -1715,8 +1689,8 @@ body.etour-night{--primary:#55a2ff;--primary-dark:#2f7bff;--accent:#ffc21a;--pri
 .mk-popup .swal2-html-container{margin:8px 0 0!important;padding:0 2px!important;text-align:left}
 .mk-popup .swal2-actions{gap:10px;margin-top:16px!important;width:100%}
 .mk-btn-ok,.mk-btn-cancel{flex:1;min-height:48px;border:0;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;padding:12px 14px}
-.mk-btn-ok{background:linear-gradient(135deg,#1a4fc4,#1d4ed8);color:#fff;box-shadow:0 8px 18px rgba(79,70,229,.28)}
-.mk-btn-cancel{background:#eaf2ff;color:#1a4fc4}
+.mk-btn-ok{background:linear-gradient(135deg,#4338ca,#7c3aed);color:#fff;box-shadow:0 8px 18px rgba(79,70,229,.28)}
+.mk-btn-cancel{background:#eaf2ff;color:#4338ca}
 .mk-btn-ok:active,.mk-btn-cancel:active{transform:scale(.97)}
 .mk-field{margin:0 0 14px}
 .mk-label{display:block;font-size:13px;font-weight:800;color:#1e293b;margin:0 2px 6px}
@@ -1727,14 +1701,14 @@ body.etour-night{--primary:#55a2ff;--primary-dark:#2f7bff;--accent:#ffc21a;--pri
 textarea.mk-input{min-height:92px;resize:vertical;line-height:1.5}
 .mk-hint{display:block;font-size:11.5px;line-height:1.55;color:#64748b;margin:5px 2px 0}
 .mk-hint.warn{color:#b45309}
-.mk-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 12px;border:2px dashed #818cf8;border-radius:16px;background:#eaf2ff;color:#1a4fc4;text-align:center;cursor:pointer}
+.mk-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 12px;border:2px dashed #818cf8;border-radius:16px;background:#eaf2ff;color:#4338ca;text-align:center;cursor:pointer}
 .mk-drop i{font-size:26px}.mk-drop b{font-size:14px}.mk-drop small{color:#2f7bff;font-size:11.5px}
 .mk-pic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .mk-pic{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#e2e8f0}
 .mk-pic img{width:100%;height:100%;object-fit:cover;display:block}
 .mk-pic button{position:absolute;top:2px;right:2px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(220,38,38,.92);color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:2;touch-action:manipulation}
 .mk-file-hide{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden;pointer-events:none}
-.mk-multi-link{display:block;text-align:center;margin-top:8px;font-size:12px;font-weight:800;color:#1a4fc4;text-decoration:underline;cursor:pointer}
+.mk-multi-link{display:block;text-align:center;margin-top:8px;font-size:12px;font-weight:800;color:#4338ca;text-decoration:underline;cursor:pointer}
 #mk-pic-msg{font-size:12px;font-weight:700;margin-top:8px;text-align:center}
 .mk-rules{list-style:none;margin:0;padding:0;counter-reset:r;max-height:46vh;overflow:auto;text-align:left}
 .mk-rules li{counter-increment:r;position:relative;padding:10px 10px 10px 42px;margin-bottom:8px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;line-height:1.6;color:#1e293b}
@@ -1789,8 +1763,8 @@ pre,code{white-space:pre-wrap;word-break:break-all}
 .swal2-popup:not(.swal2-toast) .swal2-html-container{max-height:calc(92dvh - 200px)!important}
 .swal2-popup:not(.swal2-toast) .swal2-actions{position:sticky;bottom:-1px;z-index:5;width:100%;margin:14px 0 0!important;padding:12px 0 4px;gap:10px;flex-wrap:nowrap;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%)}
 .swal2-popup:not(.swal2-toast) .swal2-actions .swal2-styled{flex:1 1 0;min-width:0;min-height:48px;margin:0!important;border-radius:14px!important;font-size:15px!important;font-weight:800!important;padding:11px 12px!important;box-shadow:none}
-.swal2-popup:not(.swal2-toast) .swal2-confirm{background:linear-gradient(135deg,#1a4fc4,#1d4ed8)!important;color:#fff!important;box-shadow:0 8px 18px rgba(79,70,229,.28)!important}
-.swal2-popup:not(.swal2-toast) .swal2-cancel{background:#eaf2ff!important;color:#1a4fc4!important}
+.swal2-popup:not(.swal2-toast) .swal2-confirm{background:linear-gradient(135deg,#4338ca,#7c3aed)!important;color:#fff!important;box-shadow:0 8px 18px rgba(79,70,229,.28)!important}
+.swal2-popup:not(.swal2-toast) .swal2-cancel{background:#eaf2ff!important;color:#4338ca!important}
 .swal2-popup:not(.swal2-toast) .swal2-deny{background:#fee2e2!important;color:#b91c1c!important}
 .swal2-popup .swal2-validation-message{margin:6px 0 0}
 </style>
@@ -1817,7 +1791,7 @@ html body .swal2-container .swal2-popup.mk-popup:not(.swal2-toast) .swal2-action
 .mk-dash{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
 .mk-dash-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .mk-dash-title{font-size:13px;font-weight:900;color:var(--text)}
-.mk-sell-sm{border:0;border-radius:999px;padding:8px 14px;min-height:34px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1d5fe0,#1d4ed8);box-shadow:0 4px 10px rgba(79,70,229,.25);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-family:inherit;transition:transform .15s}
+.mk-sell-sm{border:0;border-radius:999px;padding:8px 14px;min-height:34px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1d5fe0,#7c3aed);box-shadow:0 4px 10px rgba(79,70,229,.25);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-family:inherit;transition:transform .15s}
 .mk-sell-sm:active{transform:scale(.95)}
 .mk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mk-stat{border:1.5px solid transparent;border-radius:12px;padding:9px 4px;text-align:center;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
@@ -1839,7 +1813,7 @@ details.mk-note-sm summary::-webkit-details-marker{display:none}
 details.mk-note-sm summary .mk-sum{opacity:.7;font-weight:600}
 details.mk-note-sm[open] summary{margin-bottom:6px}
 #marketplace-my-list .market-listing{margin:8px 0;padding:12px 13px;border-radius:14px}
-.mk-own-badge{margin-top:12px;padding:11px 12px;border-radius:12px;background:#eaf2ff;border:1px dashed #8fb4ee;color:#1a4fc4;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
+.mk-own-badge{margin-top:12px;padding:11px 12px;border-radius:12px;background:#eaf2ff;border:1px dashed #a5b4fc;color:#4338ca;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
 .rdot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid #fff;pointer-events:none;z-index:6;animation:rdotPulse 1.6s infinite}
 @keyframes rdotPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
 .qchip,.quick-action-card,.tab-icon-box,.etour-global-topbar .tb-icon{position:relative}
@@ -1847,9 +1821,9 @@ details.mk-note-sm[open] summary{margin-bottom:6px}
 .quick-action-card>.rdot{top:9px;right:9px}
 .fab-telegram>.rdot{top:-2px;right:-2px}
 .etour-global-topbar .tb-icon>.rdot{top:-3px;right:-3px}
-.mk-top{position:sticky;top:0;z-index:30;display:flex;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:linear-gradient(135deg,#0b1b3d,#1a4fc4);box-shadow:0 4px 14px rgba(30,27,75,.25)}
-.mk-mode{position:relative;flex:1;border:0;border-radius:999px;padding:8px 10px;min-height:34px;font-family:inherit;font-size:12.5px;font-weight:800;color:#d6e6ff;background:rgba(255,255,255,.14);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,color .2s,transform .15s}
-.mk-mode.active{background:#fff;color:#1a4fc4;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.mk-top{position:sticky;top:0;z-index:30;display:flex;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:linear-gradient(135deg,#0b1b3d,#4338ca);box-shadow:0 4px 14px rgba(30,27,75,.25)}
+.mk-mode{position:relative;flex:1;border:0;border-radius:999px;padding:8px 10px;min-height:34px;font-family:inherit;font-size:12.5px;font-weight:800;color:#e0e7ff;background:rgba(255,255,255,.14);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,color .2s,transform .15s}
+.mk-mode.active{background:#fff;color:#4338ca;box-shadow:0 3px 10px rgba(0,0,0,.18)}
 .mk-mode:active{transform:scale(.96)}
 .mk-stats{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
 .mk-stat small{font-size:9.5px!important;line-height:1.25}
@@ -1936,6 +1910,47 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
  .etour-global-topbar .tb-quick-label{font-size:7px!important}
 }
 </style>
+
+<style id="etour-profile-upgrade-css">
+/* ETOUR profile and player-card polish */
+.profile-header-bg{padding-top:42px!important;background:radial-gradient(circle at 15% 10%,rgba(129,140,248,.35),transparent 34%),linear-gradient(145deg,#11113b 0%,#12306b 58%,#6d28d9 100%)!important}
+.profile-avatar-box img{border:4px solid rgba(255,255,255,.88)!important;box-shadow:0 0 0 6px rgba(255,255,255,.10),0 14px 35px rgba(0,0,0,.32)!important}
+.player-stats-card{border:1px solid rgba(196,181,253,.22);}
+.profile-stat-chart{position:relative;z-index:1;margin-top:16px;padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.055)}
+.profile-stat-chart h4{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#c7d2fe;margin:0 0 11px;font-weight:900}
+.psc-row{display:grid;grid-template-columns:54px 1fr 34px;align-items:center;gap:8px;margin:8px 0;font-size:11px;color:#e0e7ff;font-weight:800}
+.psc-track{height:8px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden}.psc-fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.featured-badge-box{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(47,123,255,.10));border:1px solid rgba(245,158,11,.28);border-radius:15px;padding:14px;margin:12px 0;color:var(--text)}
+.featured-badge-box .fb-head{display:flex;align-items:center;gap:9px;font-weight:900;font-size:13px;margin-bottom:9px}.featured-badge-box .fb-current{font-size:12px;color:var(--text-muted);margin:6px 0 10px}
+.featured-badge-box select{width:100%;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--card);color:var(--text);font-weight:700;margin:4px 0 9px}
+.featured-badge-box button,.profile-share-btn,.pp-share-btn{border:0;border-radius:11px;padding:11px 14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#7c3aed,#1d5fe0);box-shadow:0 7px 18px rgba(79,70,229,.22)}
+.profile-share-btn{width:100%;margin:2px 0 12px;background:linear-gradient(135deg,#0f766e,#0891b2)}
+.profile-match-history{margin:16px 0;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+.pmh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.pmh-head b{font-size:14px;color:var(--text)}.pmh-count{font-size:10px;color:var(--text-muted);font-weight:800}
+.pmh-item{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
+.pmh-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--primary-light);color:var(--primary)}
+.pmh-name{font-size:12px;font-weight:900;color:var(--text)}.pmh-sub{font-size:10px;color:var(--text-muted);margin-top:3px}.pmh-score{font-size:12px;font-weight:900;white-space:nowrap;color:var(--text)}.pmh-win{color:#059669}.pmh-loss{color:#dc2626}
+.achievement-card{transition:transform .2s,border-color .2s,box-shadow .2s}.achievement-card:not(.locked){border-color:rgba(16,185,129,.35);background:linear-gradient(110deg,var(--card),rgba(16,185,129,.055));box-shadow:0 5px 16px rgba(16,185,129,.07)}
+.achievement-card:not(.locked) .achievement-icon{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;box-shadow:inset 0 0 0 1px rgba(245,158,11,.2)}
+.achievement-card.locked{opacity:.82;border-style:dashed}.achievement-card.locked .achievement-icon{background:var(--bg);color:var(--text-muted);filter:grayscale(1)}
+.achievement-card .ach-bar{height:6px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:7px}.achievement-card .ach-bar-fill{height:100%;border-radius:99px;transition:width .7s ease}
+.daily-mission-progress{height:7px;background:var(--border);border-radius:99px;overflow:hidden;margin:10px 0 4px}.daily-mission-progress>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f7bff,#22c55e);transition:width .65s ease}
+.daily-mission-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--border);animation:missionIn .35s ease both}.daily-mission-row.done{background:linear-gradient(90deg,rgba(16,185,129,.07),transparent);border-radius:10px;padding-left:7px}
+@keyframes missionIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.lb-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;margin:14px 0 16px;padding:12px 8px 0;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(250,204,21,.16),transparent 70%)}
+.lb-podium-card{min-width:0;text-align:center;padding:13px 6px 12px;border:1px solid var(--border);border-radius:15px 15px 12px 12px;background:var(--card);box-shadow:var(--shadow-sm);cursor:pointer;color:var(--text)}
+.lb-podium-card.first{padding-top:20px;border-color:#fbbf24;background:linear-gradient(160deg,#fffbeb,var(--card));transform:translateY(-8px);box-shadow:0 10px 24px rgba(245,158,11,.16)}
+.lb-podium-medal{font-size:25px;line-height:1.1}.lb-podium-name{font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:7px}.lb-podium-score{font-size:10px;font-weight:900;color:var(--primary);margin-top:4px}.lb-podium-rank{font-size:9px;color:var(--text-muted);font-weight:900;margin-top:4px}
+.pp-share-btn{width:100%;margin-top:14px;background:linear-gradient(135deg,#0f766e,#0891b2)}
+@media(prefers-reduced-motion:reduce){.daily-mission-row,.psc-fill,.achievement-card{animation:none!important;transition:none!important}}
+.player-profile-box{border:1px solid rgba(129,140,248,.22);background:radial-gradient(circle at 50% 0%,rgba(47,123,255,.12),transparent 42%),var(--card)!important}
+.pp-avatar{box-shadow:0 0 0 6px rgba(47,123,255,.10),0 12px 25px rgba(79,70,229,.16)}
+.pp-id-card{border-color:rgba(47,123,255,.28)!important;background:linear-gradient(110deg,rgba(47,123,255,.13),rgba(34,184,240,.08))!important}
+.pp-stats div{background:var(--bg)!important;border-radius:13px!important;padding:12px 3px!important}
+.pp-badge:not(.locked){border-color:rgba(16,185,129,.28)!important;background:linear-gradient(110deg,rgba(16,185,129,.10),rgba(245,158,11,.07))!important}
+@media(max-width:360px){.lb-podium{gap:5px;padding-left:3px;padding-right:3px}.lb-podium-card{padding-left:3px;padding-right:3px}.lb-podium-name{font-size:10px}}
+</style>
+
 </head>
 <body>
 
@@ -1970,7 +1985,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     </div>
 </div>
 
-<div id="global-loader"><div class="etour-loading-card" aria-label="Loading"><div class="etour-skel-logo"></div><div class="etour-skel-lines"><i></i><i></i><i></i></div><div class="etour-skel-track"><i></i></div></div></div>
+<div id="global-loader"><div class="spinner"></div></div>
 <div id="offline-banner"><i class="fas fa-wifi"></i> ইন্টারনেট সংযোগ নেই</div>
 
 <div id="force-update-view">
@@ -1981,7 +1996,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     <button type="button" class="fu-btn" id="fu-btn" onclick="openUpdateLink()"><i class="fas fa-download"></i> এখনই আপডেট করুন</button>
 </div>
 
-<div class="fab-telegram" onclick="window.openSupport()">
+<div class="fab-telegram" onclick="window.etourChatOpen()">
     <img src="https://img.icons8.com/?size=100&id=yjJvTQzQoKEy&format=png&color=000000" alt="Support">
     <span class="fab-label">সাপোর্ট</span>
 </div>
@@ -2091,10 +2106,10 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <div id="dynamic-notice">ETOUR টুর্নামেন্টে স্বাগতম!</div>
             </div>
             <div class="quick-row">
-                <div class="qchip" id="ve-chip" onclick="window.navigateSub('video-earn')"><div class="qi" style="--g:linear-gradient(135deg,#ff0050,#1d4ed8)"><i class="fab fa-tiktok"></i></div><b>ভিডিও আয়</b></div>
+                <div class="qchip" id="ve-chip" onclick="window.navigateSub('video-earn')"><div class="qi" style="--g:linear-gradient(135deg,#ff0050,#7c3aed)"><i class="fab fa-tiktok"></i></div><b>ভিডিও আয়</b></div>
                 <div class="qchip" onclick="window.navigateSub('add-money')"><div class="qi" style="--g:linear-gradient(135deg,#10b981,#059669)"><i class="fas fa-plus"></i></div><b>টাকা যোগ</b></div>
-                <div class="qchip" onclick="window.navigateSub('withdraw')"><div class="qi" style="--g:linear-gradient(135deg,#f59e0b,#ea580c)"><i class="fas fa-money-bill-transfer"></i></div><b>উত্তোলন</b></div>
-                <div class="qchip" onclick="window.showTab('mymatches')"><div class="qi" style="--g:linear-gradient(135deg,#2f7bff,#22b8f0)"><i class="fas fa-calendar-check"></i></div><b>আমার ম্যাচ</b></div>
+                <div class="qchip" onclick="window.navigateSub('withdraw')"><div class="qi" style="--g:linear-gradient(135deg,#ffc21a,#ea580c)"><i class="fas fa-money-bill-transfer"></i></div><b>উত্তোলন</b></div>
+                <div class="qchip" onclick="window.showTab('mymatches')"><div class="qi" style="--g:linear-gradient(135deg,#6d5efc,#22b8f0)"><i class="fas fa-calendar-check"></i></div><b>আমার ম্যাচ</b></div>
                 <div class="qchip" onclick="window.navigateSub('leaderboard')"><div class="qi" style="--g:linear-gradient(135deg,#ec4899,#be185d)"><i class="fas fa-ranking-star"></i></div><b>লিডারবোর্ড</b></div>
                 <div class="qchip" onclick="window.navigateSub('support')"><div class="qi" style="--g:linear-gradient(135deg,#06b6d4,#0284c7)"><i class="fas fa-headset"></i></div><b>সাপোর্ট</b></div>
             </div>
@@ -2195,15 +2210,16 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     <div class="stat-box-mini"><div class="val" id="stat-losses">0</div><div class="lbl" id="stat-losses-label">Losses</div></div>
                     <div class="stat-box-mini"><div class="val" id="stat-trophies">0</div><div class="lbl" id="stat-trophies-label">Tournaments Won</div></div>
                 </div>
+                <div id="profile-stat-chart" class="profile-stat-chart"><h4>Match performance</h4><div class="psc-row"><span>Wins</span><div class="psc-track"><div id="psc-wins" class="psc-fill" style="width:0%;background:linear-gradient(90deg,#10b981,#6ee7b7)"></div></div><span id="psc-wins-val">0</span></div><div class="psc-row"><span>Losses</span><div class="psc-track"><div id="psc-losses" class="psc-fill" style="width:0%;background:linear-gradient(90deg,#f97316,#fca5a5)"></div></div><span id="psc-losses-val">0</span></div><div style="font-size:10px;color:#c7d2fe;margin-top:8px;">Goals scored: <b id="psc-goals-val">0</b></div></div>
             </div>
 
             <div style="background:linear-gradient(135deg,#17133d,#12306b);color:#fff;border-radius:16px;padding:18px;margin:16px 0;box-shadow:var(--shadow);">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-                    <div><div style="font-size:12px;color:#bcd6ff;font-weight:800;letter-spacing:1px;">PLAYER EXPERIENCE</div><div style="font-size:25px;font-weight:900;margin-top:4px;"><span id="profile-xp">0</span> XP</div><div id="profile-level" style="font-size:12px;color:#c4b5fd;font-weight:700;">Level 1 • Rookie</div></div>
+                    <div><div style="font-size:12px;color:#c7d2fe;font-weight:800;letter-spacing:1px;">PLAYER EXPERIENCE</div><div style="font-size:25px;font-weight:900;margin-top:4px;"><span id="profile-xp">0</span> XP</div><div id="profile-level" style="font-size:12px;color:#c4b5fd;font-weight:700;">Level 1 • Rookie</div></div>
                     <div style="font-size:38px;">⚡</div>
                 </div>
                 <div class="xp-track" style="margin-top:14px;"><span id="profile-xp-progress" style="width:0%"></span></div>
-                <div id="profile-xp-next" style="font-size:11px;color:#bcd6ff;margin-top:7px;">Play completed tournaments to earn XP</div>
+                <div id="profile-xp-next" style="font-size:11px;color:#c7d2fe;margin-top:7px;">Play completed tournaments to earn XP</div>
             </div>
             <div class="streak-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -2216,10 +2232,21 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 </div>
                 <div id="streak-dots" class="streak-dots"></div>
             </div>
-            <div style="margin:18px 0 12px;">
-                <h3 style="font-size:17px;font-weight:900;color:var(--text);margin-bottom:12px;"><i class="fas fa-medal" style="color:#f59e0b;"></i> My Achievements</h3>
-                <div id="profile-achievements" style="display:grid;gap:10px;"><div class="empty-msg">Achievements will appear here</div></div>
+            <div style="background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:15px;padding:14px;margin:14px 0;box-shadow:var(--shadow-sm);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                    <b style="font-size:14px;"><i class="fas fa-list-check" style="color:var(--primary);"></i> Daily Missions</b>
+                    <small id="daily-missions-count" style="font-weight:800;color:var(--primary);">0/3 সম্পন্ন</small>
+                </div>
+                <div id="daily-missions-list"></div>
+                <small style="display:block;margin-top:8px;color:var(--text-muted);font-size:10px;">প্রতিটি মিশন দিনে একবার সম্পন্ন করে ১০টি non-cash XP পাবেন।</small>
             </div>
+            <div style="margin:18px 0 12px;">
+                <button type="button" class="ach-open" onclick="etourOpenAch()"><span class="eh-ico"><i class="fas fa-medal"></i></span><span><b>My Achievements</b><small id="ach-count">দেখতে চাপুন</small></span><i class="fas fa-chevron-right eh-arr"></i></button>
+                <div id="profile-achievements" style="display:none;gap:10px;"><div class="empty-msg">Achievements will appear here</div></div>
+            </div>
+            <div class="featured-badge-box"><div class="fb-head"><i class="fas fa-star" style="color:#d97706"></i> Featured Badge</div><div id="featured-badge-current" class="fb-current">আপনার প্রোফাইলে দেখানোর জন্য একটি আনলকড ব্যাজ বেছে নিন।</div><select id="featured-badge-select" aria-label="Choose featured badge"><option value="">ব্যাজ নির্বাচন করুন</option></select><button type="button" onclick="window.saveFeaturedBadge()"><i class="fas fa-check"></i> Save Featured Badge</button></div>
+            <button type="button" class="profile-share-btn" onclick="window.shareEtourPlayerCard(true)"><i class="fas fa-share-alt"></i> Share My Player Card</button>
+            <div class="profile-match-history"><div class="pmh-head"><b><i class="fas fa-history" style="color:var(--primary)"></i> Completed Match History</b><span id="profile-match-history-count" class="pmh-count">0 matches</span></div><div id="profile-match-history-list"><div class="empty-msg">Completed matches will appear here</div></div></div>
 
             <div style="background: linear-gradient(135deg, #0b1b3d, #12306b); border-radius: 14px; padding: 18px 20px; margin: 16px 0 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: var(--shadow);" onclick="window.navigateSub('rules')">
                 <div style="display: flex; align-items: center; gap: 14px; color: white;">
@@ -2280,7 +2307,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     <span class="sw on" id="sw-haptic"></span>
                 </div>
                 <div class="menu-item" role="button" tabindex="0" onclick="window.openLanguageModal()">
-                    <div class="menu-icon" style="background:#d6e6ff; color:#1d5fe0;"><i class="fas fa-language"></i></div>
+                    <div class="menu-icon" style="background:#e0e7ff; color:#1d5fe0;"><i class="fas fa-language"></i></div>
                     <span style="flex:1;" id="menu-lang-label">Language / ভাষা</span>
                     <span id="current-lang-badge" style="font-size:11px;font-weight:800;color:var(--primary);background:var(--primary-light);padding:4px 10px;border-radius:10px;">বাংলা</span>
                     <i class="fas fa-chevron-right" style="color:var(--text-muted); font-size:12px;"></i>
@@ -2387,7 +2414,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     <div class="ws-amount">৳ <span id="deposit-available-wallet">0</span></div>
                 </div>
                 <div class="ws-item">
-                    <div class="ws-icon"><i class="fas fa-trophy" style="color:#f59e0b"></i></div>
+                    <div class="ws-icon"><i class="fas fa-trophy" style="color:#ffc21a"></i></div>
                     <div class="ws-label">Winning</div>
                     <div class="ws-amount">৳ <span id="withdraw-available-wallet">0</span></div>
                 </div>
@@ -2396,7 +2423,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="wa-btn add" onclick="window.navigateSub('add-money')"><i class="fas fa-plus-circle"></i> Add Money</button>
                 <button type="button" class="wa-btn withdraw" onclick="window.navigateSub('withdraw')"><i class="fas fa-money-bill-wave"></i> Withdraw</button>
             </div>
-            <div class="wallet-section-title"><i class="fas fa-bolt" style="color:#f59e0b;"></i> Quick Actions</div>
+            <div class="wallet-section-title"><i class="fas fa-bolt" style="color:#ffc21a;"></i> Quick Actions</div>
             <div class="quick-action-card" onclick="window.navigateSub('history')">
                 <div class="qa-info">
                     <div class="qa-icon"><i class="fas fa-chart-line"></i></div>
@@ -2638,7 +2665,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             <div><h3>ভিডিও বানিয়ে ইনকাম</h3><p>TikTok-এ ETOUR নিয়ে ভিডিও বানান, ভিউ অনুযায়ী টাকা নিন</p></div>
         </div>
         <div class="ve-card">
-            <h4><i class="fas fa-coins" style="color:#f59e0b;"></i> রিওয়ার্ড চার্ট</h4>
+            <h4><i class="fas fa-coins" style="color:#ffc21a;"></i> রিওয়ার্ড চার্ট</h4>
             <div class="ve-chart" id="ve-chart"></div>
             <div class="ve-note">ভিউ যত বাড়বে, রিওয়ার্ডও তত বাড়বে। মাঝের ভিউ হলে নিচের ধাপের রিওয়ার্ড পাবেন।</div>
         </div>
@@ -2752,7 +2779,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="room-copy-btn" onclick="window.copyToClipboard('popup-room-pass')"><i class="far fa-copy"></i> Copy Password</button>
             </div>
             <button type="button" class="room-copy-btn" style="background:linear-gradient(135deg,#0d9488,#0f766e); margin-top:6px;" onclick="window.copyRoomBoth('popup-room-id','popup-room-pass')"><i class="fas fa-copy"></i> দুটোই একসাথে কপি</button>
-            <button type="button" id="room-float-btn" class="room-copy-btn" style="display:none;background:linear-gradient(135deg,#f59e0b,#ef4444); margin-top:10px;" onclick="window.etourFloat()"><i class="fas fa-layer-group"></i> 🎮 গেমের ওপরে ভাসাও</button>
+            <button type="button" id="room-float-btn" class="room-copy-btn" style="display:none;background:linear-gradient(135deg,#ffc21a,#ef4444); margin-top:10px;" onclick="window.etourFloat()"><i class="fas fa-layer-group"></i> 🎮 গেমের ওপরে ভাসাও</button>
             <button type="button" class="room-copy-btn" style="background:#94a3b8; margin-top:10px;" onclick="document.getElementById('room-modal').classList.remove('active')">Close</button>
         </div>
     </div>
@@ -2764,6 +2791,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             <div class="pp-name" id="pp-name">Player</div>
             <div class="pp-level" id="pp-level">Level 1 • Rookie</div>
             <div class="pp-rank" id="pp-rank"></div>
+            <div class="pp-id-card"><div><small>ETOUR PLAYER ID</small><code id="pp-player-id">—</code></div><button type="button" onclick="window.copyToClipboard('pp-player-id')"><i class="far fa-copy"></i> COPY</button></div>
             <div class="pp-stats">
                 <div><b id="pp-matches">0</b><span>ম্যাচ</span></div>
                 <div><b id="pp-wins">0</b><span>জয়</span></div>
@@ -2774,6 +2802,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             <div class="xp-track"><span id="pp-xp-bar" style="width:0%"></span></div>
             <div class="pp-badges-title">ব্যাজসমূহ</div>
             <div class="pp-badges" id="pp-badges"></div>
+            <button type="button" class="pp-share-btn" onclick="window.shareEtourPlayerCard()"><i class="fas fa-share-alt"></i> Share Player Card</button>
         </div>
     </div>
 
@@ -2844,7 +2873,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         if (!cv) { cv = document.createElement('canvas'); cv.id = 'confetti-canvas'; document.body.appendChild(cv); }
         var ctx = cv.getContext('2d');
         cv.width = window.innerWidth; cv.height = window.innerHeight;
-        var colors = ['#2f7bff','#22b8f0','#f59e0b','#10b981','#ef4444','#06b6d4','#fbbf24'];
+        var colors = ['#2f7bff','#22b8f0','#ffc21a','#10b981','#ef4444','#06b6d4','#fbbf24'];
         var parts = [];
         for (var i = 0; i < 110; i++) {
             parts.push({
@@ -2885,7 +2914,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         d.innerHTML = '<div style="font-size:54px;margin-bottom:14px;">📡</div>' +
             '<div style="font-size:19px;font-weight:800;margin-bottom:10px;">অ্যাপ লোড হয়নি</div>' +
             '<div style="font-size:13px;color:#cbd5e1;line-height:1.7;max-width:320px;margin-bottom:22px;">ইন্টারনেট সংযোগ চেক করুন। VPN বা ডেটা সেভার চালু থাকলে বন্ধ করে আবার চেষ্টা করুন।</div>' +
-            '<button type="button" id="load-retry" style="padding:14px 34px;border:none;border-radius:14px;background:linear-gradient(135deg,#2f7bff,#22b8f0);color:#fff;font-weight:800;font-size:15px;">আবার চেষ্টা করুন</button>' +
+            '<button type="button" id="load-retry" style="padding:14px 34px;border:none;border-radius:14px;background:linear-gradient(135deg,#6d5efc,#22b8f0);color:#fff;font-weight:800;font-size:15px;">আবার চেষ্টা করুন</button>' +
             '<div style="font-size:10px;color:#64748b;margin-top:18px;">' + (reason || '') + '</div>';
         document.body.appendChild(d);
         document.getElementById('load-retry').onclick = function () { location.reload(); };
@@ -3258,6 +3287,10 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     let videoLinks = { login:'', forgotPassword:'', joinTournament:'', bkash:'', rocket:'', nagad:'', addMoney:'', getRoom:'', howPlay:'' };
     let supportLink = "";
     let myBonusXp = 0, streakHandled = false, myStreak = { count: 0, last: '' };
+    let myDailyMissions = { date: '', progress: {} };
+    let myFeaturedBadge = null;
+    let currentAchievementBadges = [];
+    let activeSharePlayer = null;
 
     // ===== HELPERS =====
     const BD_PHONE = /^01[3-9]\d{8}$/;
@@ -3279,6 +3312,12 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     }
     // খালি/null স্কোরকে 0 ধরা হবে না (আগে খেলা না হওয়া ম্যাচও 0-0 ধরে স্ট্যাটসে যোগ হতে পারত)
     const scoreNum = v => (v === '' || v == null) ? NaN : Number(v);
+    // শুধু Admin-confirmed completed status বা নির্দিষ্ট winner থাকলেই ম্যাচ সম্পন্ন ধরা হবে।
+    // কেবল দুই পাশে score লেখা থাকলেই pending ম্যাচকে completed বলা যাবে না।
+    const isMatchCompleted = m => !!m && (
+        String(m.matchStatus || '').toLowerCase() === 'completed' ||
+        m.winner === 'player1' || m.winner === 'player2'
+    );
     // ইন্টারনেট না থাকলে টাকা/জয়েন সংক্রান্ত কাজ শুরুই হবে না
     function needOnline() {
         if(navigator.onLine === false) {
@@ -3421,7 +3460,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
 
     // ===== FORCE UPDATE =====
     // নতুন অ্যাপ রিলিজ করলে এই সংখ্যাটি বাড়িয়ে দিন (অ্যাডমিনের Required Version Code-এর সমান বা বেশি)।
-    const APP_VERSION_CODE = 2;
+    const APP_VERSION_CODE = 6;
     let forceUpdateLink = "";
     function applyForceUpdate(fu) {
         const view = document.getElementById('force-update-view');
@@ -3440,7 +3479,11 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     function openUpdateLink() {
         try {
             const p = new URL(forceUpdateLink);
-            if(!['https:', 'http:'].includes(p.protocol)) throw new Error('bad');
+            if(p.protocol !== 'https:') throw new Error('bad');
+            if (window.EtourUpdate && typeof window.EtourUpdate.downloadApk === 'function') {
+                window.EtourUpdate.downloadApk(p.href);
+                return;
+            }
             window.open(p.href, '_blank', 'noopener');
         } catch(e) {
             Swal.fire({icon:'error', title:'আপডেট লিংক পাওয়া যায়নি', text:'অ্যাডমিনের সাথে যোগাযোগ করুন।'});
@@ -3475,6 +3518,162 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         reader.readAsDataURL(file);
     };
 
+    // ===== মিশন / অর্জন তালিকা (লম্বা সময়ের মিশনসহ) =====
+    function etourMissionList(completedTournaments, tournamentWins, streak, matchesPlayed = completedTournaments) {
+        const list = [
+            {name:'First Kickoff', desc:'Complete your first tournament', icon:'fa-flag-checkered', need:1, got:completedTournaments},
+            {name:'Tournament Regular', desc:'Complete 5 tournaments', icon:'fa-gamepad', need:5, got:completedTournaments},
+            {name:'Veteran Player', desc:'Complete 10 tournaments', icon:'fa-shield-alt', need:10, got:completedTournaments},
+            {name:'Dedicated Player', desc:'Play 20 matches', icon:'fa-fire', need:20, got:matchesPlayed},
+            {name:'Marathon Player', desc:'Play 30 matches', icon:'fa-running', need:30, got:matchesPlayed},
+            {name:'Elite Competitor', desc:'Play 50 matches', icon:'fa-medal', need:50, got:matchesPlayed},
+            {name:'Match Master', desc:'Play 75 matches', icon:'fa-bolt', need:75, got:matchesPlayed},
+            {name:'Hall of Fame', desc:'Play 100 matches', icon:'fa-landmark', need:100, got:matchesPlayed},
+            {name:'Champion', desc:'Win your first tournament', icon:'fa-trophy', need:1, got:tournamentWins},
+            {name:'Triple Crown', desc:'Win 3 tournaments', icon:'fa-crown', need:3, got:tournamentWins},
+            {name:'Legend', desc:'Win 5 tournaments', icon:'fa-star', need:5, got:tournamentWins},
+            {name:'Dominator', desc:'Win 10 tournaments', icon:'fa-chess-king', need:10, got:tournamentWins},
+            {name:'Unstoppable', desc:'Win 20 tournaments', icon:'fa-dragon', need:20, got:tournamentWins},
+            {name:'Immortal', desc:'Win 50 tournaments', icon:'fa-gem', need:50, got:tournamentWins}
+        ];
+        if (streak !== null && streak !== undefined) {
+            list.push({name:'Weekly Warrior', desc:'Login 7 days in a row', icon:'fa-calendar-check', need:7, got:streak});
+            list.push({name:'Monthly Devotee', desc:'Login 30 days in a row', icon:'fa-calendar-alt', need:30, got:streak});
+        }
+        return list;
+    }
+    function etourActiveStreak() {
+        try {
+            const fmt = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+            const t = new Date(), y = new Date(Date.now() - 86400000);
+            const ok = myStreak.last === fmt(t) || myStreak.last === fmt(y);
+            return ok ? (Number(myStreak.count) || 0) : 0;
+        } catch(e) { return 0; }
+    }
+
+    function renderFeaturedBadgePicker(badges) {
+        const select = document.getElementById('featured-badge-select');
+        const current = document.getElementById('featured-badge-current');
+        if(!select || !current) return;
+        const unlocked = (badges || []).filter(b => b && b.got >= b.need);
+        currentAchievementBadges = unlocked;
+        select.innerHTML = '<option value="">ব্যাজ নির্বাচন করুন</option>' + unlocked.map((b,i) => `<option value="${i}">${esc(b.name)}</option>`).join('');
+        const saved = myFeaturedBadge && myFeaturedBadge.name ? myFeaturedBadge : null;
+        if(saved) {
+            const idx = unlocked.findIndex(b => b.name === saved.name);
+            if(idx >= 0) select.value = String(idx);
+            current.innerHTML = `বর্তমান ব্যাজ: <b>${esc(saved.name)}</b> ${saved.icon ? `<i class="fas ${esc(saved.icon)}"></i>` : '🏅'}`;
+        } else current.textContent = 'এখনো কোনো Featured Badge সেট করা হয়নি।';
+        select.disabled = !unlocked.length;
+    }
+
+    window.saveFeaturedBadge = async function() {
+        if(!currentUser) return Swal.fire('Login required','প্রথমে লগইন করুন।','warning');
+        const select = document.getElementById('featured-badge-select');
+        const idx = select ? Number(select.value) : -1;
+        const badge = Number.isInteger(idx) && idx >= 0 ? currentAchievementBadges[idx] : null;
+        if(!badge) return Swal.fire('ব্যাজ নির্বাচন করুন','একটি আনলকড ব্যাজ নির্বাচন করুন।','info');
+        try {
+            const value = { name: badge.name, icon: badge.icon || 'fa-medal', updatedAt: Date.now() };
+            await update(ref(db, 'users/' + currentUser.uid), { featuredBadge: value });
+            myFeaturedBadge = value;
+            renderFeaturedBadgePicker(currentAchievementBadges);
+            Swal.fire({toast:true,position:'top',showConfirmButton:false,timer:1700,icon:'success',title:'Featured Badge সংরক্ষণ হয়েছে'});
+        } catch(e) { console.warn('Featured badge save failed',e); Swal.fire('সংরক্ষণ হয়নি','আবার চেষ্টা করুন।','error'); }
+    };
+
+    function renderProfileMatchHistory() {
+        const list = document.getElementById('profile-match-history-list');
+        const countEl = document.getElementById('profile-match-history-count');
+        if(!list || !currentUser) return;
+        const tournamentNames = {};
+        (allTournaments || []).forEach(t => { tournamentNames[t.dbKey] = t.name || 'Tournament'; });
+        const records = [];
+        Object.entries(allBrackets || {}).forEach(([tid, roundsObj]) => {
+            if(!roundsObj || typeof roundsObj !== 'object') return;
+            Object.entries(roundsObj).forEach(([round, matchesObj]) => {
+                if(!matchesObj || typeof matchesObj !== 'object') return;
+                Object.entries(matchesObj).forEach(([mid, m]) => {
+                    if(!m || !isMatchCompleted(m)) return;
+                    const p1 = m.player1Id === currentUser.uid;
+                    const p2 = m.player2Id === currentUser.uid;
+                    if(!p1 && !p2) return;
+                    const opponent = p1 ? (m.player2 || 'Opponent') : (m.player1 || 'Opponent');
+                    const mine = scoreNum(p1 ? m.score1 : m.score2);
+                    const theirs = scoreNum(p1 ? m.score2 : m.score1);
+                    let result = 'Completed', resultClass = '';
+                    if(m.winner === (p1 ? 'player1' : 'player2') || (!m.winner && !Number.isNaN(mine) && !Number.isNaN(theirs) && mine > theirs)) { result = 'WIN'; resultClass = 'pmh-win'; }
+                    else if(m.winner === (p1 ? 'player2' : 'player1') || (!m.winner && !Number.isNaN(mine) && !Number.isNaN(theirs) && mine < theirs)) { result = 'LOSS'; resultClass = 'pmh-loss'; }
+                    else if(!Number.isNaN(mine) && !Number.isNaN(theirs) && mine === theirs) result = 'DRAW';
+                    const rawDate = m.completedAt || m.updatedAt || m.timestamp || m.startTime || '';
+                    let dateText = '';
+                    if(rawDate) {
+                        const numericDate = typeof rawDate === 'number' ? rawDate : Number(rawDate);
+                        const dateValue = Number.isFinite(numericDate) && numericDate > 0 ? (numericDate < 1000000000000 ? numericDate * 1000 : numericDate) : rawDate;
+                        const dt = new Date(dateValue);
+                        dateText = !Number.isNaN(dt.getTime()) ? dt.toLocaleDateString() : String(rawDate);
+                    }
+                    const numericSortDate = typeof rawDate === 'number' ? rawDate : Number(rawDate);
+                    const sortTime = Number.isFinite(numericSortDate) && numericSortDate > 0 ? (numericSortDate < 1000000000000 ? numericSortDate * 1000 : numericSortDate) : (Date.parse(rawDate) || 0);
+                    records.push({tid,round,mid,opponent,result,resultClass,score:!Number.isNaN(mine)&&!Number.isNaN(theirs)?`${mine} - ${theirs}`:result,dateText,tournament:tournamentNames[tid] || 'Tournament',sortTime});
+                });
+            });
+        });
+        records.sort((a,b) => b.sortTime - a.sortTime);
+        if(countEl) countEl.textContent = `${records.length} matches`;
+        if(!records.length) { list.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:10px 2px;">এখনো কোনো completed bracket match নেই। ম্যাচ শেষ হলে এখানে দেখা যাবে।</div>'; return; }
+        list.innerHTML = records.slice(0,10).map(r => `<div class="pmh-item"><div class="pmh-icon"><i class="fas fa-futbol"></i></div><div><div class="pmh-name">${esc(r.tournament)} · ${esc(r.round)}</div><div class="pmh-sub">VS ${esc(r.opponent)}${r.dateText ? ' · '+esc(r.dateText) : ''}</div></div><div class="pmh-score ${r.resultClass}">${esc(r.score)}<div style="font-size:9px;text-align:right;">${esc(r.result)}</div></div></div>`).join('');
+    }
+
+    function renderProfileStatGraph(matches, wins, losses, goals) {
+        const total = Math.max(1, Number(matches) || 0);
+        const w = Math.max(0, Number(wins) || 0), l = Math.max(0, Number(losses) || 0);
+        const setWidth = (id, value) => { const el = document.getElementById(id); if(el) el.style.width = Math.min(100, Math.max(0, value / total * 100)) + '%'; };
+        setWidth('psc-wins', w); setWidth('psc-losses', l);
+        const wv = document.getElementById('psc-wins-val'), lv = document.getElementById('psc-losses-val'), gv = document.getElementById('psc-goals-val');
+        if(wv) wv.textContent = w; if(lv) lv.textContent = l; if(gv) gv.textContent = Number(goals) || 0;
+    }
+
+    window.shareEtourPlayerCard = async function(forceOwn) {
+        const profile = (!forceOwn && activeSharePlayer) || {
+            name: (document.getElementById('profile-name')?.textContent || 'ETOUR Player'),
+            uid: currentUser ? currentUser.uid : '—',
+            matches: Number(document.getElementById('stat-matches')?.textContent || 0),
+            wins: Number(document.getElementById('stat-wins')?.textContent || 0),
+            goals: Number(document.getElementById('stat-goals')?.textContent || 0),
+            xp: Number(document.getElementById('profile-xp')?.textContent || 0),
+            level: document.getElementById('profile-level')?.textContent || 'Level 1',
+            featured: myFeaturedBadge && myFeaturedBadge.name ? myFeaturedBadge.name : 'ETOUR Player'
+        };
+        try {
+            const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1350;
+            const ctx = canvas.getContext('2d');
+            const bg = ctx.createLinearGradient(0,0,1080,1350); bg.addColorStop(0,'#11113b'); bg.addColorStop(.55,'#12306b'); bg.addColorStop(1,'#6d28d9');
+            ctx.fillStyle = bg; ctx.fillRect(0,0,1080,1350);
+            ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.arc(930,120,330,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(80,1250,300,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#fbbf24'; ctx.font = '900 42px Arial'; ctx.fillText('ETOUR PLAYER CARD',78,110);
+            ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.beginPath(); ctx.arc(540,330,130,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#c4b5fd'; ctx.lineWidth = 10; ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.font = '900 112px Arial'; ctx.textAlign='center'; ctx.fillText(String(profile.name || 'Player').trim().charAt(0).toUpperCase(),540,370);
+            ctx.font = '900 58px Arial'; ctx.fillText(String(profile.name || 'Player').slice(0,24),540,545);
+            ctx.fillStyle = '#c7d2fe'; ctx.font = '700 30px Arial'; ctx.fillText(String(profile.level || 'Level 1'),540,600);
+            ctx.fillStyle = '#fff'; ctx.textAlign='left'; ctx.font='700 27px Arial'; ctx.fillText('PLAYER ID',100,710);
+            ctx.font='900 34px Arial'; ctx.fillText(('ETOUR-'+String(profile.uid || '—')).slice(0,35),100,760);
+            const cards=[['MATCHES',profile.matches],['WINS',profile.wins],['GOALS',profile.goals],['XP',profile.xp]];
+            cards.forEach((c,i)=>{const x=78+(i%2)*480,y=850+Math.floor(i/2)*170;ctx.fillStyle='rgba(255,255,255,.10)';ctx.fillRect(x,y,430,125);ctx.fillStyle='#c7d2fe';ctx.font='700 24px Arial';ctx.fillText(c[0],x+28,y+42);ctx.fillStyle='#fff';ctx.font='900 48px Arial';ctx.fillText(String(c[1] ?? 0),x+28,y+96);});
+            ctx.fillStyle='#fde68a';ctx.font='800 28px Arial';ctx.fillText('★  '+String(profile.featured || 'ETOUR Player').slice(0,32),100,1230);
+            ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='600 22px Arial';ctx.fillText('PLAY WELL • EARN XP • ETOUR',540,1300);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+            if(!blob) throw new Error('Canvas export unavailable');
+            let shared = false;
+            if(typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+                const file = new File([blob],'etour-player-card.png',{type:'image/png'});
+                if(navigator.canShare({files:[file]})) { await navigator.share({files:[file],title:'ETOUR Player Card',text:'My ETOUR player card'}); shared = true; }
+            }
+            if(!shared) { const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download='etour-player-card.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); Swal.fire({toast:true,position:'top',showConfirmButton:false,timer:2200,icon:'success',title:'Player Card তৈরি হয়েছে'}); }
+        } catch(e) { console.warn('Player card share failed',e); Swal.fire('Share করা যায়নি','আপনার ডিভাইসে ছবি সংরক্ষণের সুবিধা চালু আছে কি না দেখুন।','warning'); }
+    };
+
     function renderProfileAchievements() {
         if(!currentUser) return;
         const completed = allTournaments.filter(t => {
@@ -3486,6 +3685,8 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             const p = (t.participants && (t.participants[currentUser.uid] || Object.values(t.participants).find(x => x && x.joinedBy === currentUser.uid))) || {};
             return t.winner === currentUser.uid || (t.winner && (t.winner === p.playerName || t.winner === p.ign));
         }).length;
+        const computedStats = computeUserBracketStats(currentUser.uid);
+        const matchesPlayed = Math.max(Number(cachedPlayerStatsDoc && cachedPlayerStatsDoc.matches) || 0, computedStats.matches || 0);
         const xp = completed.length * 100 + wins * 150 + myBonusXp;
         const level = Math.floor(xp / 500) + 1;
         const levelXp = xp % 500;
@@ -3495,17 +3696,11 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         document.getElementById('profile-level').textContent = `Level ${level} • ${level >= 10 ? 'Legend' : level >= 5 ? 'Pro' : level >= 3 ? 'Rising Star' : 'Rookie'}`;
         document.getElementById('profile-xp-progress').style.width = (levelXp / 500 * 100) + '%';
         document.getElementById('profile-xp-next').textContent = `${500 - levelXp} XP to Level ${level + 1} • Completed tournament: +100 XP, Winner: +150 bonus XP`;
-        const badges = [
-            {name:'First Kickoff',desc:'Complete your first tournament',icon:'fa-flag-checkered',need:1,got:completed.length},
-            {name:'Tournament Regular',desc:'Complete 5 tournaments',icon:'fa-gamepad',need:5,got:completed.length},
-            {name:'Veteran Player',desc:'Complete 10 tournaments',icon:'fa-shield-alt',need:10,got:completed.length},
-            {name:'Champion',desc:'Win your first tournament',icon:'fa-trophy',need:1,got:wins},
-            {name:'Triple Crown',desc:'Win 3 tournaments',icon:'fa-crown',need:3,got:wins},
-            {name:'Legend',desc:'Win 5 tournaments',icon:'fa-star',need:5,got:wins}
-        ];
+        const badges = etourMissionList(completed.length, wins, etourActiveStreak(), matchesPlayed);
+        renderFeaturedBadgePicker(badges);
         document.getElementById('profile-achievements').innerHTML = badges.map(b => {
             const unlocked = b.got >= b.need;
-            return `<div class="achievement-card ${unlocked ? '' : 'locked'}"><div class="achievement-icon"><i class="fas ${b.icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;color:var(--text);">${b.name} ${unlocked ? '✓' : '🔒'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${b.desc}</div><div style="font-size:10px;color:var(--primary);font-weight:800;margin-top:5px;">${Math.min(b.got,b.need)} / ${b.need}</div></div></div>`;
+            return `<div class="achievement-card ${unlocked ? '' : 'locked'}"><div class="achievement-icon"><i class="fas ${b.icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;color:var(--text);">${b.name} ${unlocked ? '<span style="color:#059669;font-size:10px;">UNLOCKED ✓</span>' : '<span style="color:var(--text-muted);font-size:10px;">LOCKED 🔒</span>'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${b.desc}</div><div style="font-size:10px;color:var(--primary);font-weight:800;margin-top:5px;">${Math.min(b.got,b.need)} / ${b.need}</div><div class="ach-bar"><div class="ach-bar-fill" style="width:${Math.min(100,Math.round(b.got/b.need*100))}%"></div></div></div></div>`;
         }).join('');
     }
 
@@ -3814,7 +4009,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
         onValue(ref(db, 'brackets'), s => {
             allBrackets = s.val() || {};
             renderNextMatchCard();
-            if(currentUser) updateMyProfileStatistics(currentUser.uid);
+            if(currentUser) { updateMyProfileStatistics(currentUser.uid); renderProfileMatchHistory(); }
             // Admin bracket/match বদলালে "আমার ম্যাচ" নিজে থেকেই আপডেট হবে
             const mmv = document.getElementById('tab-mymatches-view');
             if(mmv && mmv.classList.contains('active')) loadMyMatches();
@@ -3831,7 +4026,8 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             joinCfg = d || {};
             maybeShowJoinPopup();
             if(d) {
-                if(d.app_name) (function(n){var e=document.getElementById('splash-app-name');e.innerHTML='';String(n).split('').forEach(function(c){var x=document.createElement('span');x.textContent=c;e.appendChild(x);});})(d.app_name);
+                if(d.app_name) document.getElementById('splash-app-name').innerText = d.app_name;
+                if(d.app_logo) document.getElementById('splash-logo').src = d.app_logo;
                 if(d.notice) document.getElementById('dynamic-notice').innerText = d.notice;
                 if(d.bkash_number) document.getElementById('bkash-num-display').innerText = d.bkash_number;
                 if(d.nagad_number) document.getElementById('nagad-num-display').innerText = d.nagad_number;
@@ -4210,7 +4406,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     function resetUserUI() {
         depositBal = 0; winningBal = 0; cachedPlayerStatsDoc = null; pendingProfilePhoto = null;
         { const nm = document.getElementById('next-match-card'); if(nm) nm.innerHTML = ''; }
-        myBonusXp = 0; streakHandled = false; myStreak = { count: 0, last: '' };
+        myBonusXp = 0; streakHandled = false; myStreak = { count: 0, last: '' }; myDailyMissions = { date: '', progress: {} };
         const setT = (id, v) => { const el = document.getElementById(id); if(el) el.innerText = v; };
         const setV = (id, v) => { const el = document.getElementById(id); if(el) el.value = v; };
         ['profile-bal-dep','profile-bal-win','wallet-balance-display','withdraw-available','stat-matches','stat-wins','stat-goals'].forEach(id => setT(id, 0));
@@ -4335,7 +4531,10 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     document.getElementById('ep-avatar-preview').src = avatar;
                     myBonusXp = Number(d.bonusXp) || 0;
                     myStreak = { count: Number(d.streakCount) || 0, last: d.streakLast || '' };
+                    myDailyMissions = { date: d.dailyMissionDate || '', progress: (d.dailyMissionProgress && typeof d.dailyMissionProgress === 'object') ? d.dailyMissionProgress : {} };
+                    myFeaturedBadge = d.featuredBadge && typeof d.featuredBadge === 'object' ? d.featuredBadge : null;
                     renderStreakCard();
+                    renderDailyMissions();
                     renderProfileAchievements();
                     handleDailyStreak(u.uid, d);
                     depositBal = d.deposit || 0;
@@ -4410,7 +4609,7 @@ if(target) target.classList.add('active');
                 document.querySelector('.tab-bar').classList.remove('hidden');
             }
             if(t === 'marketplace'){ try{ window.mkForceFresh && window.mkForceFresh(); }catch(_){} window.loadMarketplaceListings(); }
-            if(t === 'mymatches') loadMyMatches();
+            if(t === 'mymatches') { loadMyMatches(); completeDailyMission('my_matches'); }
             if(t === 'result') loadResults();
             if(t === 'profile') renderRulesPage();
             try{ window.etourDotsSeen && window.etourDotsSeen(t); }catch(_){}
@@ -4451,7 +4650,7 @@ if(target) target.classList.add('active');
                 document.getElementById('withdraw-available').innerText = winningBal;
             } else if(t === 'history') loadHistory();
             else if(t === 'notifications') loadNotifs();
-            else if(t === 'leaderboard') loadLeaderboard();
+            else if(t === 'leaderboard') { loadLeaderboard(); completeDailyMission('leaderboard'); }
             else if(t === 'edit-profile' && currentUser) {
                 document.getElementById('ep-username').value = currentUser.displayName || '';
                 document.getElementById('ep-email').value = currentUser.email || '';
@@ -4500,7 +4699,7 @@ if(target) target.classList.add('active');
 
                     const s1 = scoreNum(m.score1);
                     const s2 = scoreNum(m.score2);
-                    const isDone = m.matchStatus === 'completed' || m.winner === 'player1' || m.winner === 'player2' || (!Number.isNaN(s1) && !Number.isNaN(s2));
+                    const isDone = isMatchCompleted(m);
                     if(!isDone) return;
 
                     matches += 1;
@@ -4552,6 +4751,8 @@ if(target) target.classList.add('active');
         const trophyLabel = document.getElementById('stat-trophies-label');
         if(lossLabel) lossLabel.innerText = appLanguage === 'bn' ? 'হার' : 'Losses';
         if(trophyLabel) trophyLabel.innerText = appLanguage === 'bn' ? 'টুর্নামেন্ট জয়' : 'Tournaments Won';
+        renderProfileStatGraph(matches, wins, losses, goals);
+        renderProfileMatchHistory();
     }
 
     // ===== ডেইলি লগইন স্ট্রিক =====
@@ -4589,20 +4790,86 @@ if(target) target.classList.add('active');
         streakHandled = true;
         try {
             const today = todayKey(), yesterday = todayKey(-1);
-            if(d.streakLast === today) return;
-            const prev = Number(d.streakCount) || 0;
-            const count = d.streakLast === yesterday ? prev + 1 : 1;
-            const reward = Math.min(count, 7) * 10;
-            await update(ref(db, 'users/' + uid), {
-                streakCount: count,
-                streakLast: today,
-                bonusXp: (Number(d.bonusXp) || 0) + reward
+            let awarded = null;
+            const tx = await runTransaction(ref(db, 'users/' + uid), current => {
+                if(!current || current.streakLast === today) return;
+                const prev = Number(current.streakCount) || 0;
+                const count = current.streakLast === yesterday ? prev + 1 : 1;
+                const reward = Math.min(count, 7) * 10;
+                awarded = { count, reward, bonusXp: (Number(current.bonusXp) || 0) + reward };
+                return { ...current, streakCount: count, streakLast: today, bonusXp: awarded.bonusXp };
             });
-            Swal.mixin({ toast:true, position:'top', showConfirmButton:false, timer:2600, timerProgressBar:true })
-                .fire({ icon:'success', title:`🔥 ${count} দিনের স্ট্রিক! +${reward} XP` });
+            const saved = tx.snapshot && tx.snapshot.val();
+            if(saved) {
+                myBonusXp = Number(saved.bonusXp) || 0;
+                myStreak = { count: Number(saved.streakCount) || 0, last: saved.streakLast || '' };
+                renderStreakCard();
+                renderProfileAchievements();
+            }
+            if(tx.committed && awarded) {
+                try { await syncBonusXpToLeaderboard(uid, awarded.bonusXp); } catch(syncError) { console.warn('Streak XP leaderboard sync failed:', syncError); }
+                Swal.mixin({ toast:true, position:'top', showConfirmButton:false, timer:2600, timerProgressBar:true })
+                    .fire({ icon:'success', title:`🔥 ${awarded.count} দিনের স্ট্রিক! +${awarded.reward} XP` });
+            }
         } catch(e) {
             console.warn('Streak update failed', e);
         }
+    }
+
+    async function syncBonusXpToLeaderboard(uid, totalBonusXp) {
+        const points = Math.max(0, Number(totalBonusXp) || 0);
+        if(!uid) return;
+        await runTransaction(ref(db, `player_stats/${uid}`), current => {
+            const stats = current || {};
+            const playerName = currentUser && currentUser.uid === uid ? (currentUser.displayName || 'Player') : 'Player';
+            return { ...stats, username: stats.username || playerName, bonusXp: Math.max(Number(stats.bonusXp) || 0, points) };
+        });
+    }
+
+    // প্রতিদিনের non-cash XP মিশন: প্রতিটি কাজ একবারই পুরস্কার দেয়।
+    const DAILY_MISSION_ITEMS = [
+        { key:'my_matches', title:'আমার ম্যাচ দেখুন', desc:'আজ My Matches পেজটি খুলুন' },
+        { key:'leaderboard', title:'লিডারবোর্ড দেখুন', desc:'আজকের খেলোয়াড় র‍্যাংকিং দেখুন' },
+        { key:'tournament', title:'একটি টুর্নামেন্ট দেখুন', desc:'যেকোনো টুর্নামেন্টের বিস্তারিত খুলুন' }
+    ];
+    function renderDailyMissions() {
+        const box = document.getElementById('daily-missions-list');
+        const countEl = document.getElementById('daily-missions-count');
+        if(!box) return;
+        const today = todayKey();
+        const progress = myDailyMissions.date === today ? (myDailyMissions.progress || {}) : {};
+        const done = DAILY_MISSION_ITEMS.filter(x => progress[x.key]).length;
+        if(countEl) countEl.textContent = `${done}/${DAILY_MISSION_ITEMS.length} সম্পন্ন`;
+        const percent = Math.round(done / DAILY_MISSION_ITEMS.length * 100);
+        box.innerHTML = `<div class="daily-mission-progress"><span style="width:${percent}%"></span></div><div style="font-size:10px;color:var(--text-muted);font-weight:800;text-align:right;margin-bottom:4px;">${percent}% সম্পন্ন</div>` + DAILY_MISSION_ITEMS.map((x,i) => `<div class="daily-mission-row ${progress[x.key]?'done':''}" style="animation-delay:${i*55}ms"><div style="width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;background:${progress[x.key]?'rgba(16,185,129,.16)':'var(--primary-light)'};color:${progress[x.key]?'#059669':'var(--primary)'};font-weight:900;">${progress[x.key]?'✓':'+'}</div><div style="flex:1;min-width:0;"><b style="display:block;font-size:12px;color:var(--text);">${x.title}</b><small style="font-size:10px;color:var(--text-muted);">${x.desc}</small></div><b style="font-size:11px;white-space:nowrap;color:${progress[x.key]?'#059669':'var(--primary)'};">${progress[x.key]?'✓ পেয়েছেন':'১০ XP'}</b></div>`).join('');
+    }
+    async function completeDailyMission(key) {
+        if(!currentUser || !DAILY_MISSION_ITEMS.some(x => x.key === key)) return;
+        const uid = currentUser.uid, today = todayKey();
+        try {
+            let awarded = false;
+            const tx = await runTransaction(ref(db, 'users/' + uid), current => {
+                if(!current) return;
+                const progress = current.dailyMissionDate === today && current.dailyMissionProgress && typeof current.dailyMissionProgress === 'object'
+                    ? { ...current.dailyMissionProgress } : {};
+                if(progress[key]) return;
+                progress[key] = true;
+                awarded = true;
+                return { ...current, dailyMissionDate: today, dailyMissionProgress: progress, bonusXp: (Number(current.bonusXp) || 0) + 10 };
+            });
+            const saved = tx.snapshot && tx.snapshot.val();
+            if(saved) {
+                myBonusXp = Number(saved.bonusXp) || 0;
+                myDailyMissions = { date: saved.dailyMissionDate || '', progress: saved.dailyMissionProgress || {} };
+                renderDailyMissions();
+                renderProfileAchievements();
+            }
+            if(tx.committed && awarded) {
+                try { await syncBonusXpToLeaderboard(uid, Number(saved && saved.bonusXp) || myBonusXp); } catch(syncError) { console.warn('Daily mission XP leaderboard sync failed:', syncError); }
+                Swal.mixin({ toast:true, position:'top', showConfirmButton:false, timer:1800 })
+                    .fire({ icon:'success', title:'Daily Mission সম্পন্ন! +10 XP' });
+            }
+        } catch(e) { console.warn('Daily mission update failed:', e); }
     }
 
     // ===== প্লেয়ার প্রোফাইল =====
@@ -4624,23 +4891,18 @@ if(target) target.classList.add('active');
         set('pp-name', name);
         set('pp-level', `Level ${lv.level} • ${lv.title}`);
         set('pp-rank', rank ? `🏅 লিডারবোর্ডে #${rank}` : '');
+        set('pp-player-id', 'ETOUR-' + String(uid));
         set('pp-matches', matches); set('pp-wins', wins); set('pp-goals', goals);
         set('pp-rate', rate + '%'); set('pp-xp', xp);
         set('pp-xp-next', `পরের লেভেলে ${500 - lv.into} XP বাকি`);
         const bar = document.getElementById('pp-xp-bar');
         if(bar) bar.style.width = (lv.into / 500 * 100) + '%';
-        const badges = [
-            {n:'First Kickoff', i:'fa-flag-checkered', ok: matches >= 1},
-            {n:'Tournament Regular', i:'fa-gamepad', ok: matches >= 5},
-            {n:'Veteran Player', i:'fa-shield-alt', ok: matches >= 10},
-            {n:'Champion', i:'fa-trophy', ok: wins >= 1},
-            {n:'Triple Crown', i:'fa-crown', ok: wins >= 3},
-            {n:'Legend', i:'fa-star', ok: wins >= 5}
-        ];
+        const badges = etourMissionList(Number(p.completedTournaments || 0), Number(p.tournamentWins || 0), null, matches).map(b => ({n:b.name, i:b.icon, ok:b.got >= b.need}));
         const bEl = document.getElementById('pp-badges');
         if(bEl) bEl.innerHTML = badges.map(b =>
             `<div class="pp-badge ${b.ok ? '' : 'locked'}"><i class="fas ${b.i}"></i><span>${b.n}</span><span style="margin-left:auto;">${b.ok ? '✓' : '🔒'}</span></div>`
         ).join('');
+        activeSharePlayer = { name, uid, matches, wins, goals, xp, level:`Level ${lv.level} • ${lv.title}`, featured:(p.featuredBadge && p.featuredBadge.name) || 'ETOUR Player' };
         const m = document.getElementById('player-modal');
         if(m) m.classList.add('active');
     };
@@ -4652,78 +4914,44 @@ if(target) target.classList.add('active');
         const list = document.getElementById('leaderboard-list');
         if(!list) return;
         const entries = Object.entries(data || {}).map(([uid, raw]) => ({uid, ...(raw || {})}));
-        const metric = p => {
-            if(leaderboardMode === 'xp') return Number(p.xp || p.totalXp || p.totalXP || 0);
-            if(leaderboardMode === 'goals') return Number(p.goalsScored ?? p.goals ?? p.totalGoals ?? p.goal ?? 0);
-            return Number(p.wins || 0);
-        };
-        entries.sort((a,b) =>
-            metric(b) - metric(a) ||
-            Number(b.wins || 0) - Number(a.wins || 0) ||
-            Number((b.goalsScored ?? b.goals) || 0) - Number((a.goalsScored ?? a.goals) || 0) ||
-            Number(b.matches || 0) - Number(a.matches || 0)
-        );
-        if(!entries.length) {
-            list.innerHTML = `<div class='empty-msg'>${appLanguage === 'bn' ? 'এখনো কোনো খেলোয়াড়ের ডেটা নেই' : 'No players yet'}</div>`;
-            return;
-        }
-        list.innerHTML = entries.slice(0,50).map((p,idx) => {
-            const rank = idx + 1;
-            const rankClass = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
-            const medal = rank === 1 ? '🥇 #1' : rank === 2 ? '🥈 #2' : rank === 3 ? '🥉 #3' : `#${rank}`;
-            const name = String(p.username || p.displayName || p.name || 'Player');
-            const initial = name.charAt(0).toUpperCase();
-            const wins = Number(p.wins || 0);
-            const matches = Number(p.matches || 0);
-            const losses = Number(p.losses || Math.max(0, matches - wins));
-            const winRate = matches > 0 ? Math.min(100, Math.round((wins / matches) * 100)) : 0;
-            const value = metric(p);
-            const suffix = leaderboardMode === 'xp' ? ' XP' : leaderboardMode === 'goals' ? (appLanguage === 'bn' ? ' গোল' : ' Goals') : (appLanguage === 'bn' ? ' জয়' : ' Wins');
-            return `<div class="lb-item" onclick="window.openPlayerProfile(${jsArg(p.uid)}, ${rank})" style="${rank<=3 ? 'border-color:#fde68a;background:linear-gradient(135deg,#fffbeb,#ffffff);' : ''}">
-                <div class="lb-rank ${rankClass}" style="min-width:48px;">${medal}</div>
-                <div class="lb-avatar">${esc(initial)}</div>
-                <div class="lb-info">
-                    <div class="lb-name">${esc(name)}</div>
-                    <div class="lb-sub">${matches} ${appLanguage === 'bn' ? 'ম্যাচ' : 'matches'} · ${wins}W · ${losses}L · ${winRate}% Win</div>
-                </div>
-                <div class="lb-amount">${value}${suffix}</div>
-            </div>`;
+        const metric = p => leaderboardMode === 'xp' ? Number(p.xp || p.totalXp || p.totalXP || 0) : leaderboardMode === 'goals' ? Number(p.goalsScored ?? p.goals ?? p.totalGoals ?? p.goal ?? 0) : Number(p.wins || 0);
+        entries.sort((a,b) => metric(b)-metric(a) || Number(b.wins||0)-Number(a.wins||0) || Number((b.goalsScored??b.goals)||0)-Number((a.goalsScored??a.goals)||0) || Number(b.matches||0)-Number(a.matches||0));
+        if(!entries.length) { list.innerHTML = `<div class='empty-msg'>${appLanguage === 'bn' ? 'এখনো কোনো খেলোয়াড়ের ডেটা নেই' : 'No players yet'}</div>`; return; }
+        const medal = ['🥇','🥈','🥉'];
+        const suffix = leaderboardMode === 'xp' ? ' XP' : leaderboardMode === 'goals' ? (appLanguage === 'bn' ? ' গোল' : ' Goals') : (appLanguage === 'bn' ? ' জয়' : ' Wins');
+        const podium = entries.slice(0,3).map((p,idx) => {
+            const rank=idx+1, name=String(p.username||p.displayName||p.name||'Player'), value=metric(p);
+            return `<div class="lb-podium-card ${rank===1?'first':''}" role="button" tabindex="0" onclick="window.openPlayerProfile(${jsArg(p.uid)},${rank})"><div class="lb-podium-medal">${medal[idx]}</div><div class="lb-podium-name">${esc(name)}</div><div class="lb-podium-score">${value}${suffix}</div><div class="lb-podium-rank">RANK #${rank}</div></div>`;
+        });
+        const rest = entries.slice(3,50).map((p,idx) => {
+            const rank=idx+4, name=String(p.username||p.displayName||p.name||'Player'), initial=name.charAt(0).toUpperCase();
+            const wins=Number(p.wins||0), matches=Number(p.matches||0), losses=Number(p.losses||Math.max(0,matches-wins)), winRate=matches>0?Math.min(100,Math.round(wins/matches*100)):0, value=metric(p);
+            return `<div class="lb-item ${rank<=3?'top'+rank:''}" onclick="window.openPlayerProfile(${jsArg(p.uid)},${rank})"><div class="lb-rank ${rank<=3?'top'+rank:''}" style="min-width:48px;">#${rank}</div><div class="lb-avatar">${esc(initial)}</div><div class="lb-info"><div class="lb-name">${esc(name)}</div><div class="lb-sub">${matches} ${appLanguage==='bn'?'ম্যাচ':'matches'} · ${wins}W · ${losses}L · ${winRate}% Win</div></div><div class="lb-amount">${value}${suffix}</div></div>`;
         }).join('');
+        list.innerHTML = `<div class="lb-podium">${podium.join('')}</div>${rest}`;
     }
 
     async function loadLeaderboard() {
         const list = document.getElementById('leaderboard-list');
         if(!list) return;
-        list.innerHTML = `<div class="lb-skeleton-list" aria-label="Loading leaderboard">${[1,2,3].map(() => `<div class="lb-skeleton-row"><i></i><span><b></b><b></b></span><em></em></div>`).join('')}</div>`;
+        list.innerHTML = `<div class='empty-msg'>${appLanguage === 'bn' ? 'লিডারবোর্ড লোড হচ্ছে...' : 'Loading leaderboard...'}</div>`;
         try {
-            const [statsSnap, usersSnap] = await Promise.all([
-                get(ref(db, 'player_stats')),
-                get(ref(db, 'users'))
-            ]);
+            // লিডারবোর্ডে users root পড়া হবে না: সেখানে ইমেইল, ফোন ও ওয়ালেটের মতো
+            // ব্যক্তিগত তথ্য থাকতে পারে। শুধু player_stats-এর public-যোগ্য পরিসংখ্যান পড়ি।
+            const statsSnap = await get(ref(db, 'player_stats'));
             const rawStats = statsSnap.val() || {};
-            const rawUsers = usersSnap.val() || {};
             const merged = {};
 
             const ensurePlayer = (uid, fallbackName) => {
                 if(!merged[uid]) {
                     merged[uid] = {
                         username: fallbackName || 'Player',
-                        wins: 0, matches: 0, losses: 0, goalsScored: 0, xp: 0
+                        wins: 0, matches: 0, losses: 0, goalsScored: 0, xp: 0, bonusXp: 0, completedTournaments: 0, tournamentWins: 0
                     };
                 } else if(fallbackName && (!merged[uid].username || merged[uid].username === 'Player')) {
                     merged[uid].username = fallbackName;
                 }
             };
-
-            Object.entries(rawUsers).forEach(([uid, u]) => {
-                if(!u || typeof u !== 'object') return;
-                ensurePlayer(uid, u.username || u.displayName || u.name || (u.email ? u.email.split('@')[0] : 'Player'));
-                merged[uid].wins = Math.max(merged[uid].wins, Number(u.wins || 0));
-                merged[uid].matches = Math.max(merged[uid].matches, Number(u.matches || 0));
-                merged[uid].losses = Math.max(merged[uid].losses, Number(u.losses || 0));
-                merged[uid].goalsScored = Math.max(merged[uid].goalsScored, Number(u.goalsScored ?? u.goals ?? 0));
-                merged[uid].xp = Math.max(merged[uid].xp, Number(u.xp || 0));
-            });
 
             Object.entries(rawStats).forEach(([uid, s]) => {
                 if(!s || typeof s !== 'object') return;
@@ -4733,6 +4961,7 @@ if(target) target.classList.add('active');
                 merged[uid].losses = Math.max(merged[uid].losses, Number(s.losses || 0));
                 merged[uid].goalsScored = Math.max(merged[uid].goalsScored, Number(s.goalsScored ?? s.goals ?? 0));
                 merged[uid].xp = Math.max(merged[uid].xp, Number(s.xp || 0));
+                merged[uid].bonusXp = Math.max(merged[uid].bonusXp || 0, Number(s.bonusXp || 0));
             });
 
             // Also aggregate live scores & winners from brackets and completed tournaments
@@ -4744,7 +4973,7 @@ if(target) target.classList.add('active');
                     Object.values(matchesObj).forEach(m => {
                         if(!m || typeof m !== 'object') return;
                         const s1 = scoreNum(m.score1), s2 = scoreNum(m.score2);
-                        const done = m.matchStatus === 'completed' || m.winner === 'player1' || m.winner === 'player2' || (!Number.isNaN(s1) && !Number.isNaN(s2));
+                        const done = String(m.matchStatus || '').toLowerCase() === 'completed' || m.winner === 'player1' || m.winner === 'player2';
                         if(!done) return;
                         if(m.player1Id) {
                             bracketAgg[m.player1Id] = bracketAgg[m.player1Id] || { name: m.player1, matches:0, wins:0, losses:0, goals:0 };
@@ -4779,26 +5008,21 @@ if(target) target.classList.add('active');
                     const uid = p.uid || p.joinedBy || pkey;
                     ensurePlayer(uid, p.playerName || p.ign);
                     if(t.status === 'completed') {
-                        merged[uid].xp = Math.max(merged[uid].xp, 100);
+                        merged[uid].completedTournaments += 1;
                         if(t.winner && (t.winner === uid || t.winner === p.playerName || t.winner === p.ign)) {
-                            merged[uid].wins = Math.max(merged[uid].wins, 1);
-                            merged[uid].matches = Math.max(merged[uid].matches, 1);
-                            merged[uid].xp += 150;
+                            merged[uid].tournamentWins += 1;
                         }
                     }
                 });
             });
 
             Object.values(merged).forEach(p => {
-                if(!p.xp && (p.matches > 0 || p.wins > 0)) {
-                    p.xp = (p.matches * 50) + (p.wins * 150);
-                }
+                const tournamentXp = (Number(p.completedTournaments) || 0) * 100 + (Number(p.tournamentWins) || 0) * 150;
+                p.xp = Math.max(Number(p.xp) || 0, tournamentXp + (Number(p.bonusXp) || 0));
+                if(!p.xp && (p.matches > 0 || p.wins > 0)) p.xp = (p.matches * 50) + (p.wins * 150);
             });
 
-            // ডেইলি স্ট্রিকের বোনাস XP যোগ
-            Object.entries(rawUsers).forEach(([uid, u]) => {
-                if(u && merged[uid]) merged[uid].xp += Number(u.bonusXp) || 0;
-            });
+            // ব্যক্তিগত users/{uid} রেকর্ড না পড়ে player_stats-এর XP-ই ব্যবহার করা হয়।
 
             leaderboardCache = merged;
             renderLeaderboardRows(leaderboardCache);
@@ -4969,8 +5193,8 @@ if(target) target.classList.add('active');
                     <div class="tc-stat"><div class="lbl">Max Players</div><div class="val">${t.maxPlayers || 8}</div></div>
                 </div>
                 <div class="et-prize-progress" aria-label="Tournament player progress">
-                    <div class="et-prize-head"><span>🏆 Prize pool progress</span><b>${Math.min(100, Math.max(0, Math.round((Number(t.currentPlayers || 0) / Math.max(1, Number(t.maxPlayers || 8))) * 100)))}%</b></div>
-                    <div class="et-prize-track"><i style="width:${Math.min(100, Math.max(0, (Number(t.currentPlayers || 0) / Math.max(1, Number(t.maxPlayers || 8))) * 100))}%"></i></div>
+                    <div class="et-prize-head"><span>🏆 Prize pool progress</span><b>${Math.round(Math.max(0, Math.min(100, perc)))}%</b></div>
+                    <div class="et-prize-track"><i style="width:${Math.max(0, Math.min(100, perc))}%"></i></div>
                 </div>
                 ${t.status !== 'completed' ? `
                 <div class="tc-progress"><div class="tc-progress-fill" style="width:${perc}%"></div></div>
@@ -5002,6 +5226,7 @@ if(target) target.classList.add('active');
     function openTournamentDetail(tid, addHistory = true) {
         const t = allTournaments.find(x => x.dbKey === tid);
         if(!t) return;
+        completeDailyMission('tournament');
         if (addHistory) history.pushState({ pageType: 'custom', view: 'tournament-detail', tid }, '', '#tournament-detail');
         toggleLoader(true);
         setTimeout(() => {
@@ -5109,39 +5334,34 @@ if(target) target.classList.add('active');
             const bracket = allBrackets[t.dbKey];
             let myMatchHTML = '';
             if(bracket && currentUser) {
-                const rounds = Object.keys(bracket).sort((a,b) => parseInt(a) - parseInt(b));
-                let found = false;
+                const rounds = Object.keys(bracket).sort((a,b) => (Number(a) || 0) - (Number(b) || 0));
                 for(const rn of rounds) {
-                    if(found) break;
-                    const matches = Object.entries(bracket[rn]);
+                    const matches = Object.entries(bracket[rn] || {});
                     for(const [mid, m] of matches) {
-                        if(m.player1Id === currentUser.uid || m.player2Id === currentUser.uid) {
-                            if(m.matchStatus !== 'completed') {
-                                const opponent = m.player1Id === currentUser.uid ? m.player2 : m.player1;
-                                myMatchHTML += `
-                                <div class="my-match-card">
-                                    <div class="mmc-header">
-                                        <div class="mmc-title">${esc(t.name)}</div>
-                                        <div class="mmc-status ${m.matchStatus==='live'?'tsp-live':'tsp-open'}">${esc(m.matchStatus || 'pending')}</div>
-                                    </div>
-                                    <div class="mmc-vs-row">
-                                        <div class="mmc-player">You</div>
-                                        <div class="mmc-vs">VS</div>
-                                        <div class="mmc-player">${esc(opponent || 'TBD')}</div>
-                                    </div>
-                                    <div class="mmc-details"><span>Round:</span><span>${rn}</span></div>
-                                    ${m.startTime ? `<div class="mmc-details"><span>Time:</span><span>${esc(m.startTime)}</span></div>` : ''}
-                                    <button type="button" class="mmc-action-btn mmc-btn-view" onclick="window.openBracketMatch('${t.dbKey}','${rn}','${mid}')">
-                                        <i class="fas fa-eye"></i> VIEW MATCH
-                                    </button>
-                                    <button type="button" class="mmc-action-btn mmc-btn-view" style="background:linear-gradient(135deg,#0d9488,#0f766e);box-shadow:0 4px 14px rgba(13,148,136,.22);" onclick="window.checkRoom('${t.dbKey}')">
-                                        <i class="fas fa-key"></i> ROOM ID &amp; PASSWORD
-                                    </button>
-                                </div>`;
-                                found = true;
-                                break;
-                            }
-                        }
+                        if(!m || (m.player1Id !== currentUser.uid && m.player2Id !== currentUser.uid)) continue;
+                        if(isMatchCompleted(m)) continue;
+                        const opponent = m.player1Id === currentUser.uid ? m.player2 : m.player1;
+                        const safeTid = jsArg(t.dbKey), safeRound = jsArg(rn), safeMid = jsArg(mid);
+                        myMatchHTML += `
+                        <div class="my-match-card">
+                            <div class="mmc-header">
+                                <div class="mmc-title">${esc(t.name)}</div>
+                                <div class="mmc-status ${m.matchStatus==='live'?'tsp-live':'tsp-open'}">${esc(m.matchStatus || 'pending')}</div>
+                            </div>
+                            <div class="mmc-vs-row">
+                                <div class="mmc-player">You</div>
+                                <div class="mmc-vs">VS</div>
+                                <div class="mmc-player">${esc(opponent || 'TBD')}</div>
+                            </div>
+                            <div class="mmc-details"><span>Round:</span><span>${esc(rn)}</span></div>
+                            ${m.startTime ? `<div class="mmc-details"><span>Time:</span><span>${esc(m.startTime)}</span></div>` : ''}
+                            <button type="button" class="mmc-action-btn mmc-btn-view" onclick="window.openBracketMatch(${safeTid},${safeRound},${safeMid})">
+                                <i class="fas fa-eye"></i> VIEW MATCH
+                            </button>
+                            <button type="button" class="mmc-action-btn mmc-btn-view" style="background:linear-gradient(135deg,#0d9488,#0f766e);box-shadow:0 4px 14px rgba(13,148,136,.22);" onclick="window.checkRoom(${safeTid})">
+                                <i class="fas fa-key"></i> ROOM ID &amp; PASSWORD
+                            </button>
+                        </div>`;
                     }
                 }
             }
@@ -5431,7 +5651,7 @@ if(target) target.classList.add('active');
             if(!bm || (bm.player1Id !== uid && bm.player2Id !== uid)) {
                 return Swal.fire('Access Denied', 'You are not a participant.', 'error');
             }
-            if(bm.matchStatus === 'completed' || (existing && existing.status === 'approved')) {
+            if(isMatchCompleted(bm) || (existing && String(existing.status || '').toLowerCase() === 'approved')) {
                 return Swal.fire('Error', 'এই ম্যাচের রেজাল্ট আগেই চূড়ান্ত হয়ে গেছে।', 'error');
             }
             const alreadyBy = existing && (existing.submittedBy === uid || (existing.submittedUids && existing.submittedUids[uid]));
@@ -5512,7 +5732,7 @@ if(target) target.classList.add('active');
                     <div class="tc-title-row">${esc(t.name)}</div>
                     <div class="tc-status-row"><span class="tc-status-pill tsp-completed">Completed</span></div>
                     <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
-                        <i class="fas fa-trophy" style="color:#f59e0b;"></i> Prize Pool: ৳${t.prizePool || 0}
+                        <i class="fas fa-trophy" style="color:#ffc21a;"></i> Prize Pool: ৳${t.prizePool || 0}
                     </div>
                     ${t.winner ? `<div style="font-size:14px; font-weight:800; color:#047857; margin-top:8px;">🏆 Winner: ${esc(t.winner)}</div>` : ''}
                     <button type="button" class="btn-tc-join" style="width:100%; margin-top:12px;">View Full Results</button>
@@ -5783,7 +6003,7 @@ if(target) target.classList.add('active');
             const rounds = Object.keys(bracket).sort((a,b) => parseInt(a) - parseInt(b));
             for(const rn of rounds) {
                 for(const [mid, m] of Object.entries(bracket[rn] || {})) {
-                    if(m && (m.player1Id === currentUser.uid || m.player2Id === currentUser.uid) && m.matchStatus !== 'completed') {
+                    if(m && (m.player1Id === currentUser.uid || m.player2Id === currentUser.uid) && !isMatchCompleted(m)) {
                         foundMatch = {round: rn, match: m, mid};
                         break;
                     }
@@ -5986,6 +6206,25 @@ if(target) target.classList.add('active');
             .then(() => { input.value = ""; returnToWallet(); });
     }
 
+    // লেনদেন/নোটিফিকেশন সাজানোর জন্য আসল সময় বের করে (নতুনটা সবসময় ওপরে)
+    function etourTime(k, t) {
+        t = t || {};
+        for (const f of ['timestamp', 'createdAt', 'requestedAt', 'ts', 'updatedAt']) {
+            const v = t[f];
+            if (typeof v === 'number' && v > 1e11) return v;
+        }
+        if (typeof k === 'string' && k.length === 20) {
+            const A = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+            let ms = 0, ok = true;
+            for (let i = 0; i < 8; i++) { const c = A.indexOf(k[i]); if (c < 0) { ok = false; break; } ms = ms * 64 + c; }
+            if (ok && ms > 1.5e12 && ms < 4.1e12) return ms;
+        }
+        if (/^\d{12,13}$/.test(String(k))) return Number(k);
+        const raw = (t.date != null ? t.date : (t.time != null ? t.time : ''));
+        const s = String(raw).replace(/[\u09E6-\u09EF]/g, d => String(d.charCodeAt(0) - 0x09E6));
+        const p = Date.parse(s);
+        return isNaN(p) ? 0 : p;
+    }
     function loadHistory() {
         const l = document.getElementById('history-list');
         if(!l || !currentUser) return;
@@ -5993,11 +6232,11 @@ if(target) target.classList.add('active');
         watchKey('history', ref(db, 'transactions/'+currentUser.uid), s => {
             const d = s.val();
             if(!d) { l.innerHTML = "<div class='empty-msg'>এখনো কোনো লেনদেন নেই</div>"; return; }
-            l.innerHTML = Object.entries(d).sort((a, b) => b[0].localeCompare(a[0])).map(([k, t]) => {
+            l.innerHTML = Object.entries(d).sort((a, b) => (etourTime(b[0], b[1]) - etourTime(a[0], a[1])) || (b[0] < a[0] ? -1 : b[0] > a[0] ? 1 : 0)).map(([k, t]) => {
                 const type = String(t.type || 'Transaction');
                 const isDeposit = /Deposit|Refund|Bonus|Reward/i.test(type);
                 const isWin = type.includes('Win') || type.includes('Prize');
-                const borderColor = isDeposit ? 'var(--success)' : (isWin ? '#f59e0b' : 'var(--danger)');
+                const borderColor = isDeposit ? 'var(--success)' : (isWin ? '#ffc21a' : 'var(--danger)');
                 const icon = isDeposit ? '💰' : (isWin ? '🏆' : '💸');
                 const sign = (isDeposit || isWin) ? '+' : '-';
                 return `
@@ -6020,7 +6259,7 @@ if(target) target.classList.add('active');
         watchKey('notifs', ref(db, 'notifications/'+uid), s => {
             const d = s.val();
             if(!d) { l.innerHTML = "<div class='empty-msg'>কোনো নোটিফিকেশন নেই</div>"; return; }
-            l.innerHTML = Object.entries(d).sort((a, b) => b[0].localeCompare(a[0])).map(([k, n]) => `
+            l.innerHTML = Object.entries(d).sort((a, b) => (etourTime(b[0], b[1]) - etourTime(a[0], a[1])) || (b[0] < a[0] ? -1 : b[0] > a[0] ? 1 : 0)).map(([k, n]) => `
                 <div style="padding:16px; background:${n.read ? 'white' : '#f0f7ff'}; margin:8px 16px; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow-sm);">
                     <div style="font-weight:800; color:var(--text); font-size:14px;">${esc(n.title)}</div>
                     <div style="font-size:13px; color:var(--text-mid); margin-top:6px; line-height:1.5;">${esc(n.body)}</div>
@@ -6198,7 +6437,7 @@ if(target) target.classList.add('active');
         let rfCreds = [], rfUid = null, rfBusy = false;
         const st = document.createElement('style');
         st.textContent = `
-        #room-fab{position:fixed;right:10px;z-index:2900;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:18px;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;padding:0}
+        #room-fab{position:fixed;right:10px;z-index:2900;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:linear-gradient(135deg,#ffc21a,#ef4444);color:#fff;font-size:18px;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;padding:0}
         #room-fab.show{display:flex}
         #room-fab .rf-dot{position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff;display:none}
         #room-fab.has .rf-dot{display:block;animation:rfPulse 1.4s infinite}
@@ -6223,7 +6462,7 @@ if(target) target.classList.add('active');
         fab.innerHTML = '<i class="fas fa-key"></i><span class="rf-dot"></span>';
         const ov = document.createElement('div');
         ov.id = 'rf-overlay';
-        ov.innerHTML = '<div class="rf-box"><button type="button" class="rf-x" aria-label="Close"><i class="fas fa-times"></i></button><div class="rf-title"><i class="fas fa-key" style="color:#f59e0b"></i> Room ID &amp; Password</div><div id="rf-body"></div></div>';
+        ov.innerHTML = '<div class="rf-box"><button type="button" class="rf-x" aria-label="Close"><i class="fas fa-times"></i></button><div class="rf-title"><i class="fas fa-key" style="color:#ffc21a"></i> Room ID &amp; Password</div><div id="rf-body"></div></div>';
         document.body.appendChild(fab);
         document.body.appendChild(ov);
         // The floating key shortcut is intentionally disabled; room credentials remain available inside match pages.
@@ -6231,7 +6470,7 @@ if(target) target.classList.add('active');
         st.textContent += '#room-fab,#rf-overlay{display:none!important}';
 
         function rfFloatBtn(){
-            return window.EtourOverlay ? '<button type="button" class="rf-both" style="background:linear-gradient(135deg,#f59e0b,#ef4444);margin-bottom:10px" onclick="window.etourFloat()">🎮 গেমের ওপরে ভাসাও</button>' : '';
+            return window.EtourOverlay ? '<button type="button" class="rf-both" style="background:linear-gradient(135deg,#ffc21a,#ef4444);margin-bottom:10px" onclick="window.etourFloat()">🎮 গেমের ওপরে ভাসাও</button>' : '';
         }
         function rfRender(){
             const body = document.getElementById('rf-body');
@@ -6349,7 +6588,7 @@ if(target) target.classList.add('active');
                     const rounds = Object.keys(br).sort((x, y) => parseInt(x) - parseInt(y));
                     outer: for(const rn of rounds) {
                         for(const [mid, m] of Object.entries(br[rn] || {})) {
-                            if(m && (m.player1Id === uid || m.player2Id === uid) && m.matchStatus !== 'completed') {
+                            if(m && (m.player1Id === uid || m.player2Id === uid) && !isMatchCompleted(m)) {
                                 pending = { rn, mid, opp: m.player1Id === uid ? m.player2 : m.player1 };
                                 break outer;
                             }
@@ -6508,6 +6747,18 @@ if(target) target.classList.add('active');
     };
 
     window.openSupport = openSupport;
+    window.etourGetUser = function(){ return currentUser; };
+    window.etourGetSupportLink = function(){ return supportLink; };
+    window.etourLastPayments = async function(){
+        if(!currentUser) return { login:false };
+        const s = await get(ref(db, 'transactions/' + currentUser.uid));
+        const rows = Object.entries(s.val() || {}).sort((a, b) => (etourTime(b[0], b[1]) - etourTime(a[0], a[1])) || (b[0] < a[0] ? -1 : b[0] > a[0] ? 1 : 0)).map(e => e[1]);
+        return {
+            login: true,
+            deposit: rows.find(t => /Deposit/i.test(String(t.type || '')) && !/Refund/i.test(String(t.type || ''))),
+            withdraw: rows.find(t => /Withdraw/i.test(String(t.type || '')))
+        };
+    };
     window.switchPayTab = switchPayTab;
     window.submitWithdraw = submitWithdraw;
     window.saveProfile = saveProfile;
@@ -6580,7 +6831,7 @@ if(target) target.classList.add('active');
     window.addEventListener('popstate', function(event) {
         // ১) খোলা popup / modal থাকলে Back চাপলে আগে সেটি বন্ধ হবে, পেজ বদলাবে না
         const swalOpen = !!(window.Swal && Swal.isVisible());
-        const openModal = document.querySelector('.modal.active, .lang-modal-overlay.active, #rf-overlay.active');
+        const openModal = document.querySelector('.modal.active, .lang-modal-overlay.active, #rf-overlay.active, .eh-modal.active');
         if(swalOpen || openModal) {
             if(openModal) openModal.classList.remove('active');
             history.pushState(lastHistState, '', lastHistHash);   // যে পেজে ছিলাম সেখানেই থাকি
@@ -7016,7 +7267,7 @@ if(target) target.classList.add('active');
     function mkAlreadyAsked(listingId,phone){
         return Swal.fire({icon:'info',buttonsStyling:false,customClass:{popup:'mk-popup',confirmButton:'mk-btn-ok'},
             title:marketText('রিকোয়েস্ট আগেই পাঠানো হয়েছে','Request Already Sent'),
-            html:`<div style="text-align:center;font-size:14px;line-height:1.7">${marketText('এই ID-র জন্য আপনি আগেই রিকোয়েস্ট পাঠিয়েছেন।','You have already sent a request for this ID.')}${phone?`<br>${marketText('Admin আপনার এই নম্বরে যোগাযোগ করবেন:','Admin will contact you on:')}<br><b style="font-size:18px;color:#1a4fc4;letter-spacing:.5px">${esc(phone)}</b>`:''}<br><small style="color:#64748b">${marketText('বারবার রিকোয়েস্ট পাঠানোর দরকার নেই।','No need to send the request again.')}</small></div>`,
+            html:`<div style="text-align:center;font-size:14px;line-height:1.7">${marketText('এই ID-র জন্য আপনি আগেই রিকোয়েস্ট পাঠিয়েছেন।','You have already sent a request for this ID.')}${phone?`<br>${marketText('Admin আপনার এই নম্বরে যোগাযোগ করবেন:','Admin will contact you on:')}<br><b style="font-size:18px;color:#4338ca;letter-spacing:.5px">${esc(phone)}</b>`:''}<br><small style="color:#64748b">${marketText('বারবার রিকোয়েস্ট পাঠানোর দরকার নেই।','No need to send the request again.')}</small></div>`,
             confirmButtonText:marketText('ঠিক আছে','OK')});
     }
     window.marketplaceInterest = async function(listingId){
@@ -7066,7 +7317,7 @@ if(target) target.classList.add('active');
                 if(window.etourSound)window.etourSound('success');
                 return Swal.fire({icon:'success',buttonsStyling:false,customClass:{popup:'mk-popup',confirmButton:'mk-btn-ok'},
                     title:marketText('রিকোয়েস্ট পাঠানো হয়েছে ✅','Request Sent ✅'),
-                    html:`<div style="text-align:center;font-size:14px;line-height:1.8">${marketText('আপনার এই নম্বরে Admin WhatsApp-এ যোগাযোগ করবেন:','Admin will contact you on this WhatsApp number:')}<br><b style="font-size:20px;color:#1a4fc4;letter-spacing:.5px">${esc(phone)}</b><br><small style="color:#64748b">${marketText('নির্ধারিত দাম পরিবর্তন হবে না। Admin নিশ্চিত না করা পর্যন্ত কাউকে টাকা পাঠাবেন না। একই ID-র জন্য আবার রিকোয়েস্ট পাঠানোর দরকার নেই।','The fixed price will not change. Do not pay anyone until Admin confirms. No need to request the same ID again.')}</small></div>`,
+                    html:`<div style="text-align:center;font-size:14px;line-height:1.8">${marketText('আপনার এই নম্বরে Admin WhatsApp-এ যোগাযোগ করবেন:','Admin will contact you on this WhatsApp number:')}<br><b style="font-size:20px;color:#4338ca;letter-spacing:.5px">${esc(phone)}</b><br><small style="color:#64748b">${marketText('নির্ধারিত দাম পরিবর্তন হবে না। Admin নিশ্চিত না করা পর্যন্ত কাউকে টাকা পাঠাবেন না। একই ID-র জন্য আবার রিকোয়েস্ট পাঠানোর দরকার নেই।','The fixed price will not change. Do not pay anyone until Admin confirms. No need to request the same ID again.')}</small></div>`,
                     confirmButtonText:marketText('ঠিক আছে','OK')});
             }catch(e){console.error(e);return Swal.fire('Error',marketText('আগ্রহ পাঠানো যায়নি। আবার চেষ্টা করুন।','Could not send interest. Please try again.'),'error');}
         }finally{window.__mkBuyBusy=false;}
@@ -7083,7 +7334,7 @@ if(target) target.classList.add('active');
             '.ep-h{margin:6px 0 10px;font-size:19px;font-weight:900;color:#0b1b3d;text-align:center;line-height:1.35;overflow-wrap:anywhere}'+
             '.ep-t{margin:0 0 12px;font-size:14px;line-height:1.7;color:#334155;text-align:center;overflow-wrap:anywhere}'+
             '.ep-i{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 12px}'+
-            '.ep-b{display:block;width:100%;border:none;border-radius:12px;padding:13px;margin:0 0 10px;background:linear-gradient(135deg,#1a4fc4,#1d4ed8);color:#fff;font-weight:800;font-size:14px;cursor:pointer}'+
+            '.ep-b{display:block;width:100%;border:none;border-radius:12px;padding:13px;margin:0 0 10px;background:linear-gradient(135deg,#4338ca,#7c3aed);color:#fff;font-weight:800;font-size:14px;cursor:pointer}'+
             '.ep-ok{display:block;width:100%;border:none;background:none;color:#64748b;font-weight:700;font-size:13px;padding:8px;cursor:pointer}';
             document.head.appendChild(st);
         }
@@ -7172,7 +7423,19 @@ if(target) target.classList.add('active');
         const isOpen = id => { const e = document.getElementById(id); return !!(e && e.classList.contains('active')); };
         const save = () => lsSet('etour_dots_' + uidKey, JSON.stringify([...active]));
 
+        const AUTO = { market:['tab-marketplace-view'], marketsell:['tab-marketplace-view'], support:['support-view'], wallet:['wallet-view','add-money-view','withdraw-view','history-view'] };
+        function autoClear(){
+            let ch = false;
+            Object.keys(AUTO).forEach(k => {
+                if(!active.has(k)) return;
+                if(k === 'marketsell' && window.mkMode !== 'sell') return;
+                if(AUTO[k].some(isOpen)){ active.delete(k); ch = true; }
+            });
+            if(isOpen('notifications-view') && live.has('notif')){ /* পড়া হলে DB থেকে live বন্ধ হবে; এর মধ্যে ডট লুকাও */ live.delete('notif'); ch = true; }
+            if(ch) save();
+        }
         function render(){
+            autoClear();
             const want = new Set();
             Object.keys(MAP).forEach(k => {
                 if(!(active.has(k) || live.has(k))) return;
@@ -7479,13 +7742,15 @@ window.pfSwitch=function(t){
   function onSectionMutation(el){
     var k=pageKey(el);
     if(!k)return;
-    if(k!==activeSectionKey())setUnread(k,true);
+    /* v1.2: DOM বদলালেই ডট বসানো বন্ধ (টাইমার/রিফ্রেশেও ডট ফিরে আসত)। শুধু আসল আপডেটে etourDots/etourMarkUpdatePending ব্যবহার হয়। */
   }
   function attach(){
     if(!ready){
       if(!document.querySelector('.app-section'))return;
       ready=true;
-      if(window.MutationObserver){
+      try{Object.keys(localStorage).forEach(function(x){if(x.indexOf(PREFIX)===0)localStorage.removeItem(x);});}catch(e){}
+      document.querySelectorAll('.etour-update-dot').forEach(function(d){d.remove();});
+      if(false && window.MutationObserver){
         observer=new MutationObserver(function(records){
           var touched=new Set();
           records.forEach(function(r){
@@ -7560,13 +7825,137 @@ window.pfSwitch=function(t){
 /* ETOUR NIGHT THEME — অতিরিক্ত কভারেজ */
 body.etour-night .tab-bar{background:#0f1a2c!important;border-color:var(--border)!important}
 body.etour-night .tab-item{color:var(--text-mid)!important}
-body.etour-night .tab-item.active{color:#8fb4ee!important}
+body.etour-night .tab-item.active{color:#a5b4fc!important}
 body.etour-night .modal-box,body.etour-night .swal2-popup{background:var(--card)!important;color:var(--text)!important}
 body.etour-night .swal2-title,body.etour-night .swal2-html-container,body.etour-night .swal2-content{color:var(--text)!important}
 body.etour-night input,body.etour-night textarea,body.etour-night select{background:#17243a!important;color:var(--text)!important;border-color:var(--border)!important}
 body.etour-night input::placeholder,body.etour-night textarea::placeholder{color:var(--text-muted)!important}
 body.etour-night .cat-card-new{background:var(--card)!important;color:var(--text)!important;border-color:var(--border)!important}
 body.etour-night .rules-container{background:var(--card)!important;color:var(--text)!important}
+</style>
+<style id="etour-mission-css">
+.ach-bar{height:5px;border-radius:5px;background:var(--border);margin-top:6px;overflow:hidden}
+.ach-bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#2f7bff,#a855f7);transition:width .4s}
+.achievement-card:not(.locked) .ach-bar-fill{background:linear-gradient(90deg,#10b981,#34d399)}
+body.etour-night .ach-bar{background:#26364d}
+</style>
+<style id="etour-night-v2">
+/* ===== ETOUR NIGHT THEME v2 — সম্পূর্ণ কভারেজ (সব পেজ, পপআপ, ফর্ম, ফলাফল, রুম পপআপ) ===== */
+body.etour-night{
+  --n-bg:#0b1220;--n-card:#111c2e;--n-field:#17243a;--n-field2:#1d2d47;--n-line:#26364d;
+  --n-text:#e5edf8;--n-mid:#b7c4d6;--n-muted:#8fa0b8;--n-accent:#a5b4fc;
+  --n-yel-bg:rgba(245,158,11,.16);--n-yel:#fcd34d;
+  --n-blu-bg:rgba(59,130,246,.18);--n-blu:#93c5fd;
+  --n-grn-bg:rgba(16,185,129,.18);--n-grn:#6ee7b7;
+  --n-red-bg:rgba(239,68,68,.18);--n-red:#fca5a5;
+  --n-pnk-bg:rgba(236,72,153,.18);--n-pnk:#f9a8d4;
+  --n-ind-bg:rgba(47,123,255,.22);--n-ind:#c7d2fe;
+  --n-ora-bg:rgba(249,115,22,.18);--n-ora:#fdba74;
+}
+/* --- ডিফল্ট টেক্সট --- */
+body.etour-night .app-section{color:var(--n-text)}
+body.etour-night h1,body.etour-night h2,body.etour-night h3,body.etour-night h4,body.etour-night h5,body.etour-night label,body.etour-night legend{color:var(--n-text)}
+body.etour-night small,body.etour-night .hint,body.etour-night .sub{color:var(--n-muted)}
+
+/* --- ইনপুট ফিল্ড (সব জায়গায়) --- */
+body.etour-night input,body.etour-night textarea,body.etour-night select,
+body.etour-night .score-input-field,body.etour-night .result-file-input,body.etour-night .result-note-input,
+body.etour-night .wd-input-group,body.etour-night .join-input,body.etour-night .mk-input,
+body.etour-night .swal2-popup .swal2-input,body.etour-night .swal2-popup .swal2-textarea,body.etour-night .swal2-popup .swal2-file,
+body.etour-night .auth-input-field{background:var(--n-field)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .score-input-field:focus,body.etour-night .result-file-input:focus,body.etour-night .result-note-input:focus,
+body.etour-night .wd-input-group:focus-within,body.etour-night .join-input:focus,body.etour-night .mk-input:focus,
+body.etour-night .swal2-popup .swal2-input:focus,body.etour-night .swal2-popup .swal2-textarea:focus{background:var(--n-field2)!important;border-color:var(--n-accent)!important;color:var(--n-text)!important}
+body.etour-night input::placeholder,body.etour-night textarea::placeholder,body.etour-night .auth-input-field::placeholder{color:var(--n-muted)!important;opacity:1}
+body.etour-night .wd-input-group input{background:transparent!important}
+body.etour-night .auth-input-icon,body.etour-night .auth-password-eye{color:var(--n-muted)!important}
+body.etour-night option{background:var(--n-card);color:var(--n-text)}
+
+/* --- লেবেল / হিন্ট --- */
+body.etour-night .mk-label,body.etour-night .join-label,body.etour-night .ep-label,body.etour-night .mk-rules li,
+body.etour-night .v4-confirm,body.etour-night .ve-confirm{color:var(--n-text)!important}
+body.etour-night .mk-label i,body.etour-night .join-label i{color:var(--n-accent)!important}
+body.etour-night .mk-hint,body.etour-night .v4-confirm span,body.etour-night .auth-divider,body.etour-night .auth-terms-note{color:var(--n-muted)!important}
+body.etour-night .mk-hint.warn,body.etour-night .ve-warn{color:var(--n-yel)!important}
+
+/* --- কার্ড / বক্স সারফেস --- */
+body.etour-night .popup-content,body.etour-night .dev-page,body.etour-night .lang-modal-card,
+body.etour-night .modal-box,body.etour-night .modal-content,body.etour-night .mk-popup,body.etour-night .swal2-popup,
+body.etour-night .market-listing,body.etour-night .auth-card,body.etour-night .dispute-card,body.etour-night .v4-box,
+body.etour-night .ve-card,body.etour-night .mmc-vs{background:var(--n-card)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .tc-stat,body.etour-night .mmc-vs-row,body.etour-night .method-card,body.etour-night .room-field,
+body.etour-night .rd-stats-row,body.etour-night .bracket-p,body.etour-night .dispute-scores div,body.etour-night .pp-stats div,
+body.etour-night .ve-chip,body.etour-night .mk-rules li,body.etour-night .lang-choice-btn,body.etour-night .dispute-msg.other,
+body.etour-night .v4-confirm,body.etour-night .ve-confirm,body.etour-night .pp-badge.locked,body.etour-night .tsp-cancelled,
+body.etour-night .tc-progress,body.etour-night .mk-pic,body.etour-night .mk-gal-main,body.etour-night .achievement-card.locked .achievement-icon{
+  background:var(--n-field)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .tc-progress{background:#22324d!important}
+body.etour-night .lang-choice-btn:hover,body.etour-night .lang-choice-btn.selected{background:var(--n-ind-bg)!important;color:var(--n-ind)!important;border-color:var(--n-accent)!important}
+body.etour-night .rd-stats-row *,body.etour-night .room-field *,body.etour-night .tc-stat *,body.etour-night .bracket-p *,body.etour-night .dispute-scores div *,body.etour-night .pp-stats div *{color:inherit}
+body.etour-night .rd-stats-row .lbl,body.etour-night .rd-stats-row small,body.etour-night .room-field label,body.etour-night .room-field small,body.etour-night .tc-stat .lbl,body.etour-night .pp-stats div small{color:var(--n-muted)!important}
+body.etour-night .achievement-card.locked .achievement-icon{color:var(--n-muted)!important}
+body.etour-night .achievement-icon{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night .popup-close-btn,body.etour-night .pp-close{background:var(--n-field)!important;color:var(--n-mid)!important;border-color:var(--n-line)!important}
+body.etour-night .pp-badge{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night .pp-badge.locked{color:var(--n-muted)!important}
+body.etour-night .join-help-video-btn .help-video-icon,body.etour-night .market-mode-btn.active,body.etour-night .mk-mode.active{background:var(--n-ind-bg)!important;color:var(--n-ind)!important}
+body.etour-night .market-mode-switch,body.etour-night .mk-btn-cancel,body.etour-night .mk-drop,body.etour-night .v6-prefill,body.etour-night .mk-own-badge,
+body.etour-night .swal2-popup:not(.swal2-toast) .swal2-cancel,body.etour-night .swal2-popup .swal2-file{background:var(--n-ind-bg)!important;color:var(--n-ind)!important;border-color:rgba(165,180,252,.35)!important}
+body.etour-night .market-mode-btn{color:var(--n-mid)!important}
+body.etour-night .mk-drop small,body.etour-night .v6-prefill small,body.etour-night .mk-multi-link{color:var(--n-accent)!important}
+body.etour-night .tc-room-btn,body.etour-night .am-card.active,body.etour-night .am-box>button[onclick*="openVideo"]{background:var(--n-ind-bg)!important;color:var(--n-ind)!important;border-color:rgba(165,180,252,.35)!important}
+body.etour-night .am-card.active span{color:var(--n-ind)!important}
+body.etour-night .tc-start-label{color:var(--n-blu)!important}
+body.etour-night .tc-start-date{color:#e5edf8!important}
+body.etour-night .fab-telegram .fab-label{background:var(--n-card)!important;color:var(--n-ind)!important;border:1px solid var(--n-line)}
+body.etour-night .swal2-popup:not(.swal2-toast) .swal2-actions{background:linear-gradient(180deg,rgba(17,28,46,0),#111c2e)!important}
+body.etour-night .swal2-popup:not(.swal2-toast) .swal2-deny{background:var(--n-red-bg)!important;color:var(--n-red)!important}
+body.etour-night .mk-popup .swal2-title,body.etour-night .swal2-title,body.etour-night .swal2-html-container,body.etour-night .swal2-content{color:var(--n-text)!important}
+body.etour-night .auth-google-btn{background:var(--n-field)!important;color:var(--n-text)!important;border-color:var(--n-line)!important}
+body.etour-night .skeleton-card .sk-img,body.etour-night .skeleton-card .sk-line{background:linear-gradient(90deg,#17243a 25%,#22324d 50%,#17243a 75%)!important;background-size:200% 100%!important}
+
+/* --- স্ট্যাটাস চিপ / ব্যাজ --- */
+body.etour-night .tsp-open,body.etour-night .rsb-approved,body.etour-night .ve-pill.approved,body.etour-night .mk-stat.sold,body.etour-night .mk-badge.sold,body.etour-night .ve-reward,body.etour-night .v4-note.ok{background:var(--n-grn-bg)!important;color:var(--n-grn)!important}
+body.etour-night .tsp-closed,body.etour-night .rsb-pending,body.etour-night .ve-pill.pending,body.etour-night .mk-stat.pend,body.etour-night .mk-badge.pend,body.etour-night .min-notice,body.etour-night .join-warning,body.etour-night .ve-warn,body.etour-night .pp-rank,body.etour-night .dispute-msg.admin{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night .tsp-live,body.etour-night .rsb-rejected,body.etour-night .ve-pill.rejected,body.etour-night .mk-badge.rej,body.etour-night .dispute-help,body.etour-night .mk-rules li.bad,body.etour-night .v4-note.warn{background:var(--n-red-bg)!important;color:var(--n-red)!important}
+body.etour-night .tsp-completed,body.etour-night .mk-stat.live,body.etour-night .mk-badge.live,body.etour-night .v4-note.info{background:var(--n-blu-bg)!important;color:var(--n-blu)!important}
+body.etour-night .rsb-disputed,body.etour-night .mk-stat.offer,body.etour-night .mk-badge.offer{background:var(--n-pnk-bg)!important;color:var(--n-pnk)!important}
+body.etour-night .v4-note.bad,body.etour-night .market-note{background:var(--n-ora-bg)!important;color:var(--n-ora)!important}
+body.etour-night .tsp-cancelled{color:var(--n-muted)!important}
+body.etour-night .join-warning b,body.etour-night .v4-note b,body.etour-night .market-note b{color:inherit!important}
+body.etour-night .v4-note.warn i,body.etour-night .v4-note.warn b,body.etour-night .dispute-card h3,body.etour-night .ve-reason{color:var(--n-red)!important}
+body.etour-night .market-price{background:var(--n-grn-bg)!important;color:var(--n-grn)!important}
+body.etour-night .mmc-player.winner,body.etour-night .bracket-p.winner{color:var(--n-grn)!important}
+body.etour-night .lb-rank.top3{color:var(--n-yel)!important}
+body.etour-night .dv-verified{color:#60a5fa!important}
+
+/* --- ইনলাইন স্টাইল ক্যাচ-অল (JS টেমপ্লেটের হার্ডকোড রঙ) --- */
+body.etour-night [style*="background:#fff"],body.etour-night [style*="background: #fff"],body.etour-night [style*="background:white"],body.etour-night [style*="background: white"],
+body.etour-night [style*="background:#ffffff"],body.etour-night [style*="background-color:#fff"],body.etour-night [style*="background-color: #fff"],body.etour-night [style*="background-color:white"]{background:var(--n-card)!important;color:var(--n-text)!important}
+body.etour-night [style*="background:#f8fafc"],body.etour-night [style*="background: #f8fafc"],body.etour-night [style*="background:#f1f5f9"],body.etour-night [style*="background: #f1f5f9"],
+body.etour-night [style*="background:#f9fafb"],body.etour-night [style*="background:#eaf2ff"],body.etour-night [style*="background:#e0e7ff"],body.etour-night [style*="background:#f5f3ff"]{background:var(--n-field)!important;color:var(--n-text)!important}
+body.etour-night [style*="background:#fef3c7"],body.etour-night [style*="background: #fef3c7"],body.etour-night [style*="background:#fffbeb"]{background:var(--n-yel-bg)!important;color:var(--n-yel)!important}
+body.etour-night [style*="background:#dcfce7"],body.etour-night [style*="background:#d1fae5"],body.etour-night [style*="background:#ecfdf5"]{background:var(--n-grn-bg)!important;color:var(--n-grn)!important}
+body.etour-night [style*="background:#fee2e2"],body.etour-night [style*="background:#fef2f2"]{background:var(--n-red-bg)!important;color:var(--n-red)!important}
+body.etour-night [style*="color:#0f172a"],body.etour-night [style*="color: #0f172a"],body.etour-night [style*="color:#1e293b"],body.etour-night [style*="color:#334155"],body.etour-night [style*="color:#111827"],body.etour-night [style*="color:#1f2937"],body.etour-night [style*="color:#0b1b3d"],body.etour-night [style*="color:#000"]{color:var(--n-text)!important}
+body.etour-night [style*="color:#475569"],body.etour-night [style*="color:#64748b"],body.etour-night [style*="color: #64748b"],body.etour-night [style*="color:#6b7280"]{color:var(--n-mid)!important}
+body.etour-night [style*="color:#1d5fe0"],body.etour-night [style*="color:#4338ca"],body.etour-night [style*="color:#3730a3"],body.etour-night [style*="color:#12306b"]{color:var(--n-accent)!important}
+
+body.etour-night .tab-item.active .tab-icon-box{color:#fff!important}
+body.etour-night .tab-item.active .tab-icon-box i{color:#fff!important}
+.splash-footer{color:#9aa3c7!important}
+/* --- অন্যান্য --- */
+body.etour-night .rules-container *,body.etour-night .rules-container p,body.etour-night .rules-container li{color:var(--n-mid)}
+body.etour-night .rules-container h4{color:var(--n-accent)}
+body.etour-night .empty-msg{color:var(--n-muted)!important}
+body.etour-night hr{border-color:var(--n-line)}
+body.etour-night .rdot,body.etour-night .etour-update-dot{border-color:#111c2e!important}
+body.etour-night [style*="background:#f0f7ff"]{background:rgba(59,130,246,.16)!important;color:var(--n-text)!important}
+body.etour-night .ep-box{background:var(--n-card)!important;color:var(--n-text)!important}
+body.etour-night .ep-t{color:var(--n-mid)!important}
+body.etour-night .ep-ok{color:var(--n-muted)!important}
+body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border-color:var(--n-line)}
+
 </style>
 <script id="etour-theme-js">
 /* ===== ETOUR: Day / Night থিম টগল ===== */
@@ -7597,82 +7986,307 @@ body.etour-night .rules-container{background:var(--card)!important;color:var(--t
     document.addEventListener('DOMContentLoaded', function () { apply(get()); });
 })();
 </script>
+<!-- ETOUR Support Chat + Achievements page -->
+<style>
+.eh-modal{display:none}
+.eh-modal.active{display:flex}
+#eh-chat{position:fixed;inset:0;z-index:3200;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);align-items:flex-end;justify-content:center;font-family:inherit}
+#eh-chat.active{animation:ehFade .25s ease-out}
+.eh-sheet{width:100%;max-width:560px;height:92dvh;background:var(--bg,#f1f5f9);color:var(--text,#0f172a);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
+#eh-chat.active .eh-sheet{animation:ehUp .4s cubic-bezier(.16,1,.3,1) both}
+.eh-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#2f7bff,#22b8f0);color:#fff;flex-shrink:0}
+.eh-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.eh-top h3{margin:0;font-size:16.5px;font-weight:900}
+.eh-top small{display:flex;align-items:center;gap:6px;font-size:11.5px;opacity:.95;margin-top:2px}
+.eh-top small::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:ehPulse 1.8s infinite}
+.eh-top .eh-sp{flex:1}
+.eh-x{width:36px;height:36px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-size:15px;flex-shrink:0}
+.eh-x:active,.eh-chip:active,.eh-cbtn:active,.ach-open:active{transform:scale(.95)}
+#eh-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.eh-b{max-width:84%;padding:9px 12px 6px;font-size:14px;line-height:1.6;flex-shrink:0;animation:ehPop .35s cubic-bezier(.16,1,.3,1) both}
+.eh-b .eh-t{white-space:pre-line;word-break:break-word}
+.eh-time{font-size:10px;opacity:.65;text-align:right;margin-top:3px}
+.eh-time i{color:#7dd3fc;margin-left:2px}
+.eh-b.bot{align-self:flex-start;background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:4px 16px 16px 16px;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+.eh-b.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#2f7bff,#22b8f0);border-radius:16px 16px 4px 16px;box-shadow:0 4px 12px rgba(47,123,255,.3)}
+.eh-b.me .eh-time{opacity:.85}
+.eh-typing{display:flex;gap:5px;padding:12px 14px}
+.eh-typing span{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:ehDot 1s infinite}
+.eh-typing span:nth-child(2){animation-delay:.15s}.eh-typing span:nth-child(3){animation-delay:.3s}
+.eh-panel{flex-shrink:0;background:var(--card,#fff);border-top:1px solid var(--border,#e2e8f0);position:relative}
+.eh-plabel{font-size:12px;font-weight:800;color:var(--text-muted,#8293aa);padding:9px 14px 4px}
+#eh-scroll{max-height:196px;overflow-y:auto;padding:4px 12px 44px;-webkit-overflow-scrolling:touch}
+#eh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eh-chip{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--border,#e2e8f0);background:var(--bg,#f8fafc);color:var(--text,#0f172a);border-radius:14px;padding:7px 9px;text-align:left;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.3;transition:transform .15s;animation:ehPop .45s cubic-bezier(.16,1,.3,1) both;flex-shrink:0}
+.eh-chip i{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0;background:linear-gradient(135deg,#2f7bff,#a855f7)}
+.eh-chip[disabled]{opacity:.55}
+.eh-fade{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;background:linear-gradient(to top,var(--card,#fff) 35%,transparent);pointer-events:none;opacity:0;transition:opacity .25s}
+.eh-fade.on{opacity:1}
+.eh-fade span{pointer-events:auto;border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2f7bff,#a855f7);box-shadow:0 5px 14px rgba(47,123,255,.45);animation:ehBounce 1.3s ease-in-out infinite}
+.eh-contact{flex-shrink:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--card,#fff);border-top:1px solid var(--border,#e2e8f0)}
+.eh-contact p{margin:0 0 8px;text-align:center;font-size:12px;font-weight:800;color:var(--text-muted,#8293aa)}
+.eh-crow{display:flex;gap:10px}
+.eh-cbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 8px;color:#fff;font-family:inherit;font-weight:900;font-size:13.5px;position:relative;overflow:hidden;transition:transform .15s}
+.eh-cbtn.wa{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 6px 16px rgba(34,197,94,.35)}
+.eh-cbtn.tg{background:linear-gradient(135deg,#38bdf8,#229ED9);box-shadow:0 6px 16px rgba(34,158,217,.38)}
+.eh-cbtn i{font-size:18px}
+.eh-cbtn::after,.ach-open::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);animation:ehShine 3.2s infinite}
+/* Achievements */
+.ach-open{display:flex;align-items:center;gap:13px;width:100%;border:0;border-radius:18px;padding:15px 16px;color:#fff;text-align:left;font-family:inherit;background:linear-gradient(135deg,#ffc21a,#ea580c);box-shadow:0 8px 20px rgba(245,158,11,.35);transition:transform .15s;position:relative;overflow:hidden}
+.ach-open .eh-ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.ach-open b{display:block;font-size:16px;font-weight:900}
+.ach-open small{display:block;font-size:12px;opacity:.92;margin-top:2px}
+.ach-open .eh-arr{margin-left:auto}
+#ach-overlay{position:fixed;inset:0;z-index:3200;background:var(--bg,#f1f5f9);flex-direction:column;padding-top:env(safe-area-inset-top);font-family:inherit}
+#ach-overlay.active{animation:ehSlide .35s cubic-bezier(.16,1,.3,1) both}
+.ach-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#2f7bff,#22b8f0);color:#fff;flex-shrink:0}
+.ach-top button{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-size:16px}
+.ach-top h3{margin:0;font-size:18px;font-weight:900;flex:1}
+.ach-top small{font-weight:800;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:99px;font-size:12px}
+#ach-body{flex:1;overflow-y:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.eh-acts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.eh-act{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:12px;padding:11px 12px;color:#fff;font-family:inherit;font-weight:800;font-size:13px;text-align:left;background:linear-gradient(135deg,#2f7bff,#22b8f0);box-shadow:0 5px 14px rgba(47,123,255,.32);transition:transform .15s;flex-shrink:0;position:relative;overflow:hidden}
+.eh-act span{flex:1}
+.eh-act:active{transform:scale(.96)}
+.eh-act .eh-go{font-size:11px;opacity:.8}
+.eh-act.wa{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 5px 14px rgba(34,197,94,.35)}
+.eh-act::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:ehShine 3.4s infinite}
+@keyframes ehFade{from{opacity:0}to{opacity:1}}
+@keyframes ehUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes ehSlide{from{transform:translateX(100%)}to{transform:none}}
+@keyframes ehPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ehShine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes ehBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ehDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+@keyframes ehPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%,100%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+@media (prefers-reduced-motion:reduce){.eh-chip,.eh-b,.eh-fade span,.eh-cbtn::after,.ach-open::after,.eh-act::after,.eh-typing span{animation:none!important}}
+</style>
 
-<script id="etour-premium-interactions">
+<div id="eh-chat" class="eh-modal" onclick="if(event.target===this)etourChatClose()">
+  <div class="eh-sheet">
+    <div class="eh-top">
+      <div class="eh-av"><i class="fas fa-headset"></i></div>
+      <div><h3>ETOUR সাপোর্ট</h3><small>অনলাইন</small></div>
+      <div class="eh-sp"></div>
+      <button class="eh-x" onclick="etourChatClose()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div id="eh-msgs"></div>
+    <div class="eh-panel">
+      <div class="eh-plabel">নিচের অপশন থেকে বেছে নিন 👇</div>
+      <div id="eh-scroll"><div id="eh-grid"></div></div>
+      <div class="eh-fade" id="eh-fade"><span onclick="document.getElementById('eh-scroll').scrollBy({top:150,behavior:'smooth'})">আরও আছে <i class="fas fa-chevron-down"></i></span></div>
+    </div>
+    <div class="eh-contact">
+      <p>সমাধান না হলে সরাসরি যোগাযোগ করুন</p>
+      <div class="eh-crow">
+        <button class="eh-cbtn wa" onclick="etourWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+        <button class="eh-cbtn tg" onclick="etourTelegram()"><i class="fa-brands fa-telegram"></i> Telegram</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ach-overlay" class="eh-modal">
+  <div class="ach-top"><button onclick="etourCloseAch()"><i class="fas fa-arrow-left"></i></button><h3>আমার অর্জন</h3><small id="ach-pill"></small></div>
+  <div id="ach-body"></div>
+</div>
+
+<script>
 (function(){
- 'use strict';
- // Wallet total animates when Firebase updates the displayed balance; the stored balance is untouched.
- function animateNumber(el,nextText,fromValue){
-   if(!el || el.dataset.etourCounting==='1') return;
-   var target=parseFloat(String(nextText).replace(/[^0-9.-]/g,''));
-   if(!Number.isFinite(target)) return;
-   var current=Number.isFinite(fromValue)?fromValue:parseFloat(String(el.textContent).replace(/[^0-9.-]/g,''));
-   if(!Number.isFinite(current)) current=0;
-   if(Math.abs(target-current)<0.01){el.dataset.etourLastValue=String(target);return;}
-   el.dataset.etourCounting='1';
-   var start=performance.now(),from=current,duration=520;
-   function frame(now){
-     var p=Math.min(1,(now-start)/duration), eased=1-Math.pow(1-p,3);
-     el.textContent=String(Math.round(from+(target-from)*eased));
-     if(p<1) requestAnimationFrame(frame); else {el.textContent=String(target);el.dataset.etourLastValue=String(target);delete el.dataset.etourCounting;}
-   }
-   requestAnimationFrame(frame);
- }
- function watchBalance(id){
-   var el=document.getElementById(id); if(!el||!window.MutationObserver||el.dataset.etourObserved) return;
-   el.dataset.etourObserved='1';
-   var initial=parseFloat(String(el.textContent).replace(/[^0-9.-]/g,''));
-   el.dataset.etourLastValue=String(Number.isFinite(initial)?initial:0);
-   new MutationObserver(function(){
-     if(el.dataset.etourCounting==='1') return;
-     var next=parseFloat(String(el.textContent).replace(/[^0-9.-]/g,''));
-     var previous=parseFloat(el.dataset.etourLastValue||'0');
-     if(Number.isFinite(next)) animateNumber(el,String(next),previous);
-   }).observe(el,{childList:true,characterData:true,subtree:true});
- }
- function bind(){watchBalance('wallet-balance-display');watchBalance('tb-bal');}
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind,{once:true}); else bind();
- setInterval(bind,1200);
- // Short Android haptic tap. It is optional and silently ignored where unsupported.
- document.addEventListener('click',function(ev){
-   var target=ev.target&&ev.target.closest?ev.target.closest('button,.tab-item,[role="button"],.menu-item,.quick-action-card,.cat-card-new,.tournament-card,.my-match-card'):null;
-   if(!target) return;
-   try{if(navigator.vibrate) navigator.vibrate(12);}catch(_e){}
- },{passive:true});
+  var TG_LINK='https://t.me/+8801304050202';
+  var FAQ=[
+   {t:"টাকা অ্যাড করা",ic:"fa-wallet",go:[["Add Money খুলুন","fa-wallet","sub","add-money"]],a:"Add Money পেজে bKash, Nagad বা Rocket বেছে নিন।\n১. অ্যাপে দেখানো নম্বরে শুধু Send Money করুন (Cash Out বা Payment নয়)।\n২. SMS থেকে সঠিক Transaction ID কপি করে বসান।\n৩. VERIFY চাপুন।\n\nমনে রাখবেন: একটি Transaction ID একবারই কাজ করে।"},
+   {t:"আমার শেষ পেমেন্ট কী অবস্থায়?",ic:"fa-receipt",c:"#0ea5e9,#2f7bff",dyn:function(){return payStatus();}},
+   {t:"টাকা অ্যাড হয়নি / ব্যালেন্স আসেনি",ic:"fa-circle-exclamation",c:"#ef4444,#f97316",go:[["Transaction History দেখুন","fa-clock-rotate-left","sub","history"],["আবার Add Money করুন","fa-wallet","sub","add-money"]],a:"১. Transaction ID ঠিক আছে কিনা মিলিয়ে দেখুন।\n২. Cash Out বা Payment করলে কাজ করবে না, শুধু Send Money কাজ করে।\n৩. একই ID দ্বিতীয়বার ব্যবহার করা যায় না।\n৪. Transaction History-তে স্ট্যাটাস দেখুন।"},
+   {t:"ম্যাচে জয়েন করা",ic:"fa-gamepad",go:[["টুর্নামেন্ট দেখুন","fa-gamepad","tab","home"]],a:"১. Wallet-এ যথেষ্ট ব্যালেন্স রাখুন।\n২. টুর্নামেন্ট বেছে এন্ট্রি ফি দেখুন।\n৩. Join চাপুন, ফি আপনার ব্যালেন্স থেকে কাটা হবে।\n\nজয়েন করতে আগে লগইন থাকতে হবে।"},
+   {t:"জয়েন করতে পারছি না",ic:"fa-ban",c:"#ef4444,#f97316",go:[["My Matches দেখুন","fa-list-check","tab","mymatches"],["Wallet ব্যালেন্স দেখুন","fa-wallet","sub","wallet"]],a:"এগুলো দেখুন:\n• ব্যালেন্স এন্ট্রি ফি-র সমান বা বেশি আছে কিনা\n• টুর্নামেন্টের স্লট ফুল হয়ে গেছে কিনা\n• আগেই জয়েন করা আছে কিনা\n• লগইন করা আছে কিনা"},
+   {t:"Room ID আর Password",ic:"fa-key",c:"#0ea5e9,#2f7bff",go:[["My Matches খুলুন","fa-list-check","tab","mymatches"]],a:"জয়েন করা ম্যাচের Room ID আর Password My Matches-এ পাবেন।\n\nগেমের ওপরেও দেখতে চাইলে 🔑 ভাসমান বাটন চালু করুন। এর জন্য ফোনের \"অন্য অ্যাপের ওপর দেখানো\" (Display over other apps) পারমিশন দিতে হবে। Copy বাটন চাপলে কপি হয়ে যাবে।"},
+   {t:"টাকা তোলা (Withdraw)",ic:"fa-money-bill-transfer",c:"#22c55e,#15803d",go:[["Withdraw খুলুন","fa-money-bill-transfer","sub","withdraw"]],a:"Withdraw পেজে bKash, Nagad বা Rocket বেছে নিন।\n• সর্বনিম্ন উইথড্র ১০০ টাকা\n• শুধু Winning ব্যালেন্স থেকে তোলা যায়\n• যে নম্বর দেবেন সেখানেই টাকা যাবে, ভুল নম্বরে গেলে ফেরত পাওয়া যায় না। তাই ভালো করে মিলিয়ে নিন।"},
+   {t:"উইথড্র করেছি, টাকা আসেনি",ic:"fa-hourglass-half",c:"#ffc21a,#ea580c",go:[["Transaction History দেখুন","fa-clock-rotate-left","sub","history"]],a:"উইথড্র রিকোয়েস্ট অ্যাডমিন যাচাই করে পাঠান, তাই কিছুটা সময় লাগতে পারে। Transaction History-তে স্ট্যাটাস দেখুন।\n\nবেশি দেরি হলে আপনার নম্বর ও পরিমাণ সহ আমাদের জানান।"},
+   {t:"Deposited ও Winning ব্যালেন্স",ic:"fa-scale-balanced",n:1,go:[["Wallet দেখুন","fa-wallet","sub","wallet"]],a:"Deposited হলো আপনি যে টাকা অ্যাড করেছেন।\nWinning হলো টুর্নামেন্টে জেতা টাকা।\n\nWithdraw করতে Winning ব্যালেন্স লাগে।"},
+   {t:"রেজাল্ট ও প্রাইজ",ic:"fa-trophy",c:"#ffc21a,#ea580c",go:[["Result দেখুন","fa-trophy","tab","result"],["Leaderboard দেখুন","fa-ranking-star","sub","leaderboard"]],a:"ম্যাচ শেষ হলে Result ট্যাবে ফলাফল দেখা যায়। জেতা টাকা অ্যাডমিন যাচাই করে আপনার Winning ব্যালেন্সে দেন।"},
+   {t:"রুলস কোথায়?",ic:"fa-book",n:1,go:[["Tournament Rules খুলুন","fa-book","sub","rules"]],a:"সব ক্যাটেগরির নিয়ম Tournament Rules পেজে আছে। ম্যাচে জয়েন করার আগে অবশ্যই পড়ে নিন।"},
+   {t:"নতুন হলে কীভাবে খেলব?",ic:"fa-play",c:"#22c55e,#15803d",go:[["টুর্নামেন্ট দেখুন","fa-gamepad","tab","home"]],a:"১. রেজিস্টার/লগইন করুন\n২. Wallet-এ টাকা অ্যাড করুন\n৩. টুর্নামেন্টে Join করুন\n৪. My Matches থেকে Room ID নিয়ে খেলুন\n৫. জিতলে Winning ব্যালেন্স থেকে Withdraw করুন"},
+   {t:"ভিডিও সাবমিট",ic:"fa-video",go:[["Video Earn খুলুন","fa-video","sub","video-earn"]],a:"ভিডিও সাবমিটের সময় ক্যাপশনে আইডি মেনশন করতে হবে। অপ্রাসঙ্গিক ভিডিও দিলে বাতিল হবে। পরপর ৩টি ভিডিও বাতিল হলে ২৪ ঘণ্টা সাবমিট বন্ধ থাকে।\n\nঅ্যাডমিন যাচাই করে টাকা Winning ব্যালেন্সে দেন।"},
+   {t:"eFootball ID কেনা-বেচা",ic:"fa-store",c:"#0ea5e9,#2f7bff",go:[["Marketplace খুলুন","fa-store","tab","marketplace"]],a:"Marketplace-এ eFootball ID কেনা-বেচার পোস্ট থাকে।\n• \"Interested\" চাপলে আইডি কেনা হয় না, শুধু অ্যাডমিনকে জানানো হয়\n• অ্যাডমিন নিশ্চিত না করা পর্যন্ত কাউকে টাকা পাঠাবেন না\n• Password, OTP বা recovery code কাউকে দেবেন না\n• আপনার WhatsApp নম্বর পাবলিকে দেখা যায় না, শুধু অ্যাডমিন দেখেন"},
+   {t:"লগইনে সমস্যা",ic:"fa-right-to-bracket",a:"ইন্টারনেট ঠিক আছে কিনা দেখুন। সঠিক ইমেইল ও পাসওয়ার্ড দিন, অথবা Google দিয়ে সাইন ইন করুন। অ্যাপ আপডেট করা থাকলে ভালো।"},
+   {t:"পাসওয়ার্ড ভুলে গেছি",ic:"fa-lock",go:[["পাসওয়ার্ড রিসেট করুন","fa-lock","fn","forgotPassword"]],a:"নিচের বাটন চাপলে ইমেইলে রিসেট লিংক যাবে। ইনবক্সে না পেলে Spam ফোল্ডার দেখুন।"},
+   {t:"ভাষা পরিবর্তন",ic:"fa-language",c:"#2f7bff,#0ea5e9",n:1,go:[["ভাষা বদলান (বাংলা / English)","fa-language","fn","openLanguageModal"]],a:"নিচের বাটন চাপলেই ভাষা বেছে নেওয়ার অপশন খুলবে।"},
+   {t:"থিম ও সাউন্ড",ic:"fa-circle-half-stroke",c:"#334155,#2f7bff",n:1,go:[["থিম বদলান (Day / Night)","fa-moon","fn","etourToggleTheme"],["সাউন্ড চালু / বন্ধ","fa-volume-high","fn","etourToggleSound"]],a:"নিচের বাটন চাপলেই সাথে সাথে বদলে যাবে। আবার চাপলে আগের অবস্থায় ফিরবে।"},
+   {t:"প্রোফাইল এডিট",ic:"fa-user-pen",n:1,go:[["Edit Profile খুলুন","fa-user-pen","sub","edit-profile"]],a:"নাম, ছবি ইত্যাদি Edit Profile পেজ থেকে বদলাতে পারবেন।"},
+   {t:"নোটিফিকেশন আসছে না",ic:"fa-bell",go:[["Notifications দেখুন","fa-bell","sub","notifications"]],a:"ফোনের Settings > Apps > ETOUR > Notifications চালু আছে কিনা দেখুন। অ্যাপে লগইন করা থাকলে নোটিফিকেশন আসবে।"},
+   {t:"হ্যাক / টাকা হারিয়েছে",ic:"fa-shield-halved",c:"#ef4444,#be123c",a:"এটা গুরুতর বিষয়। এখনই আমাদের জানান। ইউজারনেম, Transaction ID আর স্ক্রিনশট সাথে দিন।\n\nঅন্য কাউকে পাসওয়ার্ড বা OTP দেবেন না।"}
+  ];
+  var $=function(i){return document.getElementById(i);};
+  var chat=$('eh-chat'),msgs=$('eh-msgs'),grid=$('eh-grid'),scr=$('eh-scroll'),fade=$('eh-fade'),busy=false;
+
+  function now(){try{return new Date().toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'});}catch(e){var d=new Date();return d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}}
+  function down(){msgs.scrollTop=msgs.scrollHeight;}
+  function run(x){
+    etourChatClose();
+    setTimeout(function(){
+      try{var k=x[2],v=x[3];
+        if(k==='sub')window.navigateSub(v);
+        else if(k==='tab')window.showTab(v);
+        else if(typeof window[v]==='function')window[v]();
+      }catch(e){}
+    },180);
+  }
+  function mkBtn(label,icon,cls,fn){
+    var b=document.createElement('button');b.className='eh-act '+(cls||'');
+    b.innerHTML='<i class="'+(icon.indexOf('fa-brands')===0?icon:'fas '+icon)+'"></i><span></span><i class="fas fa-chevron-right eh-go"></i>';
+    b.querySelector('span').textContent=label;b.onclick=fn;return b;
+  }
+  function bubble(txt,who,acts){
+    var d=document.createElement('div');d.className='eh-b '+who;
+    var p=document.createElement('div');p.className='eh-t';p.textContent=txt;d.appendChild(p);
+    if(acts&&acts.length){
+      var w=document.createElement('div');w.className='eh-acts';
+      acts.forEach(function(x){w.appendChild(mkBtn(x[0],x[1],'',function(){run(x);}));});
+      d.appendChild(w);
+    }
+    var m=document.createElement('div');m.className='eh-time';m.textContent=now()+(who==='me'?' ':'');
+    if(who==='me'){var c=document.createElement('i');c.className='fas fa-check-double';m.appendChild(c);}
+    d.appendChild(m);msgs.appendChild(d);down();return d;
+  }
+  function typing(){var d=document.createElement('div');d.className='eh-b bot eh-typing';d.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(d);down();return d;}
+  function followWA(){
+    var d=document.createElement('div');d.className='eh-b bot';
+    var p=document.createElement('div');p.className='eh-t';p.textContent='সমাধান না হলে আমাদের জানান 👇\n(আপনার নাম, ইমেইল ও সমস্যা আগে থেকেই লেখা থাকবে)';d.appendChild(p);
+    var w=document.createElement('div');w.className='eh-acts';
+    w.appendChild(mkBtn('WhatsApp-এ জানান','fa-brands fa-whatsapp','wa',function(){etourWhatsApp();}));
+    d.appendChild(w);
+    var m=document.createElement('div');m.className='eh-time';m.textContent=now();d.appendChild(m);
+    msgs.appendChild(d);down();
+  }
+  function setBusy(v){busy=v;var cs=grid.querySelectorAll('.eh-chip');for(var i=0;i<cs.length;i++)cs[i].disabled=v;}
+  var lastTopic='';
+  function stBn(s){s=String(s||'');
+    if(/pending/i.test(s))return '⏳ অপেক্ষমাণ';
+    if(/success|approve|paid|complete|done/i.test(s))return '✅ সফল';
+    if(/reject|fail|cancel|declin/i.test(s))return '❌ বাতিল / ব্যর্থ';
+    return s||'—';}
+  function pline(ic,name,t){
+    if(!t)return ic+' '+name+': কোনো রেকর্ড নেই';
+    return ic+' '+name+': ৳'+(t.amount||'?')+(t.method?' ('+t.method+')':'')+'\n   অবস্থা: '+stBn(t.status)+'\n   তারিখ: '+(t.date||'—')+(t.txID?'\n   Trx ID: '+t.txID:'');}
+  function payStatus(){
+    if(typeof window.etourLastPayments!=='function')return Promise.resolve({a:'এখন দেখা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।'});
+    return window.etourLastPayments().then(function(r){
+      if(!r.login)return {a:'আগে লগইন করুন, তারপর আপনার পেমেন্টের অবস্থা দেখা যাবে।'};
+      var txt=pline('💰','শেষ Add Money',r.deposit)+'\n\n'+pline('💸','শেষ Withdraw',r.withdraw),hint='';
+      if(r.withdraw&&/pending/i.test(String(r.withdraw.status)))hint+='\n\nউইথড্র অ্যাডমিন যাচাই করে পাঠান, কিছুক্ষণ অপেক্ষা করুন।';
+      if(!r.deposit)hint+='\n\nকোনো সফল Add Money রেকর্ড নেই। Send Money ঠিকভাবে হয়েছে কিনা আর Transaction ID সঠিক ছিল কিনা দেখুন।';
+      return {a:txt+hint,go:[["পুরো Transaction History","fa-clock-rotate-left","sub","history"]]};
+    });
+  }
+  function ask(f){
+    if(busy)return;setBusy(true);lastTopic=f.t;
+    bubble(f.t,'me');
+    setTimeout(function(){
+      var tp=typing();
+      var done=function(r){
+        tp.remove();bubble(r.a,'bot',r.go);
+        if(f.n){setBusy(false);}
+        else{setTimeout(function(){followWA();setBusy(false);},500);}
+      };
+      if(f.dyn){
+        var t0=Date.now();
+        Promise.resolve().then(f.dyn).then(function(r){setTimeout(function(){done(r);},Math.max(0,900-(Date.now()-t0)));})
+          .catch(function(){done({a:'এখন দেখা যাচ্ছে না। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'});});
+      }else setTimeout(function(){done(f);},900);
+    },350);
+  }
+  FAQ.forEach(function(f,i){
+    var b=document.createElement('button');b.className='eh-chip';b.style.animationDelay=(i*30)+'ms';
+    b.innerHTML='<i class="fas '+f.ic+'"'+(f.c?' style="background:linear-gradient(135deg,'+f.c+')"':'')+'></i><span>'+f.t+'</span>';
+    b.onclick=function(){ask(f);};grid.appendChild(b);
+  });
+  bubble('আসসালামু আলাইকুম 👋\nআমি ETOUR সাপোর্ট। আপনার কী সমস্যা হচ্ছে? নিচের অপশন থেকে একটি বেছে নিন।','bot');
+
+  function hint(){fade.classList.toggle('on',scr.scrollTop+scr.clientHeight<scr.scrollHeight-12);}
+  scr.addEventListener('scroll',hint);
+
+  // ব্যাক বাটন: অ্যাপের নিজের popstate হ্যান্ডলার ".eh-modal.active" খুঁজে বন্ধ করে।
+  // হোম-এ (নিচে কোনো history না থাকলে) অ্যাপ যেন বন্ধ না হয়, তাই একটা entry জমাই।
+  function guard(){
+    try{var s=history.state;
+      if(!(s&&typeof s.__i==='number'&&s.__i>0)) history.pushState(s?Object.assign({},s):{pageType:'tab',tab:'home'},'',location.hash);
+    }catch(e){}
+  }
+  window.etourChatOpen=function(){guard();chat.classList.add('active');setTimeout(function(){hint();down();},60);};
+  window.etourChatClose=function(){chat.classList.remove('active');};
+  function waText(){
+    var u=null;try{u=window.etourGetUser&&window.etourGetUser();}catch(e){}
+    var L=['আসসালামু আলাইকুম, আমি ETOUR অ্যাপের ইউজার।'];
+    if(u){L.push('নাম: '+(u.displayName||'—'));L.push('ইমেইল: '+(u.email||'—'));L.push('ইউজার ID: '+u.uid);}
+    L.push('সমস্যা: '+(lastTopic||'সাধারণ সাহায্য'));
+    L.push('বিস্তারিত: ');
+    return L.join('\n');
+  }
+  window.etourWhatsApp=function(){
+    try{
+      var link='';try{link=window.etourGetSupportLink?window.etourGetSupportLink():'';}catch(e){}
+      if(link){
+        try{
+          var u=new URL(link);
+          if(/^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)$/i.test(u.hostname)){
+            u.searchParams.set('text',waText());
+            if(window.openSafeLink)window.openSafeLink(u.href);else window.open(u.href,'_blank');
+            return;
+          }
+        }catch(e){}
+      }
+      var before=document.body.classList.contains('sub-page');
+      if(typeof window.openSupport==='function')window.openSupport();
+      setTimeout(function(){if(!before&&document.body.classList.contains('sub-page'))etourChatClose();},400);
+    }catch(e){}
+  };
+  window.etourTelegram=function(){try{window.openSafeLink?window.openSafeLink(TG_LINK):window.open(TG_LINK,'_blank');}catch(e){}};
+
+  // ===== অর্জন পেজ =====
+  var holder=$('profile-achievements'),home=holder&&holder.parentNode,body=$('ach-body'),ach=$('ach-overlay');
+  function count(){
+    if(!holder)return;
+    var all=holder.querySelectorAll('.achievement-card'),un=holder.querySelectorAll('.achievement-card:not(.locked)');
+    var a=$('ach-count'),p=$('ach-pill');
+    if(a)a.textContent=all.length?(un.length+' / '+all.length+' আনলকড'):'দেখতে চাপুন';
+    if(p)p.textContent=all.length?(un.length+'/'+all.length):'';
+  }
+  function giveBack(){if(home&&holder&&holder.parentNode!==home){home.appendChild(holder);holder.style.display='none';}}
+  if(holder){
+    new MutationObserver(count).observe(holder,{childList:true,subtree:true});count();
+    new MutationObserver(function(){if(!ach.classList.contains('active'))giveBack();}).observe(ach,{attributes:true,attributeFilter:['class']});
+  }
+  window.etourOpenAch=function(){if(!holder)return;guard();body.appendChild(holder);holder.style.display='grid';holder.style.gap='10px';count();ach.classList.add('active');body.scrollTop=0;};
+  window.etourCloseAch=function(){ach.classList.remove('active');};
 })();
 </script>
 
-
-<style id="etour-feature-polish">
-/* ETOUR tournament polish: live pulse, podium, nav motion and prize progress */
+<style id="etour-restored-polish">
+/* Restored from the ETOUR update: LIVE pulse, podium, nav bounce and tournament progress. */
 .tsp-live{display:inline-flex!important;align-items:center;gap:6px}
-.tsp-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.65);animation:etLivePulse 1.25s infinite}
+.tsp-live::before{box-shadow:0 0 0 0 rgba(239,68,68,.55);animation:etLivePulse 1.25s infinite}
 @keyframes etLivePulse{70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.lb-item.top1 .lb-rank,.lb-rank.top1{color:#b77905!important;text-shadow:0 1px 0 #fff}
+.lb-item.top2 .lb-rank,.lb-rank.top2{color:#64748b!important}
+.lb-item.top3 .lb-rank,.lb-rank.top3{color:#a45a22!important}
 .tab-item:active .tab-icon-box{animation:etTabBounce .42s ease}
 @keyframes etTabBounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.12)}65%{transform:translateY(1px) scale(.96)}}
-.lb-item.top1,.lb-item.top2,.lb-item.top3{position:relative;overflow:hidden}
-.lb-item.top1 .lb-rank{color:#b77905!important;text-shadow:0 1px 0 #fff}
-.lb-item.top2 .lb-rank{color:#64748b!important}
-.lb-item.top3 .lb-rank{color:#a45a22!important}
 .et-prize-progress{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(110deg,rgba(47,123,255,.07),rgba(255,194,26,.10));border:1px solid rgba(47,123,255,.12)}
 .et-prize-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--text-mid);margin-bottom:7px}
 .et-prize-head b{color:#d69b00;font-variant-numeric:tabular-nums}
 .et-prize-track{height:7px;border-radius:99px;background:rgba(148,163,184,.22);overflow:hidden}
 .et-prize-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f7bff,#22b8f0,#ffc21a);transition:width .8s cubic-bezier(.16,1,.3,1)}
 body.etour-night .et-prize-progress{background:linear-gradient(110deg,rgba(47,123,255,.13),rgba(255,194,26,.08));border-color:rgba(148,163,184,.16)}
-@media(prefers-reduced-motion:reduce){.tsp-live::before,.tab-item:active .tab-icon-box{animation:none!important}.et-prize-track i{transition:none}}
+@media(prefers-reduced-motion:reduce){#app-splash *,.tsp-live::before,.tab-item:active .tab-icon-box{animation:none!important}.et-prize-track i{transition:none}}
 </style>
-<script id="etour-feature-polish-js">
+<script id="etour-restored-haptics">
 (function(){
-  // Native haptic helper already respects the user's sound/haptic preference;
-  // add a small, safe fallback for buttons that are not covered by existing handlers.
   document.addEventListener('click',function(e){
     var target=e.target&&e.target.closest?e.target.closest('button,.tab-item,.quick-action-card,.menu-item'):null;
     if(!target)return;
-    if(typeof window.etourBuzz==='function')window.etourBuzz(10);
+    try{if(typeof window.etourBuzz==='function')window.etourBuzz(10);}catch(_e){}
   },{passive:true});
-  // Refresh prize progress whenever tournament cards are re-rendered by Firebase.
-  // The card markup computes its own percentage from currentPlayers/maxPlayers.
 })();
 </script>
 

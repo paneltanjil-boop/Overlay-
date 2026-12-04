@@ -1,15 +1,29 @@
-ETOUR UI + SPLASH UPDATE
+ETOUR User App — Feature Restore + Splash Update
 
-এই ZIP-এ:
-- Offline-safe built-in SVG splash logo, single progress bar, smooth hide animation এবং navy system splash theme রাখা হয়েছে।
-- Navy / electric blue / cyan / gold palette রাখা হয়েছে।
-- Tournament card-এ player participation অনুযায়ী Prize Pool Progress bar যোগ করা হয়েছে।
-- LIVE badge pulse, bottom tab press bounce এবং leaderboard podium color polish যোগ করা হয়েছে।
-- আগের কোডে আগে থেকেই থাকা feature-গুলো অক্ষত রাখা হয়েছে: top-3 medal labels, success popup confetti, shimmer skeleton loader, day/night toggle, wallet count-up, daily login streak/reward toast এবং haptic helper।
-- GitHub Actions workflow এখন Android resource folder-এ colors.xml, themes.xml, Android 12+ themes এবং launcher icon কপি করে।
-- Firebase login, wallet, tournament join, leaderboard data source, room access ও database paths ইচ্ছাকৃতভাবে পরিবর্তন করা হয়নি।
+এই আপডেটটি আপনার আপলোড করা Overlay--main (9).zip-কে ভিত্তি করে তৈরি। আগের কাজের সময় বাদ পড়ে যাওয়া মূল User App feature-গুলো এই build-এ অক্ষত রাখা হয়েছে।
 
-গুরুত্বপূর্ণ:
-- GitHub repository root-এ এই ZIP-এর Overlay--main ফোল্ডারের ভেতরের সব ফাইল replace/upload করুন।
-- GitHub Actions > Build APK চালিয়ে build result দেখুন।
-- এই পরিবেশে Gradle/Android SDK build চালানো সম্ভব হয়নি; তাই APK compile/install হয়েছে বলে দাবি করা হচ্ছে না।
+রাখা/পুনরুদ্ধার করা ফিচার:
+- Daily Login Streak, Daily Missions ও XP reward
+- Profile Achievements, Badge Showcase, Player ID Card
+- Player profile statistics, match history ও profile photo upload flow
+- XP Leaderboard এবং completed match/tournament ভিত্তিক progress
+- My Matches, bracket match list এবং match-room access UI
+- Joined player-এর UID-ভিত্তিক private_match_access read flow
+- eFootball ID Buy & Sell marketplace, admin offer response flow ও seller dashboard
+- Day/Night theme, Bangla/English language controls, sound/haptic controls
+- Top bar, notifications/update indicators, wallet/history এবং বিদ্যমান Firebase paths
+- Native Google sign-in, APK download/update bridge এবং floating Room ID/Password overlay
+
+নতুন visual/build update:
+- Offline-safe built-in splash logo, single progress bar, animated rings/grid এবং smooth fade + zoom
+- Navy / electric-blue / cyan / gold brand palette
+- Tournament player-progress bar, LIVE pulse, top-3 leaderboard rank polish ও tab press animation
+- Theme.Etour, colors.xml এবং Android 12+ system splash resource Build workflow-তে সঠিক res ফোল্ডারে কপি হয়
+- Overlay Copy button নীল করা হয়েছে
+
+Build settings: versionCode 6 / versionName 1.2.3 অপরিবর্তিত রাখা হয়েছে।
+
+গুরুত্বপূর্ণ সীমাবদ্ধতা:
+- এই ZIP-এ User App আছে; আলাদা Admin App source ZIP দেওয়া হয়নি। তাই Admin App-এর UI/logic এখানে পরিবর্তন করা হয়নি।
+- Firebase Database Rules ZIP-এ নেই। Private data access-এর নিরাপত্তা Firebase Rules দিয়েও enforce করতে হবে; client code একা যথেষ্ট নয়।
+- এই পরিবেশে Android SDK/Gradle দিয়ে APK build বা ফোনে install test চালানো যায়নি। GitHub Actions > Build APK চালিয়ে ফলাফল যাচাই করুন।
