@@ -4,7 +4,7 @@
         <item name="android:windowBackground">@color/etour_bg</item>
         <item name="android:statusBarColor">@color/etour_bg</item>
         <item name="android:navigationBarColor">@color/etour_bg</item>
-        <item name="android:windowSplashScreenBackground">@color/etour_bg</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
     </style>
 </resources>

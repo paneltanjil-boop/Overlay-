@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="etour_bg">#060D1C</color>
+    <color name="etour_primary">#2F7BFF</color>
+    <color name="etour_cyan">#22B8F0</color>
+    <color name="etour_gold">#FFC21A</color>
+</resources>

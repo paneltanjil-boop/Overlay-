@@ -49,6 +49,12 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.statusBarColor = android.graphics.Color.parseColor("#060D1C")
+        window.navigationBarColor = android.graphics.Color.parseColor("#060D1C")
+        if (Build.VERSION.SDK_INT >= 29) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
         web = WebView(this)
         web.layoutParams = ViewGroup.LayoutParams(-1, -1)
         web.setBackgroundColor(android.graphics.Color.parseColor("#060D1C")) // splash এর আগে সাদা ঝলক বন্ধ
