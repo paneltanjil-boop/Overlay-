@@ -145,7 +145,7 @@ class OverlayService : Service() {
         }, LinearLayout.LayoutParams(0, -2, 1f))
         if (value.isNotBlank()) l.addView(Button(this).apply {
             text = "Copy"; textSize = 11f; setTextColor(Color.WHITE); isAllCaps = false
-            background = bg(Color.parseColor("#4F46E5"), dp(9)); setPadding(dp(10), 0, dp(10), 0)
+            background = bg(Color.parseColor("#1D5FE0"), dp(9)); setPadding(dp(10), 0, dp(10), 0)
             setOnClickListener { copy(value) }
         }, LinearLayout.LayoutParams(-2, dp(34)))
         return l
