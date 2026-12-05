@@ -14,6 +14,8 @@ import android.widget.Toast
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.graphics.Color
+import android.view.View
 import android.view.ViewGroup
 import android.webkit.*
 import org.json.JSONObject
@@ -116,7 +118,15 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         web = WebView(this)
         web.layoutParams = ViewGroup.LayoutParams(-1, -1)
+        // 60fps: GPU layer, no white flash, no overscroll glow/scrollbars
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.parseColor("#060D1C")))
+        web.setBackgroundColor(Color.parseColor("#060D1C"))
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        web.overScrollMode = View.OVER_SCROLL_NEVER
+        web.isVerticalScrollBarEnabled = false
+        web.isHorizontalScrollBarEnabled = false
         setContentView(web)
+        requestSmoothDisplay()
 
         val s = web.settings
         s.javaScriptEnabled = true
@@ -124,6 +134,7 @@ class MainActivity : Activity() {
         s.mediaPlaybackRequiresUserGesture = false
         s.setSupportMultipleWindows(true)
         s.javaScriptCanOpenWindowsAutomatically = true
+        s.cacheMode = WebSettings.LOAD_DEFAULT
 
         val loader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -175,6 +186,23 @@ class MainActivity : Activity() {
 
         if (savedInstanceState == null) web.loadUrl("https://appassets.androidplatform.net/assets/index.html")
         else web.restoreState(savedInstanceState)
+    }
+
+    // Ask the display for its highest refresh-rate mode (same resolution) so the UI never drops below 60Hz
+    @Suppress("DEPRECATION")
+    private fun requestSmoothDisplay() {
+        try {
+            val d = windowManager.defaultDisplay
+            val cur = d.mode
+            val best = d.supportedModes
+                .filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
+                .maxByOrNull { it.refreshRate } ?: return
+            if (best.refreshRate > cur.refreshRate + 1f) {
+                val lp = window.attributes
+                lp.preferredDisplayModeId = best.modeId
+                window.attributes = lp
+            }
+        } catch (_: Throwable) {}
     }
 
     private inner class UpdateBridge {
