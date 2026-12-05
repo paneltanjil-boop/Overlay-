@@ -21,6 +21,7 @@ jobs:
           mv debug.keystore app/
           mkdir -p app/src/main/res/drawable app/src/main/res/values app/src/main/res/values-v31
           mv icon.png app/src/main/res/drawable/ic_launcher.png
+          mv splash_icon.png app/src/main/res/drawable/splash_icon.png
           cp colors.xml app/src/main/res/values/colors.xml
           cp themes.xml app/src/main/res/values/themes.xml
           cp themes-v31.xml app/src/main/res/values-v31/themes.xml
