@@ -2036,7 +2036,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="auth-help-chip click-btn" onclick="window.openVideo('forgotPassword')"><i class="fas fa-circle-play"></i> পাসওয়ার্ড ভুলে গেলে?</button>
             </div>
 
-            <div class="auth-footer-link">
+            <div class="et-trust"><i class="fas fa-shield-halved"></i><div><b>সুরক্ষিত লগইন</b><span>আপনার পাসওয়ার্ড Google Firebase Authentication-এ নিরাপদে থাকে, ETOUR টিম তা দেখতে পায় না। আমরা কখনো পাসওয়ার্ড বা OTP চাইব না।</span></div></div><div class="auth-footer-link">
                 নতুন ব্যবহারকারী? <span onclick="window.toggleAuthMode('register')">অ্যাকাউন্ট খুলুন</span>
             </div>
         </div>
@@ -2072,7 +2072,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             </div>
             <button type="button" class="auth-black-btn" onclick="window.emailRegister()">অ্যাকাউন্ট তৈরি করুন</button>
 
-            <div class="auth-footer-link">
+            <div class="et-trust"><i class="fas fa-shield-halved"></i><div><b>সুরক্ষিত লগইন</b><span>আপনার পাসওয়ার্ড Google Firebase Authentication-এ নিরাপদে থাকে, ETOUR টিম তা দেখতে পায় না। আমরা কখনো পাসওয়ার্ড বা OTP চাইব না।</span></div></div><div class="auth-footer-link">
                 আগে থেকেই অ্যাকাউন্ট আছে? <span onclick="window.toggleAuthMode('login')">লগইন করুন</span>
             </div>
         </div>
@@ -2226,13 +2226,13 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 
                 <div id="profile-achievements" style="display:none;gap:10px;"><div class="empty-msg">Achievements will appear here</div></div>
             </div>
-            <button type="button" class="profile-share-btn" onclick="window.shareEtourPlayerCard(true)"><i class="fas fa-share-alt"></i> Share My Player Card</button>
+            
             <div class="profile-match-history"><div class="pmh-head"><b><i class="fas fa-history" style="color:var(--primary)"></i> Completed Match History</b><span id="profile-match-history-count" class="pmh-count">0 matches</span></div><div id="profile-match-history-list"><div class="empty-msg">Completed matches will appear here</div></div></div>
 
             <div class="pf-sec">অ্যাকাউন্ট</div>
 <div class="menu-list"><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('wallet')"><div class="menu-icon"><i class="fas fa-wallet"></i></div><span>My Wallet</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('edit-profile')"><div class="menu-icon"><i class="fas fa-user-edit"></i></div><span>Edit Profile</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('history')"><div class="menu-icon"><i class="fas fa-history"></i></div><span>All Transactions</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('notifications')"><div class="menu-icon"><i class="fas fa-bell"></i></div><span>Notifications</span><span id="menu-notif-badge">0</span><i class="fas fa-chevron-right"></i></div></div>
 <div class="pf-sec">আরও</div>
-<div class="menu-list"><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('leaderboard')"><div class="menu-icon"><i class="fas fa-trophy"></i></div><span>Leaderboard</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('rules')"><div class="menu-icon"><i class="fas fa-list-ul"></i></div><span>Tournament Rules</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('support')"><div class="menu-icon"><i class="fas fa-headset"></i></div><span>Player Support</span><i class="fas fa-chevron-right"></i></div></div>
+<div class="menu-list"><div class="menu-item" role="button" tabindex="0" onclick="window.etourTrust()"><div class="menu-icon"><i class="fas fa-shield-halved"></i></div><span>নিরাপত্তা ও বিশ্বাস</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('leaderboard')"><div class="menu-icon"><i class="fas fa-trophy"></i></div><span>Leaderboard</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('rules')"><div class="menu-icon"><i class="fas fa-list-ul"></i></div><span>Tournament Rules</span><i class="fas fa-chevron-right"></i></div><div class="menu-item" role="button" tabindex="0" onclick="window.navigateSub('support')"><div class="menu-icon"><i class="fas fa-headset"></i></div><span>Player Support</span><i class="fas fa-chevron-right"></i></div></div>
 </div>
 <div id="pf-pane-settings" style="display:none;">
             <div class="menu-list">
@@ -2363,7 +2363,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="wa-btn add" onclick="window.navigateSub('add-money')"><i class="fas fa-plus-circle"></i> Add Money</button>
                 <button type="button" class="wa-btn withdraw" onclick="window.navigateSub('withdraw')"><i class="fas fa-money-bill-wave"></i> Withdraw</button>
             </div>
-            <div class="wallet-section-title"><i class="fas fa-bolt" style="color:#ffc21a;"></i> Quick Actions</div>
+            <div class="et-trust-list"><div class="et-tl-h"><i class="fas fa-shield-halved"></i> আপনার টাকার নিরাপত্তা</div><ul><li>প্রতিটি ডিপোজিট ও উইথড্র আপনার লেনদেন ইতিহাসে রেকর্ড থাকে।</li><li>একই Transaction ID দ্বিতীয়বার ব্যবহার করা যায় না।</li><li>উইথড্রের আগে নম্বর ও পরিমাণ দেখিয়ে আপনার নিশ্চিতকরণ নেওয়া হয়।</li><li>সমস্যা হলে Support থেকে টিকিট খুলুন।</li></ul></div><div class="wallet-section-title"><i class="fas fa-bolt" style="color:#ffc21a;"></i> Quick Actions</div>
             <div class="quick-action-card" onclick="window.navigateSub('history')">
                 <div class="qa-info">
                     <div class="qa-icon"><i class="fas fa-chart-line"></i></div>
@@ -2742,7 +2742,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             <div class="xp-track"><span id="pp-xp-bar" style="width:0%"></span></div>
             <div class="pp-badges-title">ব্যাজসমূহ</div>
             <div class="pp-badges" id="pp-badges"></div>
-            <button type="button" class="pp-share-btn" onclick="window.shareEtourPlayerCard()"><i class="fas fa-share-alt"></i> Share Player Card</button>
+            
         </div>
     </div>
 
@@ -2966,6 +2966,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     var gestured = false;
     function buzz(p) { if (gestured && hapticOn && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
     window.etourSound = play; window.etourBuzz = buzz;
+ window.etourSoundOn = function () { return soundOn; };
 
     // ---------- সেটিং ----------
     function paint() {
@@ -5807,10 +5808,10 @@ if(target) target.classList.add('active');
         const fee = Number(currentEntryFee) || 0;
         const slotRef = ref(db, `tournaments/${tid}/currentPlayers`);
 
-        if(fee > 0) {
-            const jc = await Swal.fire({
+        {
+ const jc = await Swal.fire({
                 icon:'question', title:'Confirm Join / জয়েন নিশ্চিত করুন',
-                html:`<div class="v4-confirm"><div><span>Entry Fee / এন্ট্রি ফি</span><b>৳${fee}</b></div><div><span>WhatsApp</span><b>${esc(whatsapp)}</b></div></div><div class="v4-note warn" style="margin-top:12px;text-align:left"><i class="fas fa-triangle-exclamation"></i><div>Fee will be deducted from your wallet. Room ID &amp; Password will be sent to this WhatsApp number.<br>ওয়ালেট থেকে ফি কাটা হবে। এই WhatsApp নম্বরেই Room ID ও Password যাবে।</div></div>`,
+                html:`<div class="v4-confirm"><div><span>Entry Fee / এন্ট্রি ফি</span><b>৳${fee}</b></div><div><span>WhatsApp</span><b>${esc(whatsapp)}</b></div></div><div class="v4-note warn" style="margin-top:12px;text-align:left"><i class="fas fa-triangle-exclamation"></i><div>${fee>0?"Fee will be deducted from your wallet. ":""}Room ID &amp; Password will be sent to this WhatsApp number.<br>${fee>0?"ওয়ালেট থেকে ফি কাটা হবে। ":""}এই WhatsApp নম্বরেই Room ID ও Password যাবে।</div></div>`,
                 showCancelButton:true, confirmButtonText:'Yes, Join / হ্যাঁ, জয়েন', cancelButtonText:'Cancel / বাতিল'
             });
             if(!jc.isConfirmed) return;
@@ -7530,7 +7531,8 @@ window.pfSwitch=function(t){
     let audioCtx = null;
     let lastClickSoundAt = 0;
     function softButtonSound() {
-        const now = Date.now();
+        if (window.etourSoundOn && !window.etourSoundOn()) return; /* সাউন্ড Off থাকলে একদম চুপ */
+ const now = Date.now();
         if (now - lastClickSoundAt < 55) return;
         lastClickSoundAt = now;
         try {
@@ -7549,7 +7551,7 @@ window.pfSwitch=function(t){
             filter.frequency.value = 1400;
             // Extremely quiet and brief: audible mainly on the user's own device.
             gain.gain.setValueAtTime(0.0001, start);
-            gain.gain.exponentialRampToValueAtTime(0.018, start + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.05, start + 0.006);
             gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.065);
             osc.connect(filter);
             filter.connect(gain);
@@ -8056,7 +8058,7 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
                 <div id="daily-missions-list"></div>
                 <small style="display:block;margin-top:8px;color:var(--text-muted);font-size:11px;">প্রতিটি মিশন দিনে একবার সম্পন্ন করে ১০টি non-cash XP পাবেন।</small>
             </div>
-            <div class="featured-badge-box"><div class="fb-head"><i class="fas fa-star" style="color:#d97706"></i> Featured Badge</div><div id="featured-badge-current" class="fb-current">আপনার প্রোফাইলে দেখানোর জন্য একটি আনলকড ব্যাজ বেছে নিন।</div><select id="featured-badge-select" aria-label="Choose featured badge"><option value="">ব্যাজ নির্বাচন করুন</option></select><button type="button" onclick="window.saveFeaturedBadge()"><i class="fas fa-check"></i> Save Featured Badge</button></div>
+            
             <div class="ach-sec"><i class="fas fa-medal"></i> ব্যাজ ও অর্জন</div></div>
 </div>
 
@@ -8339,5 +8341,60 @@ a,button,[onclick],.tab-item,.btn{touch-action:manipulation}
 .tab-item span,.tb-quick-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .stat-box-mini .lbl{white-space:normal;line-height:1.25}
 </style>
+
+<style id="etour-trust-css">
+.et-trust{display:flex;gap:11px;align-items:flex-start;margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.3);text-align:left}
+.et-trust>i{color:#059669;font-size:20px;margin-top:2px}
+.et-trust b{display:block;font-size:14px;color:var(--text,#0f172a);margin-bottom:2px}
+.et-trust span{display:block;font-size:12px;line-height:1.55;color:var(--text-muted,#64748b)}
+.et-trust-list{margin:14px 0;padding:14px 16px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);color:var(--text,#0f172a)}
+.et-tl-h{font-weight:900;font-size:14px;margin-bottom:8px}.et-tl-h i{color:#059669;margin-right:6px}
+.et-trust-list ul{margin:0;padding-left:18px}.et-trust-list li{font-size:13px;line-height:1.6;margin:4px 0;color:var(--text-muted,#475569)}
+.tb-icon.muted::before,#tb-sound.muted i::after,#tb-sound.muted i:after{display:none!important}
+.et-tm li{margin:7px 0;font-size:14px;line-height:1.55}
+.auth-bottom-card .et-trust b,#login-container .et-trust b,#register-container .et-trust b{color:#f1f5f9}
+.auth-bottom-card .et-trust span,#login-container .et-trust span,#register-container .et-trust span{color:#cbd5e1}
+.auth-bottom-card .et-trust>i,#login-container .et-trust>i,#register-container .et-trust>i{color:#34d399}
+</style>
+<script id="etour-confirm-js">
+(function(){
+ function V(i){var e=document.getElementById(i);return e?String(e.value||'').trim():''}
+ function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function row(a,b){return '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px"><span style="color:#64748b">'+a+'</span><b>'+esc(b)+'</b></div>'}
+ var busy=false;
+ function ask(title,html){
+  if(typeof Swal==='undefined') return Promise.resolve(window.confirm(title));
+  return Swal.fire({icon:'question',title:title,html:html||'',showCancelButton:true,confirmButtonText:'হ্যাঁ, নিশ্চিত',cancelButtonText:'না, ফিরে যাই',confirmButtonColor:'#2f7bff',cancelButtonColor:'#94a3b8'}).then(function(r){return !!r.isConfirmed});
+ }
+ function visTrx(){var l=document.querySelectorAll('input[id^="trx-"]');for(var i=0;i<l.length;i++){if(l[i].offsetParent!==null) return String(l[i].value||'').replace(/\s+/g,'');}return '';}
+ var G={
+  triggerVerify:{ok:function(){return !!visTrx()},t:'ডিপোজিট যাচাই করবেন?',h:function(){return '<div>'+row('Transaction ID',visTrx())+'</div><p style="margin-top:10px;font-size:13px;color:#64748b">আইডিটি SMS-এর সাথে মিলিয়ে নিন।</p>'}},
+  submitMatchResult:{ok:function(){return V('my-score')!==''&&V('opp-score')!==''},t:'ফলাফল জমা দেবেন?',h:function(){return '<div>'+row('আপনার স্কোর',V('my-score'))+row('প্রতিপক্ষের স্কোর',V('opp-score'))+'</div><p style="margin-top:10px;font-size:13px;color:#64748b">স্কোর ঠিক আছে কিনা দেখে নিন।</p>'}},
+  submitVideoEarn:{ok:function(){return !!V('ve-link')},t:'ভিডিও জমা দেবেন?',h:function(){return '<div>'+row('ভিডিও লিংক',V('ve-link').slice(0,60))+'</div>'}},
+  saveProfile:{ok:function(){return !!V('ep-username')},t:'প্রোফাইল সেভ করবেন?',h:function(){return V('ep-pass-new')?'<p style="font-size:14px">আপনার <b>পাসওয়ার্ডও</b> পরিবর্তন হবে।</p>':'<p style="font-size:14px">আপনার তথ্য আপডেট হবে।</p>'}},
+  submitSupportTicket:{ok:function(){return V('support-subject').length>=3&&V('support-message').length>=8},t:'সাপোর্ট টিকিট পাঠাবেন?',h:function(){return '<div>'+row('বিষয়',V('support-subject').slice(0,50))+'</div>'}},
+  marketplaceInterest:{ok:function(){return true},t:'আগ্রহ জানাবেন?',h:function(){return '<p style="font-size:14px">আপনার আগ্রহ অ্যাডমিনের কাছে পাঠানো হবে।</p>'}}
+ };
+ function wrap(n){
+  var o=window[n]; if(typeof o!=='function'||o.__etG) return false;
+  var w=function(){
+   var self=this,a=arguments,c=G[n];
+   var go=false; try{go=c.ok.apply(null,a)}catch(e){}
+   if(!go) return o.apply(self,a);     /* তথ্য অসম্পূর্ণ হলে আগের মতোই ভুলের বার্তা দেখাবে */
+   if(busy) return;
+   busy=true;
+   return ask(c.t,c.h.apply(null,a)).then(function(yes){busy=false; if(yes) return o.apply(self,a);},function(){busy=false;});
+  };
+  w.__etG=true; window[n]=w; return true;
+ }
+ function install(){var left=0;Object.keys(G).forEach(function(n){if(!wrap(n)) left++});return left===0}
+ var tries=0;(function loop(){ if(install()||++tries>40) return; setTimeout(loop,500); })();
+ window.addEventListener('load',install);
+ window.etourTrust=function(){
+  var h='<ul class="et-tm" style="text-align:left;padding-left:20px;margin:0"><li>পাসওয়ার্ড Google Firebase Authentication-এ নিরাপদে থাকে, ETOUR টিম তা দেখতে পায় না।</li><li>ডিপোজিট ও উইথড্র আপনার লেনদেন ইতিহাসে রেকর্ড থাকে।</li><li>একই Transaction ID দ্বিতীয়বার ব্যবহার করা যায় না।</li><li>জয়েন, উইথড্র ও ফলাফল জমার আগে আপনার নিশ্চিতকরণ নেওয়া হয়।</li><li>Room ID ও Password শুধু জয়েন করা প্লেয়ারকে দেখানো হয়।</li><li>ETOUR টিম কখনো আপনার পাসওয়ার্ড বা OTP চাইবে না। কেউ চাইলে দেবেন না।</li><li>সমস্যায় পড়লে অ্যাপের Support থেকে টিকিট খুলুন।</li></ul>';
+  if(typeof Swal!=='undefined') Swal.fire({icon:'info',title:'নিরাপত্তা ও বিশ্বাস',html:h,confirmButtonText:'বুঝেছি',confirmButtonColor:'#2f7bff'}); else alert('নিরাপত্তা ও বিশ্বাস: পাসওয়ার্ড সুরক্ষিত, লেনদেন রেকর্ড থাকে, ETOUR কখনো OTP চায় না।');
+ };
+})();
+</script>
 </body>
 </html>
