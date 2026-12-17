@@ -1,0 +1,292 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "categories": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "app_settings": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "tournaments": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "brackets": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "match_results": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "match_submissions": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "match_participants": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "tournament_private": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$tid": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "private_match_access": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$tid": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "dispute_messages": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$key": {
+        ".read": "auth != null && (root.child('match_results').child($key).child('player1Id').val() === auth.uid || root.child('match_results').child($key).child('player2Id').val() === auth.uid)",
+        "$mid": {
+          ".write": "auth != null && (root.child('match_results').child($key).child('player1Id').val() === auth.uid || root.child('match_results').child($key).child('player2Id').val() === auth.uid) && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('role').val() === 'player'",
+          ".validate": "$mid.matches(/^[-_A-Za-z0-9]{1,64}$/) && newData.hasChildren(['uid','role','time'])",
+          "uid": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "role": {
+            ".validate": "newData.val() === 'player'"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "img": {
+            ".validate": "newData.isString() && newData.val().length < 450000"
+          },
+          "time": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+    "users": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('deposit').val() === 0 && newData.child('winning').val() === 0 && !newData.child('banned').exists() && !newData.child('bonusXp').exists() && !newData.child('creditedTx').exists() && !newData.child('joinedTournaments').exists() && !newData.child('streakCount').exists()",
+        "username": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+        },
+        "phone": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "email": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "googleEmail": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "loginMethod": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === $uid"
+        },
+        "avatarData": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length < 150000"
+        },
+        "featuredBadge": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || (newData.isString() && newData.val().length <= 40)"
+        },
+        "tg_joined": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isBoolean()"
+        },
+        "yt_joined": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isBoolean()"
+        },
+        "tg_joined_link": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "yt_joined_link": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "createdAt": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists()"
+        },
+        "deposit": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.val() === 0"
+        },
+        "winning": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.val() === 0"
+        }
+      }
+    },
+    "player_stats": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('tournaments').val() === 0 && newData.child('matches').val() === 0 && newData.child('wins').val() === 0 && newData.child('losses').val() === 0 && newData.child('goalsScored').val() === 0 && newData.child('goalsConceded').val() === 0 && newData.child('totalWinning').val() === 0 && !newData.child('bonusXp').exists()",
+        "username": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        }
+      }
+    },
+    "transactions": {
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "notifications": {
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$nid": {
+          "read": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    },
+    "admin_notifications": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "withdraw_requests": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "XNXANIKPAY": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".indexOn": [
+        "txid"
+      ]
+    },
+    "Auto Pay": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "video_links": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "video_stats": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "video_submissions": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "support_tickets": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$tid": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'open'",
+          "subject": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "message": {
+            ".validate": "newData.isString() && newData.val().length <= 2000"
+          },
+          "status": {
+            ".validate": "newData.val() === 'open'"
+          },
+          ".validate": "$tid.matches(/^[-_A-Za-z0-9]{1,64}$/)"
+        }
+      }
+    },
+    "id_marketplace": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "listings": {
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('sellerUid').val() === auth.uid && newData.child('status').val() === 'pending' && !newData.child('adminOffer').exists() && !newData.child('deal').exists()",
+          ".validate": "$id.matches(/^[-_A-Za-z0-9]{1,64}$/)"
+        }
+      },
+      "public_listings": {
+        ".read": "auth != null",
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('status').val() === 'pending' && root.child('id_marketplace').child('listings').child($id).child('sellerUid').val() === auth.uid && !newData.child('sellerPayout').exists() && !newData.child('adminCommission').exists()",
+          ".validate": "$id.matches(/^[-_A-Za-z0-9]{1,64}$/)"
+        }
+      },
+      "seller_views": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending' && !newData.child('adminOffer').exists()",
+            ".validate": "$id.matches(/^[-_A-Za-z0-9]{1,64}$/)"
+          }
+        }
+      },
+      "interests": {
+        "$lid": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('buyerUid').val() === auth.uid && newData.child('status').val() === 'new'",
+            ".validate": "true"
+          },
+          ".validate": "$lid.matches(/^[-_A-Za-z0-9]{1,64}$/)"
+        }
+      }
+    },
+    "admin_audit": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "devices": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "banned_devices": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "user_devices": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    }
+  }
+}

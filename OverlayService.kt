@@ -160,7 +160,9 @@ class OverlayService : Service() {
 
     private fun copy(text: String) {
         val cm = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("room", text))
+        val clip = ClipData.newPlainText("room", text)
+        if (Build.VERSION.SDK_INT >= 33) clip.description.extras = android.os.PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+        cm.setPrimaryClip(clip)
         Toast.makeText(this, "কপি হয়েছে", Toast.LENGTH_SHORT).show()
     }
 

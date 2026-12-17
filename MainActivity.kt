@@ -9,6 +9,9 @@ import android.content.IntentFilter
 import android.net.Uri
 import android.os.Environment
 import android.os.Handler
+import java.security.MessageDigest
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import android.os.Looper
 import android.widget.Toast
 import android.content.Intent
@@ -33,6 +36,7 @@ class MainActivity : Activity() {
     private var pendingInstallUri: Uri? = null
     private val handler = Handler(Looper.getMainLooper())
     private var receiverRegistered = false
+    private var expectedSha = ""
 
     private val downloadReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -46,8 +50,7 @@ class MainActivity : Activity() {
                 Toast.makeText(this@MainActivity, "APK ডাউনলোড সম্পন্ন হয়নি। আবার চেষ্টা করুন।", Toast.LENGTH_LONG).show()
                 return
             }
-            pendingInstallUri = uri
-            installDownloadedApk()
+            verifyThenInstall(uri)
         }
     }
 
@@ -135,6 +138,9 @@ class MainActivity : Activity() {
         s.setSupportMultipleWindows(true)
         s.javaScriptCanOpenWindowsAutomatically = true
         s.cacheMode = WebSettings.LOAD_DEFAULT
+        s.allowFileAccess = false
+        s.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+        WebView.setWebContentsDebuggingEnabled(false)
 
         val loader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -145,8 +151,8 @@ class MainActivity : Activity() {
                 loader.shouldInterceptRequest(r.url)
 
             override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
-                if (r.url.host == "appassets.androidplatform.net") return false
-                try { startActivity(Intent(Intent.ACTION_VIEW, r.url)) } catch (_: Exception) {}
+                if (r.url.scheme == "https" && r.url.host == "appassets.androidplatform.net") return false
+                openExternal(r.url)
                 return true
             }
         }
@@ -164,7 +170,7 @@ class MainActivity : Activity() {
                 val t = WebView(this@MainActivity)
                 t.webViewClient = object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(x: WebView, r: WebResourceRequest): Boolean {
-                        try { startActivity(Intent(Intent.ACTION_VIEW, r.url)) } catch (_: Exception) {}
+                        openExternal(r.url)
                         return true
                     }
                 }
@@ -173,7 +179,7 @@ class MainActivity : Activity() {
                 return true
             }
         }
-        web.addJavascriptInterface(OverlayBridge(this), "EtourOverlay")
+        web.addJavascriptInterface(OverlayBridge(this) { isTrustedPage() }, "EtourOverlay")
         web.addJavascriptInterface(UpdateBridge(), "EtourUpdate")
 
         val filter = IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)
@@ -207,11 +213,15 @@ class MainActivity : Activity() {
 
     private inner class UpdateBridge {
         @JavascriptInterface
-        fun downloadApk(rawUrl: String) {
+        fun downloadApk(rawUrl: String, sha256: String?) {
+            if (!isTrustedPage()) return
             runOnUiThread {
                 try {
                     val uri = Uri.parse(rawUrl)
                     require(uri.scheme == "https" && !uri.host.isNullOrBlank()) { "Invalid download URL" }
+                    val sha = (sha256 ?: "").trim().lowercase()
+                    require(Regex("^[0-9a-f]{64}$").matches(sha)) { "আপডেটের SHA-256 কোড নেই — অ্যাডমিনকে জানান" }
+                    expectedSha = sha
                     val request = DownloadManager.Request(uri)
                         .setTitle("ETOUR Update")
                         .setDescription("নতুন ETOUR ভার্সন ডাউনলোড হচ্ছে")
@@ -237,6 +247,49 @@ class MainActivity : Activity() {
                 }
             }
         }
+    }
+
+    private fun openExternal(u: Uri?) {
+        val scheme = u?.scheme?.lowercase() ?: return
+        if (scheme != "https" && scheme != "http" && scheme != "mailto" && scheme != "tel") return
+        try { startActivity(Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+    }
+
+    private fun checkUrl(): Boolean = try {
+        val u = Uri.parse(web.url ?: "")
+        u.scheme == "https" && u.host == "appassets.androidplatform.net"
+    } catch (_: Exception) { false }
+
+    // JS ব্রিজ যেকোনো থ্রেড থেকে ডাকা হয়; মেইন থ্রেডে WebView-এর বর্তমান URL যাচাই করি
+    fun isTrustedPage(): Boolean {
+        if (Looper.myLooper() == Looper.getMainLooper()) return checkUrl()
+        val latch = CountDownLatch(1)
+        var ok = false
+        runOnUiThread { ok = checkUrl(); latch.countDown() }
+        return latch.await(1, TimeUnit.SECONDS) && ok
+    }
+
+    // ডাউনলোড করা APK-র SHA-256 অ্যাডমিনের দেওয়া কোডের সাথে না মিললে ইনস্টল হবে না
+    private fun verifyThenInstall(uri: Uri) {
+        val expected = expectedSha
+        Thread {
+            val ok = try {
+                val md = MessageDigest.getInstance("SHA-256")
+                contentResolver.openInputStream(uri)!!.use { s ->
+                    val buf = ByteArray(65536)
+                    while (true) { val n = s.read(buf); if (n < 0) break; md.update(buf, 0, n) }
+                }
+                md.digest().joinToString("") { "%02x".format(it) } == expected
+            } catch (e: Exception) { false }
+            runOnUiThread {
+                if (ok) { pendingInstallUri = uri; installDownloadedApk() }
+                else {
+                    pendingInstallUri = null
+                    try { (getSystemService(DOWNLOAD_SERVICE) as DownloadManager).remove(downloadId) } catch (_: Exception) {}
+                    Toast.makeText(this, "আপডেট ফাইল যাচাই ব্যর্থ — ইনস্টল বন্ধ করা হলো।", Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
     }
 
     private fun installDownloadedApk() {
