@@ -2353,7 +2353,8 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="wa-btn add" onclick="window.navigateSub('add-money')"><i class="fas fa-plus-circle"></i> Add Money</button>
                 <button type="button" class="wa-btn withdraw" onclick="window.navigateSub('withdraw')"><i class="fas fa-money-bill-wave"></i> Withdraw</button>
             </div>
-            <div class="et-trust-list"><div class="et-tl-h"><i class="fas fa-shield-halved"></i> আপনার টাকার নিরাপত্তা</div><ul><li>প্রতিটি ডিপোজিট ও উইথড্র আপনার লেনদেন ইতিহাসে রেকর্ড থাকে।</li><li>একই Transaction ID দ্বিতীয়বার ব্যবহার করা যায় না।</li><li>উইথড্রের আগে নম্বর ও পরিমাণ দেখিয়ে আপনার নিশ্চিতকরণ নেওয়া হয়।</li><li>সমস্যা হলে Support থেকে টিকিট খুলুন।</li></ul></div><div class="wallet-section-title"><i class="fas fa-bolt" style="color:#ffc21a;"></i> Quick Actions</div>
+            <div class="et-trust-list"><div class="et-tl-h"><i class="fas fa-shield-halved"></i> আপনার টাকার নিরাপত্তা</div><ul><li>প্রতিটি ডিপোজিট ও উইথড্র আপনার লেনদেন ইতিহাসে রেকর্ড থাকে।</li><li>একই Transaction ID দ্বিতীয়বার ব্যবহার করা যায় না।</li><li>উইথড্রের আগে নম্বর ও পরিমাণ দেখিয়ে আপনার নিশ্চিতকরণ নেওয়া হয়।</li><li>সমস্যা হলে Support থেকে টিকিট খুলুন।</li></ul></div>
+            <div class="et-recent-wrap"><div class="et-recent-head"><b><i class="fas fa-clock-rotate-left"></i> সাম্প্রতিক লেনদেন</b><small>আপনার সর্বশেষ ৫টি</small></div><div id="wallet-recent-transactions"><div class="et-recent-empty">লেনদেনের তথ্য লোড হচ্ছে…</div></div></div><div class="wallet-section-title"><i class="fas fa-bolt" style="color:#ffc21a;"></i> Quick Actions</div>
             <div class="quick-action-card" onclick="window.navigateSub('history')">
                 <div class="qa-info">
                     <div class="qa-icon"><i class="fas fa-chart-line"></i></div>
@@ -2367,7 +2368,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
     <!-- ADD MONEY -->
     <section id="add-money-view" class="app-section">
         <div class="back-nav" onclick="window.navigateSub('wallet')"><i class="fas fa-arrow-left"></i> Add Money</div>
-        <div class="am-method-grid">
+        <div class="et-wallet-wizard" id="add-money-wizard"><div class="et-wizard-progress"><span class="active">১. পরিমাণ</span><span>২. মাধ্যম</span><span>৩. তথ্য</span></div><section class="et-wizard-step active" data-step="1"><label class="et-step-label" for="deposit-declared-amount">কত টাকা পাঠিয়েছেন?</label><div class="et-amount-field"><span>৳</span><input id="deposit-declared-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="টাকার পরিমাণ লিখুন"></div><p class="et-step-hint">আপনার দেওয়া পরিমাণটি শুধু মিলিয়ে দেখার জন্য। আসল জমার পরিমাণ Transaction verification থেকেই নির্ধারিত হবে।</p><button type="button" class="et-step-btn" data-wizard-next="add-money-wizard">পরবর্তী ধাপ <i class="fas fa-arrow-right"></i></button></section><section class="et-wizard-step" data-step="2" hidden><div class="et-step-label">পেমেন্ট মাধ্যম নির্বাচন করুন</div><div class="am-method-grid">
             <div class="am-card active" id="tab-bkash" onclick="window.switchPayTab('bkash')">
                 <i class="fas fa-check-circle am-check"></i>
                 <img src="https://i.ibb.co.com/qF1xD5xj/image-search-1769091253468.png" alt="bKash">
@@ -2382,8 +2383,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <i class="fas fa-check-circle am-check"></i>
                 <img src="https://i.ibb.co.com/4gmdTj1f/image-search-1769091285966.png" alt="Nagad">
                 <span>Nagad</span>
-            </div>
-        </div>
+            </div><button type="button" class="et-step-btn" data-wizard-next="add-money-wizard">পরবর্তী ধাপ <i class="fas fa-arrow-right"></i></button></section><section class="et-wizard-step" data-step="3" hidden>
         <div class="v4-note warn" style="margin:0 14px 12px"><i class="fas fa-triangle-exclamation"></i><div>Use <b>Send Money</b> only (not Cash Out / Payment) and enter the correct Transaction ID. Each ID works once.<br>শুধু <b>Send Money</b> করুন (Cash Out/Payment নয়) এবং সঠিক Transaction ID দিন। একটি ID একবারই কাজ করে।</div></div>
         <div class="am-content-container">
             <div id="content-bkash" class="am-box bkash">
@@ -2437,7 +2437,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <button type="button" class="am-copy-btn" style="margin-top:16px;padding:12px 16px;width:100%;justify-content:center;" onclick="window.openVideo('nagad')"><i class="fas fa-play-circle"></i> নগদে Add Money করার ভিডিও দেখুন</button>
             </div>
             <button type="button" class="am-verify-btn" onclick="window.triggerVerify()">ভেরিফাই করুন</button>
-        </div>
+        </div><button type="button" class="et-step-back" data-wizard-back="add-money-wizard">← আগের ধাপ</button></section></div>
     </section>
 
     <!-- WITHDRAW -->
@@ -2449,7 +2449,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <div class="wb-label">Available Balance</div>
                 <div class="wb-amount">৳ <span id="withdraw-available">0</span></div>
             </div>
-            <div class="withdraw-section-box">
+            <div class="et-wallet-wizard" id="withdraw-wizard"><div class="et-wizard-progress"><span class="active">১. মাধ্যম</span><span>২. তথ্য</span><span>৩. নিশ্চিত</span></div><section class="et-wizard-step active" data-step="1"><div class="withdraw-section-box">
                 <div class="wsb-title"><i class="fas fa-wallet"></i> Select Payment Method</div>
                 <div class="method-grid">
                     <div class="method-card active" onclick="window.selectWithdrawMethod(this, 'bKash')">
@@ -2466,8 +2466,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                     </div>
                 </div>
                 <input type="hidden" id="withdraw-method" value="bKash">
-            </div>
-            <div class="withdraw-section-box">
+            </div><button type="button" class="et-step-btn" data-wizard-next="withdraw-wizard">পরবর্তী ধাপ <i class="fas fa-arrow-right"></i></button></section><section class="et-wizard-step" data-step="2"><div class="withdraw-section-box">
                 <div class="wsb-title"><i class="fas fa-file-invoice"></i> Withdrawal Details</div>
                 <div class="wd-input-group">
                     <i class="fas fa-phone-alt wd-icon"></i>
@@ -2481,8 +2480,8 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <div id="wd-preview" class="v4-note" style="display:none"></div>
                 <div class="v4-note warn"><i class="fas fa-triangle-exclamation"></i><div>Money will be sent <b>only to the number you enter</b>. A wrong number cannot be recovered. Check it carefully.<br>আপনি যে নম্বর দেবেন <b>শুধু সেই নম্বরেই</b> টাকা যাবে। ভুল নম্বরে গেলে ফেরত পাওয়া যাবে না, তাই ভালো করে মিলিয়ে নিন।</div></div>
                 <div class="v4-note info"><i class="fas fa-clock"></i><div>Admin will verify your request and send the money. Only your <b>Winning</b> balance can be withdrawn.<br>অ্যাডমিন যাচাই করে টাকা পাঠাবেন। শুধু <b>Winning</b> ব্যালেন্স থেকে উইথড্র করা যায়।</div></div>
-                <button type="button" class="wd-submit-btn" onclick="window.submitWithdraw()">উইথড্র রিকোয়েস্ট করুন</button>
-            </div>
+                <button type="button" class="et-step-btn" data-wizard-next="withdraw-wizard">তথ্য যাচাই করুন <i class="fas fa-arrow-right"></i></button>
+            </div></section><section class="et-wizard-step" data-step="3"><div class="withdraw-section-box"><div class="et-confirm-summary" id="withdraw-step-summary">আপনার মাধ্যম, নম্বর ও পরিমাণ যাচাই করুন।</div><button type="button" class="wd-submit-btn" onclick="window.submitWithdraw()">উইথড্র রিকোয়েস্ট করুন</button></div><button type="button" class="et-step-back" data-wizard-back="withdraw-wizard">← আগের ধাপ</button></section></div>
         </div>
     </section>
 
@@ -4583,6 +4582,7 @@ if(target) target.classList.add('active');
             if(t === 'wallet' && currentUser) {
                 document.getElementById('withdraw-available-wallet').innerText = winningBal;
                 document.getElementById('deposit-available-wallet').innerText = depositBal;
+                try { loadHistory(); } catch(e) {}
             } else if(t === 'add-money') {
                 // Speech starts from the user's Add Money tap; the on-screen buttons remain available.
             } else if(t === 'withdraw' && currentUser) {
@@ -5943,6 +5943,7 @@ if(target) target.classList.add('active');
         l.innerHTML = "<div class='empty-msg'>লোড হচ্ছে...</div>";
         watchKey('history', ref(db, 'transactions/'+currentUser.uid), s => {
             const d = s.val();
+            try { if(window.etourRenderWalletRecent) window.etourRenderWalletRecent(d || {}); } catch(e) {}
             if(!d) { l.innerHTML = "<div class='empty-msg'>এখনো কোনো লেনদেন নেই</div>"; return; }
             l.innerHTML = Object.entries(d).sort((a, b) => (etourTime(b[0], b[1]) - etourTime(a[0], a[1])) || (b[0] < a[0] ? -1 : b[0] > a[0] ? 1 : 0)).map(([k, t]) => {
                 const type = String(t.type || 'Transaction');
@@ -7836,7 +7837,7 @@ body.etour-night .modal-overlay .modal-box *:not(button):not(i):not(.fas){border
   var chat=$('eh-chat'),msgs=$('eh-msgs'),grid=$('eh-grid'),scr=$('eh-scroll'),fade=$('eh-fade'),busy=false;
 
   function now(){try{return new Date().toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'});}catch(e){var d=new Date();return d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}}
-  function down(){msgs.scrollTop=msgs.scrollHeight;}
+  function down(){if(msgs) msgs.scrollTop=0;}
   function run(x){
     etourChatClose();
     setTimeout(function(){
@@ -8140,5 +8141,56 @@ a,button,[onclick],.tab-item,.btn{touch-action:manipulation}
  };
 })();
 </script>
+
+<style id="etour-complete-polish-v2">
+:root{--et-accent:#315fce;--et-accent2:#5b6fd8;--et-ink:#17233b;--et-green:#13866b}
+body:not(.etour-night){--primary:#315fce;--primary-dark:#244ba8;--primary-light:#eaf0ff}
+/* readable selected payment states */
+.am-card,.method-card{position:relative;isolation:isolate;border:2px solid var(--border,#d8e0ec)!important;transition:border-color .18s,box-shadow .18s,transform .18s;background:var(--card,#fff)!important;color:var(--text,#17233b)!important}
+.am-card.active,.method-card.active{border:2px solid #315fce!important;box-shadow:0 0 0 3px rgba(49,95,206,.17),0 8px 20px rgba(49,95,206,.13)!important;transform:translateY(-1px)}
+.am-card.active:after,.method-card.active:after{content:'✓ নির্বাচিত';position:absolute;right:7px;top:7px;background:#315fce;color:#fff;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:900;z-index:3;box-shadow:0 2px 8px #315fce44}
+.am-card.active .am-check{display:block!important;color:#fff!important;background:#315fce;border-radius:50%;font-size:17px;z-index:4}
+.method-card.active:before{content:'✓';position:absolute;right:8px;top:8px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#315fce;color:#fff;font-weight:900;z-index:3}
+.am-card img,.method-card img{object-fit:contain}
+/* consistent, complete dark theme */
+body.etour-night{background:#0b1220!important;color:#e8eef8!important}
+body.etour-night :is(input,textarea,select,.join-input,.am-input,.wd-input,.result-note-input,.score-input-field){background:#142238!important;color:#edf3ff!important;border-color:#33445e!important}
+body.etour-night :is(input,textarea,select)::placeholder{color:#9aabc2!important;opacity:1}
+body.etour-night :is(label,.ep-label,.join-label,.ws-label,.am-title,.am-instruction-note,.min-notice,.wallet-section-title){color:#d7e2f2!important}
+body.etour-night :is(.am-box,.am-content-container,.rules-container,.profile-match-history,.featured-badge-box,.ve-card,.et-recent-wrap){background:#111c2e!important;color:#e8eef8!important;border-color:#2a3a52!important}
+body.etour-night :is(.am-box .am-title,.am-box div,.am-box p,.am-box strong,.am-box span){color:inherit}
+body.etour-night .am-box{border:1px solid #34445d!important}
+body.etour-night :is(.am-instruction-note,.v4-note.info,.v4-note.warn){background:#17263d!important;color:#dbe7f7!important;border-color:#3a4c67!important}
+body.etour-night :is(.modal-box,.startup-modal-box,.lang-modal-card,.eh-sheet){background:#111c2e!important;color:#e8eef8!important;border-color:#2a3a52!important}
+body.etour-night :is(.modal-box h1,.modal-box h2,.modal-box h3,.modal-box p,.startup-modal-box h3,.lang-modal-card h3){color:#e8eef8!important}
+body.etour-night .et-wizard-step{background:transparent;color:var(--text)}
+.et-wallet-wizard{padding:0 14px 18px}.et-wizard-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 16px}.et-wizard-progress span{font-size:11px;font-weight:900;text-align:center;padding:9px 4px;border-radius:10px;background:var(--bg,#f1f5f9);color:var(--text-muted,#8293aa);border:1px solid var(--border)}.et-wizard-progress span.active{background:#eaf0ff;color:#244ba8;border-color:#315fce}.et-wizard-step{animation:etStepIn .22s ease both}.et-wizard-step[hidden]{display:none!important}.et-step-label{display:block;font-size:15px;font-weight:900;color:var(--text);margin:8px 0 10px}.et-amount-field{display:flex;align-items:center;gap:10px;padding:4px 14px;border:1.5px solid var(--border);border-radius:14px;background:var(--card)}.et-amount-field span{font-size:22px;font-weight:900;color:var(--primary)}.et-amount-field input{width:100%;border:0!important;outline:0;padding:13px 0;background:transparent!important;color:var(--text)!important;font-size:21px;font-weight:900}.et-step-hint{font-size:12px;line-height:1.6;color:var(--text-muted);margin:9px 0 14px}.et-step-btn,.et-step-back{width:100%;border:0;border-radius:13px;padding:14px 16px;font-weight:900;font-size:14px;margin:12px 0 4px}.et-step-btn{background:linear-gradient(135deg,#315fce,#596fd5);color:#fff;box-shadow:0 7px 16px rgba(49,95,206,.2)}.et-step-back{background:var(--bg);color:var(--text);border:1px solid var(--border)}.et-confirm-summary{padding:13px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:13px;line-height:1.7;color:var(--text);margin-bottom:12px}.et-recent-wrap{margin:14px 0 18px;padding:15px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm)}.et-recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--text)}.et-recent-head b{font-size:14px}.et-recent-head i{color:var(--primary);margin-right:5px}.et-recent-head small{font-size:10px;color:var(--text-muted);font-weight:800}.et-recent-group-title{font-size:12px;font-weight:900;color:var(--text);padding:9px 0 3px;border-top:1px solid var(--border);margin-top:4px}.et-recent-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border)}.et-recent-icon{width:34px;height:34px;border-radius:11px;background:var(--primary-light);display:grid;place-items:center;color:var(--primary);flex-shrink:0}.et-recent-info{flex:1;min-width:0}.et-recent-info b{display:block;font-size:12px;color:var(--text)}.et-recent-info small{display:block;font-size:10px;color:var(--text-muted);margin-top:3px}.et-recent-amount{font-size:12px;font-weight:900;white-space:nowrap;color:var(--text)}.et-recent-empty{padding:12px;text-align:center;color:var(--text-muted);font-size:12px}.eh-sheet{height:min(92dvh,850px)!important}.eh-b{line-height:1.7!important}.eh-panel #eh-scroll{max-height:164px!important;padding-bottom:14px!important}.eh-fade{display:none!important}#eh-msgs{scroll-behavior:smooth;overflow-anchor:auto}
+/* calmer transitions and no layout flash */
+.app-section{scroll-margin-top:10px}.app-section.active{animation:etSectionIn .18s ease both}.modal.active{overscroll-behavior:contain}.am-card:focus-visible,.method-card:focus-visible,button:focus-visible{outline:3px solid rgba(49,95,206,.45);outline-offset:2px}
+@keyframes etStepIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@keyframes etSectionIn{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.app-section.active,.et-wizard-step{animation:none!important;transition:none!important}}
+</style>
+<script id="etour-complete-polish-v2-js">
+(function(){
+ const $=id=>document.getElementById(id);
+ function showStep(id,n){const root=$(id);if(!root)return;root.querySelectorAll('.et-wizard-step').forEach(el=>{const on=Number(el.dataset.step)===n;el.hidden=!on;el.classList.toggle('active',on)});root.querySelectorAll('.et-wizard-progress span').forEach((el,i)=>el.classList.toggle('active',i<n));root.dataset.currentStep=String(n);root.scrollIntoView({behavior:'smooth',block:'start'});try{window.etourBuzz&&window.etourBuzz(8)}catch(e){}}
+ function initWizards(){
+  const add=$('add-money-wizard');if(add){showStep('add-money-wizard',1);add.addEventListener('click',e=>{const b=e.target.closest('[data-wizard-next="add-money-wizard"]');if(!b)return;const n=Number(add.dataset.currentStep||1);if(n===1){const v=Number(($('deposit-declared-amount')||{}).value);if(!Number.isFinite(v)||v<=0){$('deposit-declared-amount').focus();alert('টাকার পরিমাণ লিখুন');return;}showStep('add-money-wizard',2)}else if(n===2){const selected=document.querySelector('.am-card.active');if(!selected){alert('পেমেন্ট মাধ্যম নির্বাচন করুন');return;}showStep('add-money-wizard',3)}});add.addEventListener('click',e=>{const b=e.target.closest('[data-wizard-back="add-money-wizard"]');if(b)showStep('add-money-wizard',2)});}
+  const wd=$('withdraw-wizard');if(wd){showStep('withdraw-wizard',1);wd.addEventListener('click',e=>{const b=e.target.closest('[data-wizard-next="withdraw-wizard"]');if(!b)return;const n=Number(wd.dataset.currentStep||1);if(n===1){if(!$('withdraw-method').value){alert('মাধ্যম নির্বাচন করুন');return;}showStep('withdraw-wizard',2)}else if(n===2){const num=($('withdraw-number').value||'').trim(),amt=Number($('withdraw-amount').value),bal=Number(($('withdraw-available')||{}).textContent)||0;if(!/^01[3-9]\d{8}$/.test(num)){alert('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন');$('withdraw-number').focus();return;}if(!Number.isInteger(amt)||amt<100||amt>bal){alert('কমপক্ষে ১০০ টাকা এবং আপনার Winning ব্যালেন্সের মধ্যে পরিমাণ লিখুন');$('withdraw-amount').focus();return;}const sum=$('withdraw-step-summary');if(sum)sum.innerHTML='<b>মাধ্যম:</b> '+$('withdraw-method').value+'<br><b>নম্বর:</b> '+num+'<br><b>পরিমাণ:</b> ৳'+amt+'<br><small>সব তথ্য ঠিক থাকলে রিকোয়েস্ট পাঠান।</small>';showStep('withdraw-wizard',3)}});wd.addEventListener('click',e=>{const b=e.target.closest('[data-wizard-back="withdraw-wizard"]');if(b)showStep('withdraw-wizard',2)});}
+ }
+ function recentRows(data){const box=$('wallet-recent-transactions');if(!box)return;const all=Object.entries(data||{}).sort((a,b)=>{const tm=x=>{const t=x[1]||{};return Number(t.timestamp||t.createdAt||t.requestedAt||t.ts)||Date.parse(t.date||t.time||'')||0};return tm(b)-tm(a)});const dep=all.filter(x=>/deposit|add.?money/i.test(String((x[1]||{}).type||''))).slice(0,5);const wd=all.filter(x=>/withdraw/i.test(String((x[1]||{}).type||''))).slice(0,5);function section(title,rows,incoming){return '<div class="et-recent-group-title">'+title+'</div>'+(rows.length?rows.map(([k,t])=>{const status=String(t.status||'Pending'),date=t.date||t.time||(t.createdAt?new Date(Number(t.createdAt)).toLocaleString():'');return '<div class="et-recent-row"><div class="et-recent-icon"><i class="fas '+(incoming?'fa-arrow-down':'fa-arrow-up')+'"></i></div><div class="et-recent-info"><b>'+safe(t.type||title)+'</b><small>'+safe(date)+' · '+safe(status)+'</small></div><div class="et-recent-amount">'+(incoming?'+':'−')+'৳'+safe(t.amount||0)+'</div></div>'}).join(''):'<div class="et-recent-empty">এখনো কোনো রেকর্ড নেই</div>')}box.innerHTML=section('সর্বশেষ ৫টি Add Money',dep,true)+section('সর্বশেষ ৫টি Withdraw',wd,false)}
+ function safe(v){const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML}
+ // Read only the signed-in user's own transaction path; never expose other users' details as social proof.
+ window.etourRenderWalletRecent=recentRows;
+ function install(){initWizards();document.addEventListener('pointerup',e=>{const b=e.target.closest('button,.tab-item,.menu-item,.qchip,.quick-action-card,.am-card,.method-card,.back-nav');if(!b||b.disabled)return;try{window.etourBuzz&&window.etourBuzz(b.matches('.tab-item')?8:10)}catch(_){} });
+  // Keep support chat at the latest message after opening and after each answer is appended.
+  const msgs=$('eh-msgs');if(msgs){const mo=new MutationObserver(()=>{requestAnimationFrame(()=>{if(msgs.scrollTop>0) return; msgs.scrollTop=0})});mo.observe(msgs,{childList:true,subtree:true});}
+  // Navigation from a popup closes transient modal overlays to avoid stacked screens.
+  document.addEventListener('click',e=>{const nav=e.target.closest('[onclick*="navigateSub"],[onclick*="showTab"]');if(!nav)return;document.querySelectorAll('.modal.active,.lang-modal-overlay.active').forEach(m=>m.classList.remove('active'));});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+</script>
+
 </body>
 </html>
