@@ -14,8 +14,6 @@
         android:label="ETOUR"
         android:icon="@drawable/ic_launcher"
         android:allowBackup="false"
-        android:usesCleartextTraffic="false"
-        android:hardwareAccelerated="true"
         android:theme="@style/Theme.Etour">
 
         <activity
