@@ -122,8 +122,8 @@ class MainActivity : Activity() {
         web = WebView(this)
         web.layoutParams = ViewGroup.LayoutParams(-1, -1)
         // 60fps: GPU layer, no white flash, no overscroll glow/scrollbars
-        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.parseColor("#060D1C")))
-        web.setBackgroundColor(Color.parseColor("#060D1C"))
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.parseColor("#07110E")))
+        web.setBackgroundColor(Color.parseColor("#07110E"))
         web.setLayerType(View.LAYER_TYPE_HARDWARE, null)
         web.overScrollMode = View.OVER_SCROLL_NEVER
         web.isVerticalScrollBarEnabled = false

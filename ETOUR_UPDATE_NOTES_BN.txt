@@ -1,27 +1,29 @@
-ETOUR USER APP - COMPLETE POLISH PATCH
+ETOUR User App — Feature Restore + Splash Update
 
-এই ZIP-এ User App-এর source project আছে। Admin App পরিবর্তন করা হয়নি।
+এই আপডেটটি আপনার আপলোড করা Overlay--main (9).zip-কে ভিত্তি করে তৈরি। আগের কাজের সময় বাদ পড়ে যাওয়া মূল User App feature-গুলো এই build-এ অক্ষত রাখা হয়েছে।
 
-যা করা হয়েছে:
-1. Add Money flow তিন ধাপে সাজানো: পরিমাণ -> payment method -> Transaction ID/verification.
-   - Amount field কেবল ব্যবহারকারীর দেওয়া পরিমাণ দেখায়। Server-side verifyDeposit-ই প্রকৃত জমার পরিমাণ নির্ধারণ করে; amount client থেকে পাঠানো হয়নি।
-2. Withdraw flow তিন ধাপে সাজানো: method -> mobile/amount details -> review/submit.
-3. bKash/Nagad/Rocket selected state-এ দৃশ্যমান check + border + highlight.
-4. Wallet-এ signed-in user-এর নিজের transactions path থেকে সর্বশেষ ৫টি Deposit এবং ৫টি Withdraw আলাদা করে দেখানো হয়। অন্য ব্যবহারকারীর নাম/ফোন/লেনদেন প্রকাশ করা হয়নি; fake activity তৈরি করা হয়নি।
-5. Night Theme-এর input, modal, cards, payment panels ও labels-এর contrast উন্নত করা হয়েছে।
-6. Support chat নতুন message এলে top anchoring রাখে; FAQ-র বিদ্যমান উত্তরগুলো অক্ষত।
-7. Navigation action থেকে transient modal বন্ধ করার আচরণ যোগ করা হয়েছে।
-8. Button feedback-এ হালকা vibration ব্যবহার করা হয়েছে; আগের sound/haptic preference switch অক্ষত।
-9. Reduced-motion preference সম্মান করা হয়েছে।
+রাখা/পুনরুদ্ধার করা ফিচার:
+- Daily Login Streak, Daily Missions ও XP reward
+- Profile Achievements, Badge Showcase, Player ID Card
+- Player profile statistics, match history ও profile photo upload flow
+- XP Leaderboard এবং completed match/tournament ভিত্তিক progress
+- My Matches, bracket match list এবং match-room access UI
+- Joined player-এর UID-ভিত্তিক private_match_access read flow
+- eFootball ID Buy & Sell marketplace, admin offer response flow ও seller dashboard
+- Day/Night theme, Bangla/English language controls, sound/haptic controls
+- Top bar, notifications/update indicators, wallet/history এবং বিদ্যমান Firebase paths
+- Native Google sign-in, APK download/update bridge এবং floating Room ID/Password overlay
 
-যা এখনো বাস্তব ডিভাইস/সার্ভার দিয়ে পরীক্ষা করা হয়নি:
-- Firebase live transaction permission/rules ও real deposit verification.
-- Withdraw callable function end-to-end.
-- Android WebView/Native bridge vibration compatibility.
-- Popup links-এর সব remote destination.
-- Full visual QA on multiple screen sizes.
+নতুন visual/build update:
+- Offline-safe built-in splash logo, single progress bar, animated rings/grid এবং smooth fade + zoom
+- Navy / electric-blue / cyan / gold brand palette
+- Tournament player-progress bar, LIVE pulse, top-3 leaderboard rank polish ও tab press animation
+- Theme.Etour, colors.xml এবং Android 12+ system splash resource Build workflow-তে সঠিক res ফোল্ডারে কপি হয়
+- Overlay Copy button নীল করা হয়েছে
 
-গুরুত্বপূর্ণ:
-- Deposit amount input informational; backend verification amount-ই চূড়ান্ত।
-- Recent list শুধু signed-in user-এর নিজস্ব transactions থেকে; অন্যের ব্যক্তিগত transaction feed দেখানো হয়নি।
-- APK build করা হয়নি; এইটি source ZIP।
+Build settings: versionCode 6 / versionName 1.2.3 অপরিবর্তিত রাখা হয়েছে।
+
+গুরুত্বপূর্ণ সীমাবদ্ধতা:
+- এই ZIP-এ User App আছে; আলাদা Admin App source ZIP দেওয়া হয়নি। তাই Admin App-এর UI/logic এখানে পরিবর্তন করা হয়নি।
+- Firebase Database Rules ZIP-এ নেই। Private data access-এর নিরাপত্তা Firebase Rules দিয়েও enforce করতে হবে; client code একা যথেষ্ট নয়।
+- এই পরিবেশে Android SDK/Gradle দিয়ে APK build বা ফোনে install test চালানো যায়নি। GitHub Actions > Build APK চালিয়ে ফলাফল যাচাই করুন।
