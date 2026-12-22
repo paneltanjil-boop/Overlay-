@@ -15,6 +15,37 @@ import android.webkit.JavascriptInterface
  */
 class OverlayBridge(private val ctx: Context, private val trusted: () -> Boolean) {
 
+    /**
+     * হালকা, মসৃণ হ্যাপটিক। kind: "tap" (বাটন), "tick" (ট্যাব/সিলেক্ট), "ok" (সফল), "warn" (ভুল/সতর্কতা)।
+     * সিস্টেমের নিজস্ব হ্যাপটিক ব্যবহার করে, তাই ফোনের Touch feedback বন্ধ থাকলে চলবে না।
+     * পুরোনো ফোনে Vibrator-এ ছোট স্পন্দন দেয়।
+     */
+    @JavascriptInterface
+    fun haptic(kind: String) {
+        if (!trusted()) return
+        try {
+            val vib: android.os.Vibrator? =
+                if (Build.VERSION.SDK_INT >= 31)
+                    (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as android.os.VibratorManager).defaultVibrator
+                else @Suppress("DEPRECATION") (ctx.getSystemService(Context.VIBRATOR_SERVICE) as android.os.Vibrator)
+            if (vib == null || !vib.hasVibrator()) return
+            if (Build.VERSION.SDK_INT >= 29) {
+                val id = when (kind) {
+                    "tick" -> android.os.VibrationEffect.EFFECT_TICK
+                    "ok" -> android.os.VibrationEffect.EFFECT_CLICK
+                    "warn" -> android.os.VibrationEffect.EFFECT_DOUBLE_CLICK
+                    else -> android.os.VibrationEffect.EFFECT_TICK
+                }
+                vib.vibrate(android.os.VibrationEffect.createPredefined(id))
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                val ms = when (kind) { "warn" -> 38L; "ok" -> 26L; else -> 18L }
+                vib.vibrate(android.os.VibrationEffect.createOneShot(ms, 90))
+            } else {
+                @Suppress("DEPRECATION") vib.vibrate(if (kind == "warn") 38L else 20L)
+            }
+        } catch (e: Exception) { /* হ্যাপটিক না পেলেও অ্যাপ চলবে */ }
+    }
+
     @JavascriptInterface
     fun canDraw(): Boolean = trusted() && Settings.canDrawOverlays(ctx)
 

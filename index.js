@@ -4,7 +4,7 @@
  * ক্লায়েন্টকে Rules দিয়ে এসব node-এ লেখা বন্ধ করা আছে (database.rules.json)।
  */
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
-const { onValueCreated, onValueUpdated } = require("firebase-functions/v2/database");
+const { onValueCreated } = require("firebase-functions/v2/database");
 const { defineSecret } = require("firebase-functions/params");
 const admin = require("firebase-admin");
 const crypto = require("crypto");
@@ -65,31 +65,6 @@ async function logTx(uid, obj) {
   await ref.set({ ...obj, date: bnDate(), ts: TS });
   return ref.key;
 }
-// ---------- সাম্প্রতিক সম্পন্ন লেনদেন (অ্যাপে বিশ্বাস বাড়াতে) ----------
-// শুধু নাম (আংশিক গোপন), মাধ্যম, পরিমাণ ও সময় থাকে। ইউজার ID, নম্বর, ইমেইল কখনো নয়।
-function maskName(n) {
-  const a = Array.from(String(n || "").trim().split(/\s+/)[0] || "User");
-  if (a.length <= 2) return a[0] + "***";
-  return a.slice(0, 2).join("") + "***" + a[a.length - 1];
-}
-async function publicActivity(id, type, name, amount, method) {
-  try {
-    const a = Math.floor(Number(amount));
-    if (!(a > 0) || !METHODS.includes(String(method).toLowerCase())) return;
-    const ref = db.ref("public_activity");
-    await ref.child(id).set({ n: maskName(name), t: type, a, m: String(method).toLowerCase(), ts: TS });
-    if (Math.random() < 0.1) { // পুরোনো এন্ট্রি মুছে ছোট রাখা: শেষ ৬০টি থাকে
-      const snap = await ref.orderByKey().limitToLast(60).once("value");
-      const keys = Object.keys(snap.val() || {});
-      if (keys.length >= 60) {
-        const old = await ref.orderByKey().endAt(keys[0]).once("value");
-        const up = {};
-        Object.keys(old.val() || {}).forEach((k) => { if (k !== keys[0]) up[k] = null; });
-        if (Object.keys(up).length) await ref.update(up);
-      }
-    }
-  } catch (e) { console.warn("public_activity failed", e); }
-}
 async function notify(uid, title, body, type, extra) {
   try {
     await db.ref(`notifications/${uid}`).push({ title, body, type, time: bnDate(), ts: TS, read: false, ...(extra || {}) });
@@ -139,7 +114,7 @@ exports.verifyDeposit = onCall(OPTS, async (req) => {
   const trx = String(req.data && req.data.trxId || "").replace(/\s+/g, "");
   const method = METHODS.includes(req.data && req.data.method) ? req.data.method : "bkash";
   if (!/^[A-Za-z0-9]{6,24}$/.test(trx)) throw new HttpsError("invalid-argument", "Transaction ID তে শুধু ইংরেজি অক্ষর ও সংখ্যা থাকবে (৬-২৪ অক্ষর)।");
-  const depUser = await loadUser(uid, { needDevice: true });
+  await loadUser(uid, { needDevice: true });
   await rateLimit(uid, "deposit", 10, 3600e3);
 
   const found = await findPayment(trx);
@@ -166,7 +141,6 @@ exports.verifyDeposit = onCall(OPTS, async (req) => {
   if (r.committed) {
     await logTx(uid, { type: "Deposit (Auto)", amount, method, status: "Success", txID: trx });
     await notify(uid, "💰 ডিপোজিট সফল", `আপনার ৳${amount} ডিপোজিট ওয়ালেটে যোগ হয়েছে।`, "deposit_success");
-    await publicActivity("d_" + key, "deposit", depUser && depUser.username, amount, method);
   }
   return { ok: true, amount };
 });
@@ -303,15 +277,6 @@ exports.requestWithdraw = onCall(OPTS, async (req) => {
   try { await logTx(uid, { type: "Withdraw Request", amount, method, number, status: "Pending", requestId: reqRef.key }); } catch (e) { console.warn(e); }
   return { ok: true, requestId: reqRef.key };
 });
-
-// অ্যাডমিন উইথড্র সম্পন্ন করলে (status pending থেকে সফল) সাম্প্রতিক তালিকায় যোগ হয়
-exports.publicWithdrawFeed = onValueUpdated({ ...OPTS, ref: "/withdraw_requests/{id}" }, async (event) => {
-  const b = event.data.before.val() || {}, a = event.data.after.val() || {};
-  const ok = (x) => /success|approve|paid|complete|done/i.test(String(x || ""));
-  if (ok(b.status) || !ok(a.status)) return;
-  await publicActivity("w_" + event.params.id, "withdraw", a.userName, a.amount, a.method);
-});
-
 
 // ---------- ৪. XP: স্ট্রিক ও মিশন (সার্ভারের তারিখে) ----------
 exports.dailyCheckin = onCall(OPTS, async (req) => {
