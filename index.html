@@ -4305,12 +4305,38 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
             if (window.EtourOverlay && typeof window.EtourOverlay.googleSignIn === 'function') {
                 // APK: নেটিভ Google লগইন
                 const idToken = await new Promise((resolve, reject) => {
-                    window.onNativeGoogleToken = (tok, err) => {
-                        if (tok) resolve(tok);
-                        else reject({ code: err === 'cancel' ? 'auth/popup-closed-by-user' : 'auth/internal-error', message: 'Google: ' + err });
+                    let settled = false;
+                    const finish = (callback, value) => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(timer);
+                        if (window.onNativeGoogleToken === receiveToken) {
+                            window.onNativeGoogleToken = null;
+                        }
+                        callback(value);
                     };
-                    window.EtourOverlay.googleSignIn();
+                    const receiveToken = (tok, err) => {
+                        if (tok) finish(resolve, tok);
+                        else finish(reject, {
+                            code: err === 'cancel' ? 'auth/popup-closed-by-user' : 'auth/internal-error',
+                            message: 'Google Sign-In: ' + (err || 'No ID token received')
+                        });
+                    };
+                    const timer = setTimeout(() => finish(reject, {
+                        code: 'auth/timeout',
+                        message: 'Google account selection timed out. Please try again.'
+                    }), 60000);
+                    window.onNativeGoogleToken = receiveToken;
+                    try {
+                        window.EtourOverlay.googleSignIn();
+                    } catch (nativeError) {
+                        finish(reject, {
+                            code: 'auth/internal-error',
+                            message: nativeError && nativeError.message ? nativeError.message : String(nativeError)
+                        });
+                    }
                 });
+                if (!idToken) throw { code: 'auth/invalid-credential', message: 'Google did not return an ID token.' };
                 result = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken));
             } else {
                 result = await signInWithPopup(auth, provider);

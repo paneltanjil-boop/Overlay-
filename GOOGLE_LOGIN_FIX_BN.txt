@@ -1,0 +1,16 @@
+ETOUR Google Login Fix
+
+এই আপডেটে:
+1) GitHub Actions Debug APK এখন ZIP-এর debug.keystore দিয়েই sign হবে।
+2) Native Google Sign-In launch/setup error সরাসরি WebView-তে ফেরত যাবে।
+3) Google ID Token callback-এ ৬০ সেকেন্ড timeout এবং duplicate callback protection যোগ হয়েছে।
+4) Google Sign-In status code/message আরও পরিষ্কারভাবে ফেরত যাবে।
+
+Firebase Console-এ অবশ্যই যাচাই করুন:
+- Authentication > Sign-in method > Google Enabled
+- Project settings > Your apps > Android app: package name com.etour.app
+- SHA certificate fingerprints-এ নিচের SHA-1 যোগ করুন:
+  83:C5:BF:4C:08:B4:1E:40:8B:F2:0F:7F:9D:32:06:52:54:7D:17:62
+- পরিবর্তনের পর google-services/OAuth configuration আপডেট প্রয়োজন হলে Web Client ID যেন MainActivity.kt-এর webClientId-এর সঙ্গে মেলে।
+
+গুরুত্বপূর্ণ: Firebase Console-এর SHA-1 সেটিংস এই ZIP থেকে পরিবর্তন করা যায় না; Firebase Console-এ প্রজেক্ট মালিক/অ্যাডমিনকে সেটি যোগ করতে হবে।

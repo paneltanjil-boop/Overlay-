@@ -88,10 +88,23 @@ class MainActivity : Activity() {
 
     // নেটিভ Google লগইন (WebView তে Google পপআপ লগইন কাজ করে না)
     fun startGoogle() {
-        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(webClientId).requestEmail().build()
-        val client = GoogleSignIn.getClient(this, gso)
-        client.signOut().addOnCompleteListener { startActivityForResult(client.signInIntent, 9001) }
+        try {
+            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(webClientId)
+                .requestEmail()
+                .build()
+            val client = GoogleSignIn.getClient(this, gso)
+            // Clear only the cached Google chooser session, then launch the account picker.
+            client.signOut().addOnCompleteListener {
+                try {
+                    startActivityForResult(client.signInIntent, 9001)
+                } catch (e: Exception) {
+                    sendToJs(null, "launch_failed: " + (e.message ?: e.javaClass.simpleName))
+                }
+            }
+        } catch (e: Exception) {
+            sendToJs(null, "setup_failed: " + (e.message ?: e.javaClass.simpleName))
+        }
     }
 
     private fun sendToJs(tok: String?, err: String?) {
@@ -113,7 +126,15 @@ class MainActivity : Activity() {
             val acc = GoogleSignIn.getSignedInAccountFromIntent(data).getResult(ApiException::class.java)
             sendToJs(acc.idToken, null)
         } catch (e: ApiException) {
-            sendToJs(null, if (e.statusCode == 12501) "cancel" else "code " + e.statusCode)
+            val status = e.status
+            val detail = if (e.statusCode == 12501) {
+                "cancel"
+            } else {
+                "code " + e.statusCode + (status?.statusMessage?.let { ": " + it } ?: "")
+            }
+            sendToJs(null, detail)
+        } catch (e: Exception) {
+            sendToJs(null, "sign_in_failed: " + (e.message ?: e.javaClass.simpleName))
         }
     }
 
