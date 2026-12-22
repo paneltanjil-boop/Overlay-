@@ -1,0 +1,20 @@
+ETOUR User App — Functions Path Fix
+
+এই প্যাকেজে নতুন ভার্সনের UI, index.html, চার ধাপের Payment Flow এবং বিদ্যমান backend code অপরিবর্তিত রাখা হয়েছে।
+
+যে সমস্যা ঠিক করা হয়েছে:
+- firebase.json-এ Functions source হিসেবে "functions" দেওয়া ছিল, কিন্তু index.js/package.json root-এ ছিল।
+- এখন functions/index.js এবং functions/package.json যোগ করা হয়েছে, যাতে Firebase deploy নির্ধারিত source folder খুঁজে পায়।
+- পুরোনো client-side adjustWallet() ফিরিয়ে আনা হয়নি; এটি client থেকে wallet balance লেখার সুযোগ দিত। নতুন backend-এর joinTournament, requestWithdraw ও verifyDeposit সার্ভার-সাইডে balance transaction করে।
+- syncBonusXpToLeaderboard() client helper-এর বদলে backend-এর dailyCheckin/completeMission flow syncBonus() ব্যবহার করে।
+- পুরোনো content-bkash/nagad/rocket UI block নতুন চার ধাপের payment UI-তে প্রতিস্থাপিত; তাই পুরোনো block IDs অন্ধভাবে ফিরিয়ে আনা হয়নি।
+
+যাচাই:
+- index.js Node.js syntax check পাস করেছে।
+- index.html-এর inline JavaScript syntax check পাস করেছে।
+- index.html-এ callFn() দিয়ে ডাকা সব ১০টি callable function index.js-এ export করা আছে।
+
+গুরুত্বপূর্ণ:
+- এটি source-code structure fix; Firebase-এ deploy বা বাস্তব Payment App/SMS/Firebase account দিয়ে end-to-end test করা হয়নি।
+- Firebase CLI দিয়ে functions deploy করার আগে সঠিক Firebase project select করুন এবং প্রয়োজনীয় secrets (ONESIGNAL_REST_API_KEY, PUSH_ID_SALT) সেট করুন।
+- Admin App এবং Payment App-এর source এই ZIP-এ নেই; সেগুলো পরিবর্তন করা হয়নি।
