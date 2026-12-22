@@ -88,23 +88,10 @@ class MainActivity : Activity() {
 
     // নেটিভ Google লগইন (WebView তে Google পপআপ লগইন কাজ করে না)
     fun startGoogle() {
-        try {
-            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken(webClientId)
-                .requestEmail()
-                .build()
-            val client = GoogleSignIn.getClient(this, gso)
-            // Clear only the cached Google chooser session, then launch the account picker.
-            client.signOut().addOnCompleteListener {
-                try {
-                    startActivityForResult(client.signInIntent, 9001)
-                } catch (e: Exception) {
-                    sendToJs(null, "launch_failed: " + (e.message ?: e.javaClass.simpleName))
-                }
-            }
-        } catch (e: Exception) {
-            sendToJs(null, "setup_failed: " + (e.message ?: e.javaClass.simpleName))
-        }
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(webClientId).requestEmail().build()
+        val client = GoogleSignIn.getClient(this, gso)
+        client.signOut().addOnCompleteListener { startActivityForResult(client.signInIntent, 9001) }
     }
 
     private fun sendToJs(tok: String?, err: String?) {
@@ -126,15 +113,7 @@ class MainActivity : Activity() {
             val acc = GoogleSignIn.getSignedInAccountFromIntent(data).getResult(ApiException::class.java)
             sendToJs(acc.idToken, null)
         } catch (e: ApiException) {
-            val status = e.status
-            val detail = if (e.statusCode == 12501) {
-                "cancel"
-            } else {
-                "code " + e.statusCode + (status?.statusMessage?.let { ": " + it } ?: "")
-            }
-            sendToJs(null, detail)
-        } catch (e: Exception) {
-            sendToJs(null, "sign_in_failed: " + (e.message ?: e.javaClass.simpleName))
+            sendToJs(null, if (e.statusCode == 12501) "cancel" else "code " + e.statusCode)
         }
     }
 
@@ -143,8 +122,8 @@ class MainActivity : Activity() {
         web = WebView(this)
         web.layoutParams = ViewGroup.LayoutParams(-1, -1)
         // 60fps: GPU layer, no white flash, no overscroll glow/scrollbars
-        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.parseColor("#07110E")))
-        web.setBackgroundColor(Color.parseColor("#07110E"))
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.parseColor("#060D1C")))
+        web.setBackgroundColor(Color.parseColor("#060D1C"))
         web.setLayerType(View.LAYER_TYPE_HARDWARE, null)
         web.overScrollMode = View.OVER_SCROLL_NEVER
         web.isVerticalScrollBarEnabled = false

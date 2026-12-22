@@ -65,7 +65,6 @@ async function logTx(uid, obj) {
   await ref.set({ ...obj, date: bnDate(), ts: TS });
   return ref.key;
 }
-
 // ---------- সাম্প্রতিক সম্পন্ন লেনদেন (অ্যাপে বিশ্বাস বাড়াতে) ----------
 // শুধু নাম (আংশিক গোপন), মাধ্যম, পরিমাণ ও সময় থাকে। ইউজার ID, নম্বর, ইমেইল কখনো নয়।
 function maskName(n) {
@@ -305,7 +304,6 @@ exports.requestWithdraw = onCall(OPTS, async (req) => {
   return { ok: true, requestId: reqRef.key };
 });
 
-
 // অ্যাডমিন উইথড্র সম্পন্ন করলে (status pending থেকে সফল) সাম্প্রতিক তালিকায় যোগ হয়
 exports.publicWithdrawFeed = onValueUpdated({ ...OPTS, ref: "/withdraw_requests/{id}" }, async (event) => {
   const b = event.data.before.val() || {}, a = event.data.after.val() || {};
@@ -313,6 +311,7 @@ exports.publicWithdrawFeed = onValueUpdated({ ...OPTS, ref: "/withdraw_requests/
   if (ok(b.status) || !ok(a.status)) return;
   await publicActivity("w_" + event.params.id, "withdraw", a.userName, a.amount, a.method);
 });
+
 
 // ---------- ৪. XP: স্ট্রিক ও মিশন (সার্ভারের তারিখে) ----------
 exports.dailyCheckin = onCall(OPTS, async (req) => {
