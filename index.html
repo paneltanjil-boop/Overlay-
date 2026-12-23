@@ -2530,12 +2530,7 @@ body.etour-night .am-card span,body.etour-night .method-card span{color:var(--te
                 <div class="wz-hint"><i class="fas fa-circle-info"></i> <span class="t" data-bn="সর্বনিম্ন ৳১০০, প্রতি রিকোয়েস্টে সর্বোচ্চ ৳৫০,০০০।" data-en="Minimum ৳100, maximum ৳50,000 per request.">সর্বনিম্ন ৳১০০, প্রতি রিকোয়েস্টে সর্বোচ্চ ৳৫০,০০০।</span></div>
                 <div class="wz-err" data-err></div>
                 
-<div class="wz-recent" data-recent hidden>
-  <div class="wz-recent-h"><span class="wz-live"></span><b><span class="t" data-bn="সাম্প্রতিক ৫টি লেনদেন" data-en="Latest 5 transactions">সাম্প্রতিক ৫টি লেনদেন</span></b></div>
-  <div class="wz-recent-list" data-recent-list></div>
-  <div class="wz-recent-f"><i class="fas fa-shield-halved"></i> <span class="t" data-bn="নাম আংশিক গোপন রাখা হয়। শুধু সম্পন্ন হওয়া লেনদেন দেখানো হয়।" data-en="Names are partly hidden. Only completed transactions are shown.">নাম আংশিক গোপন রাখা হয়। শুধু সম্পন্ন হওয়া লেনদেন দেখানো হয়।</span></div>
 </div>
-            </div>
 
             <div class="wz-pane" data-step="2" hidden>
                 <div class="wz-head"><h2><span class="t" data-bn="কোন মাধ্যমে নেবেন?" data-en="Choose a payment method">কোন মাধ্যমে নেবেন?</span></h2>
@@ -6564,7 +6559,7 @@ if(target) target.classList.add('active');
         try {
             recentUnsub = onValue(query(ref(db, 'public_activity'), limitToLast(5)), s => {
                 const v = s.val() || {};
-                window.__etRecent = Object.values(v).filter(x => x && x.a > 0 && (x.t === 'deposit' || x.t === 'withdraw'));
+                window.__etRecent = Object.values(v).filter(x => x && x.a > 0 && x.t === 'deposit');
                 window.dispatchEvent(new Event('etour-recent'));
             }, () => { window.__etRecent = []; window.dispatchEvent(new Event('etour-recent')); });
         } catch(e) { console.warn(e); }
@@ -8970,6 +8965,68 @@ body.etour-night .wz-btn.primary,body.etour-night .lb-filter.active,body.etour-n
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+</script>
+<style id="etour-v19-nav">
+.tab-bar{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.etour-night .tab-bar{background:#0c1814!important;border-top-color:rgba(255,255,255,.08)!important}
+</style>
+<style id="etour-notif-css">
+#et-notif-bar{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:99990;display:none;border-radius:16px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,#c0392b,#962d22);box-shadow:0 10px 28px rgba(150,45,34,.45);font-family:inherit;animation:etNb .35s ease both}
+#et-notif-bar.on{display:block}
+@keyframes etNb{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+#et-notif-bar .nb-h{display:flex;gap:10px;align-items:flex-start}
+#et-notif-bar .nb-i{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:16px}
+#et-notif-bar b{display:block;font-size:14.5px;line-height:1.3}
+#et-notif-bar p{margin:3px 0 0;font-size:12.5px;line-height:1.5;opacity:.95}
+#et-notif-bar ul{margin:6px 0 0;padding:0 0 0 16px;font-size:12px;line-height:1.55;opacity:.95}
+#et-notif-bar .nb-a{display:flex;gap:8px;margin-top:10px}
+#et-notif-bar button{flex:1;border:0;border-radius:11px;padding:10px;font-weight:800;font-size:13.5px;cursor:pointer}
+#et-notif-bar .nb-ok{background:#fff;color:#962d22}
+#et-notif-bar .nb-no{flex:.55;background:rgba(255,255,255,.18);color:#fff}
+</style>
+<div id="et-notif-bar" role="alert"></div>
+<script id="etour-notif-js">
+(function(){
+var bar=document.getElementById('et-notif-bar'); if(!bar) return;
+var KEY='etour_notif_snooze';
+function en(){return (window.__etourLang||document.documentElement.lang)==='en';}
+function p(b,e){return en()?e:b;}
+function off(){
+  try{ if(window.EtourOverlay&&typeof window.EtourOverlay.notifEnabled==='function') return !window.EtourOverlay.notifEnabled(); }catch(e){}
+  try{ if(typeof Notification!=='undefined') return Notification.permission!=='granted'; }catch(e){}
+  return false;
+}
+function loggedIn(){var m=document.getElementById('main-content');return !!(m&&m.style.display!=='none'&&m.offsetParent!==null);}
+function snoozed(){try{return Date.now()<Number(localStorage.getItem(KEY)||0);}catch(e){return false;}}
+function render(){
+  bar.innerHTML='<div class="nb-h"><div class="nb-i"><i class="fas fa-bell-slash"></i></div><div>'+
+   '<b>'+p('নোটিফিকেশন বন্ধ আছে — চালু করুন','Notifications are off — please turn them on')+'</b>'+
+   '<p>'+p('নোটিফিকেশন না পেলে গুরুত্বপূর্ণ আপডেট মিস হবে:','You will miss important updates without notifications:')+'</p>'+
+   '<ul><li>'+p('ম্যাচের রুম আইডি ও পাসওয়ার্ড, ম্যাচ শুরুর সময়','Match room ID & password, and start time')+'</li>'+
+   '<li>'+p('টাকা জমা / উইথড্র সফল হলে সঙ্গে সঙ্গে জানা','Instant alert when money is added or withdrawn')+'</li>'+
+   '<li>'+p('নতুন টুর্নামেন্ট ও অ্যাডমিনের বার্তা','New tournaments and admin messages')+'</li></ul></div></div>'+
+   '<div class="nb-a"><button type="button" class="nb-ok">'+p('অ্যালাউ করুন','Allow')+'</button><button type="button" class="nb-no">'+p('পরে','Later')+'</button></div>';
+  bar.querySelector('.nb-ok').onclick=function(){
+    try{ if(window.EtourOverlay&&typeof window.EtourOverlay.requestNotif==='function'){window.EtourOverlay.requestNotif();return;} }catch(e){}
+    try{ if(window.OneSignal&&window.OneSignal.Slidedown){window.OneSignal.Slidedown.promptPush({force:true});return;} }catch(e){}
+    try{ if(typeof Notification!=='undefined') Notification.requestPermission().then(check); }catch(e){}
+  };
+  bar.querySelector('.nb-no').onclick=function(){
+    try{localStorage.setItem(KEY,String(Date.now()+3*3600*1000));}catch(e){}
+    bar.classList.remove('on');
+  };
+}
+function check(){
+  var show=loggedIn()&&!snoozed()&&off();
+  if(show&&!bar.classList.contains('on')){render();}
+  bar.classList.toggle('on',show);
+}
+setTimeout(check,3500);
+setInterval(check,20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(check,600);});
+window.addEventListener('focus',function(){setTimeout(check,600);});
+new MutationObserver(function(){if(bar.classList.contains('on'))render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
 </script>
 </body>
 </html>

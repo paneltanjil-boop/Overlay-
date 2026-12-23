@@ -72,6 +72,34 @@ class OverlayBridge(private val ctx: Context, private val trusted: () -> Boolean
         if (OverlayService.running && trusted()) show(json)
     }
 
+    /** নোটিফিকেশন চালু আছে কিনা (Android 13+ পারমিশন + সেটিংস দুটোই)। */
+    @JavascriptInterface
+    fun notifEnabled(): Boolean = try {
+        androidx.core.app.NotificationManagerCompat.from(ctx).areNotificationsEnabled()
+    } catch (e: Exception) { true }
+
+    /**
+     * "অ্যালাউ করুন" বাটন: সিস্টেম ডায়ালগ আবার দেখানো গেলে সেটা, নইলে অ্যাপের নোটিফিকেশন সেটিংস পেজ খোলে।
+     */
+    @JavascriptInterface
+    fun requestNotif() {
+        if (!trusted()) return
+        val a = ctx as? android.app.Activity ?: return
+        a.runOnUiThread {
+            try {
+                val perm = android.Manifest.permission.POST_NOTIFICATIONS
+                if (Build.VERSION.SDK_INT >= 33 && a.shouldShowRequestPermissionRationale(perm)) {
+                    a.requestPermissions(arrayOf(perm), 1)
+                } else {
+                    val i = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    a.startActivity(i)
+                }
+            } catch (e: Exception) {}
+        }
+    }
+
     @JavascriptInterface
     fun googleSignIn() {
         if (!trusted()) return

@@ -306,14 +306,6 @@ exports.requestWithdraw = onCall(OPTS, async (req) => {
 });
 
 
-// অ্যাডমিন উইথড্র সম্পন্ন করলে (status pending থেকে সফল) সাম্প্রতিক তালিকায় যোগ হয়
-exports.publicWithdrawFeed = onValueUpdated({ ...OPTS, ref: "/withdraw_requests/{id}" }, async (event) => {
-  const b = event.data.before.val() || {}, a = event.data.after.val() || {};
-  const ok = (x) => /success|approve|paid|complete|done/i.test(String(x || ""));
-  if (ok(b.status) || !ok(a.status)) return;
-  await publicActivity("w_" + event.params.id, "withdraw", a.userName, a.amount, a.method);
-});
-
 // ---------- ৪. XP: স্ট্রিক ও মিশন (সার্ভারের তারিখে) ----------
 exports.dailyCheckin = onCall(OPTS, async (req) => {
   const uid = need(req);

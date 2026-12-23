@@ -19,6 +19,12 @@ android {
     kotlinOptions { jvmTarget = '17' }
     // রিলিজ কী কখনো রিপোতে নয়: GitHub Secrets থেকে আসে (workflow দেখুন)
     signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
         release {
             def ks = System.getenv('KEYSTORE_FILE')
             if (ks) {
@@ -30,6 +36,7 @@ android {
         }
     }
     buildTypes {
+        debug { signingConfig signingConfigs.debug }
         release {
             signingConfig signingConfigs.release
             minifyEnabled false
