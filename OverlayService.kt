@@ -145,7 +145,7 @@ class OverlayService : Service() {
         }, LinearLayout.LayoutParams(0, -2, 1f))
         if (value.isNotBlank()) l.addView(Button(this).apply {
             text = "Copy"; textSize = 11f; setTextColor(Color.WHITE); isAllCaps = false
-            background = bg(Color.parseColor("#1D5FE0"), dp(9)); setPadding(dp(10), 0, dp(10), 0)
+            background = bg(Color.parseColor("#0B6B51"), dp(9)); setPadding(dp(10), 0, dp(10), 0)
             setOnClickListener { copy(value) }
         }, LinearLayout.LayoutParams(-2, dp(34)))
         return l
@@ -160,7 +160,9 @@ class OverlayService : Service() {
 
     private fun copy(text: String) {
         val cm = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("room", text))
+        val clip = ClipData.newPlainText("room", text)
+        if (Build.VERSION.SDK_INT >= 33) clip.description.extras = android.os.PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+        cm.setPrimaryClip(clip)
         Toast.makeText(this, "কপি হয়েছে", Toast.LENGTH_SHORT).show()
     }
 
