@@ -1,0 +1,8 @@
+"public_activity": {
+  ".read": "auth != null",
+  ".indexOn": ["ts"],
+  "$id": {
+    ".write": "auth != null && !data.exists()",
+    ".validate": "newData.hasChildren(['t','n','a','m','ts']) && newData.child('t').val() == 'deposit' && newData.child('n').isString() && newData.child('n').val().length <= 12 && newData.child('a').isNumber() && newData.child('a').val() > 0 && newData.child('m').isString() && newData.child('ts').isNumber()"
+  }
+}
