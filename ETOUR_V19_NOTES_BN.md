@@ -5,3 +5,4 @@
 ## সাম্প্রতিক ৫টি লেনদেন কোথায়
 Add Money ও Withdraw — দুই পেজেই "সাম্প্রতিক ৫টি লেনদেন" বক্স (নাম আংশিক গোপন)।
 দেখাতে হলে একবার Firebase deploy: index.js + database.rules.json (`firebase deploy --only functions,database`)। না করলে বক্স লুকানো থাকে, অ্যাপ ঠিক চলে।
+- CSP-তে apis.google.com/accounts.google.com যোগ (Firebase লগইনের জন্য)।
